@@ -149,7 +149,7 @@
   "gamepad/key-up": "Gor",
   "gamepad/keyinput-title": "Kliknite in pritisnite tipko ali kliknite z miško, da izberete gumb. Pritisnite tipko Escape za preklic ali Backspace/Delete, da izbrišete vnos.",
   "gamepad/no-controllers": "Noben igralni plošček ni bil zaznan. Poskusite ga priključiti in pritisniti gumb na njem.",
-  "gamepad/reset": "Povrni privzete nastavitve",
+  "gamepad/reset": "Povrni privzete nastavitve projekta",
   "gamepad/settings": "Nastavitve igralnih ploščkov",
   "gamepad/store-in-project": "Shrani zgornje nastavitve v projektu. Ko shranite projekt, bodo postale privzete nastavitve za ta projekt.",
   "folders/add-to-folder": "dodaj v mapo: {folder}",
@@ -270,5 +270,18 @@
   "background/background-align-horizontal": "Horizontal align",
   "background/background-align-vertical": "Vertical align",
   "background/background-preview-empty": "No wallpaper selected",
-  "background/background-rotate": "Rotate"
+  "background/background-rotate": "Rotate",
+  "debugger/block-start-timer": "začni štoparico %s",
+  "debugger/block-stop-timer": "ustavi štoparico %s",
+  "debugger/default-timer-label": "štoparica1",
+  "debugger/tab-timing": "Merjenje časa",
+  "debugger/timing-average-time": "Povprečni čas",
+  "debugger/timing-call-count": "Število klicev",
+  "debugger/timing-heatmap": "Toplotna karta",
+  "debugger/timing-label": "Oznaka",
+  "debugger/timing-no-timers": "Nobena štoparica ni bila začeta.",
+  "debugger/timing-percent-time": "Delež",
+  "debugger/timing-profiling": "Podrobno",
+  "debugger/timing-ratio-time": "Razmerje",
+  "debugger/timing-total-time": "Skupni čas"
 }

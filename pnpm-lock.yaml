@@ -263,8 +263,8 @@ importers:
         specifier: ^16.14.0
         version: 16.14.0(react@16.14.0)
       react-draggable:
-        specifier: 3.0.5
-        version: 3.0.5(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
+        specifier: ^3.3.2
+        version: 3.3.2
       react-ga:
         specifier: 2.5.3
         version: 2.5.3
@@ -8243,11 +8243,8 @@ packages:
     peerDependencies:
       react: ^16.0.0
 
-  react-draggable@3.0.5:
-    resolution: {integrity: sha512-qo76q6+pafyGllbmfc+CgWfOkwY9v3UoJa3jp6xG2vdsRY8uJTN1kqNievLj0uVNjEqCvZ0OFiEBxlAJNj3OTg==}
-    peerDependencies:
-      react: '>= 16.3.0'
-      react-dom: '>= 16.3.0'
+  react-draggable@3.3.2:
+    resolution: {integrity: sha512-oaz8a6enjbPtx5qb0oDWxtDNuybOylvto1QLydsXgKmwT7e3GXC2eMVDwEMIUYJIFqVG72XpOv673UuuAq6LhA==}
 
   react-ga@2.5.3:
     resolution: {integrity: sha512-25wvPv1PVLDLhw1gEYP33h0V2sJHahKMfUCAxhq8JPYmNQwx1fcjJAkJk+WmSqGN93lHLhExDkxy3SQizQnx3A==}
@@ -21612,12 +21609,10 @@ snapshots:
       prop-types: 15.8.1
       react: 16.2.0
 
-  react-draggable@3.0.5(react-dom@16.14.0(react@16.14.0))(react@16.14.0):
+  react-draggable@3.3.2:
     dependencies:
       classnames: 2.2.6
       prop-types: 15.8.1
-      react: 16.14.0
-      react-dom: 16.14.0(react@16.14.0)
 
   react-ga@2.5.3:
     optionalDependencies:
