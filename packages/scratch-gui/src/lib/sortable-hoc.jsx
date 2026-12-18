@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import React from 'react';
 import { connect } from 'react-redux';
 import { indexForPositionOnList } from './drag-utils';
+import DragConstants from './drag-constants';
 
 const SortableHOC = function (WrappedComponent) {
   class SortableWrapper extends React.Component {
@@ -19,19 +20,26 @@ const SortableHOC = function (WrappedComponent) {
     UNSAFE_componentWillReceiveProps(newProps) {
       if (newProps.dragInfo.dragging && !this.props.dragInfo.dragging) {
         // Drag just started, snapshot the sorted bounding boxes for sortables.
-        this.boxes = this.sortableRefs.map((el) => el && el.getBoundingClientRect());
+        // Some tiles may not be mounted yet (the panel can be opening right now), so drop
+        // the missing ones instead of crashing while sorting them.
+        this.boxes = this.sortableRefs.map((el) => el && el.getBoundingClientRect()).filter(Boolean);
         this.boxes.sort((a, b) => {
           // Sort top-to-bottom, left-to-right (in LTR) / right-to-left (in RTL).
           if (a.top === b.top) return (a.left - b.left) * (this.props.isRtl ? -1 : 1);
           return a.top - b.top;
         });
-        if (!this.ref) {
-          throw new Error('The containerRef must be assigned to the sortable area');
+        // The panel can be opening while the drag starts; measure on the next pass instead
+        // of crashing the whole editor.
+        if (this.ref) {
+          this.containerBox = this.ref.getBoundingClientRect();
         }
-        this.containerBox = this.ref.getBoundingClientRect();
       } else if (!newProps.dragInfo.dragging && this.props.dragInfo.dragging) {
+        // Reordering sprites is the only thing this list commits. Other drag types are
+        // dropped onto the pane by its own drop area -- handling them here as well added
+        // the asset twice (backpack sprites ended up creating two sprites).
+        if (this.props.dragInfo.dragType !== DragConstants.SPRITE) return;
         const newIndex = this.getMouseOverIndex();
-        if (newIndex !== null) {
+        if (newIndex !== null && this.props.onDrop) {
           this.props.onDrop(Object.assign({}, this.props.dragInfo, { newIndex }));
         }
       }
@@ -71,7 +79,9 @@ const SortableHOC = function (WrappedComponent) {
       // the dragging object. Obviously only exists if there is a drag (i.e. currentOffset).
       // Return null if outside the container, zero if there are no boxes.
       let mouseOverIndex = null;
-      if (this.props.dragInfo.currentOffset && this.ref) {
+      // containerBox is only measured after mount; a re-render triggered while the
+      // container is being mounted/unmounted can reach this before it exists.
+      if (this.props.dragInfo.currentOffset && this.ref && this.containerBox) {
         const { x, y } = this.props.dragInfo.currentOffset;
         const { top, left, bottom, right } = this.containerBox;
 

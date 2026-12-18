@@ -1,0 +1,45 @@
+@import '../../css/units.css';
+@import '../../css/colors.css';
+
+.page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.with-divider {
+  margin-top: var(--ae-gap);
+  border-top: 1px solid $ui-black-transparent;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: var(--ae-gap) 0;
+  list-style: none;
+}
+
+/* One row spec for the whole shell: --ae-row tall, radius m, 14px label. */
+.item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: var(--ae-row);
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--ae-radius-m);
+  background-color: transparent;
+  color: $text-primary;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--ae-dur-press) var(--ae-ease-standard);
+}
+
+.item:active {
+  background-color: $ui-secondary;
+}

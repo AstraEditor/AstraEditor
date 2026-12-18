@@ -1,0 +1,249 @@
+@import '../../css/units.css';
+@import '../../css/colors.css';
+
+/* Right-hand vertical toolbar: the only chrome the editor has on mobile.
+   Every button is a square of $ae-toolbar-button, so the column reads as one
+   strip. Sizes, radius and motion come from css/ae-tokens.css. */
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: $ae-toolbar-width;
+  height: 100%;
+  padding: var(--ae-toolbar-pad) 0;
+  gap: var(--ae-toolbar-gap);
+  background-color: $ui-tertiary;
+  border-left: 1px solid $ui-black-transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  /* No overflow here: the editor switch popup is absolutely positioned. */
+  overflow: visible;
+  /* Above scratch-blocks (workspace and its scrollbars live at z-index 50),
+     otherwise the editor switch popup is covered by the workspace scrollbar. */
+  position: relative;
+  z-index: var(--ae-z-toolbar);
+}
+
+.top-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--ae-toolbar-gap);
+}
+
+.spacer {
+  flex-grow: 1;
+  flex-shrink: 1;
+  min-height: 0;
+}
+
+.tool-button,
+.play-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: $ae-toolbar-button;
+  height: $ae-toolbar-button;
+  padding: 6px;
+  border: 1px solid $ui-black-transparent;
+  border-radius: var(--ae-radius-m);
+  background-color: $ui-white;
+  color: $text-primary;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color var(--ae-dur-press) var(--ae-ease-standard),
+    border-color var(--ae-dur-press) var(--ae-ease-standard);
+}
+
+.tool-button:active,
+.play-button:active {
+  background-color: $ui-secondary;
+}
+
+.tool-button.is-active,
+.play-button.is-active {
+  /* Outline only: the filled pink background made the icon unreadable. */
+  border-color: $looks-secondary;
+  box-shadow: inset 0 0 0 1px $looks-secondary;
+}
+
+.icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.glyph {
+  width: 100%;
+  height: 100%;
+  color: $text-primary;
+  background-color: currentColor;
+  pointer-events: none;
+}
+
+/* Scratch's tab SVGs are purple by design; masking them keeps the shape but lets
+   the icon take the same colour as every other toolbar icon. */
+.screen-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: currentColor;
+  -webkit-mask-image: var(--screen-icon);
+  mask-image: var(--screen-icon);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  pointer-events: none;
+}
+
+.switch-wrapper {
+  position: relative;
+}
+
+/* Grows out of the button towards the left, like the add-sprite popup. */
+.switch-popup {
+  position: absolute;
+  top: 0;
+  right: calc(100% + 6px);
+  z-index: var(--ae-z-popup);
+  display: flex;
+  flex-direction: row;
+  gap: var(--ae-gap);
+  padding: 4px;
+  border: 1px solid $ui-black-transparent;
+  border-radius: var(--ae-radius-l);
+  background-color: $ui-white;
+  box-shadow: var(--ae-shadow-pop);
+  animation: ae-popup-in var(--ae-dur-pop) var(--ae-ease-out) both;
+  transform-origin: right center;
+}
+
+.is-closing {
+  animation: ae-popup-out var(--ae-dur-exit) var(--ae-ease-in) both;
+  /* The node is still in the DOM while it fades; it must not eat the next tap. */
+  pointer-events: none;
+}
+
+.switch-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ae-gap);
+  width: var(--ae-control);
+  padding: 8px 0;
+  border: none;
+  border-radius: var(--ae-radius-s);
+  background-color: transparent;
+  color: $text-primary;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--ae-dur-press) var(--ae-ease-standard);
+}
+
+.switch-option:active {
+  background-color: $ui-secondary;
+}
+
+.switch-option-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.switch-option-label {
+  writing-mode: vertical-rl;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: $text-primary;
+}
+
+.play-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--ae-toolbar-gap);
+}
+
+/* Full screen stage: the toolbar floats over the stage so the buttons keep their place. */
+.toolbar.is-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--ae-z-overlay);
+  background-color: transparent;
+  border-left: none;
+}
+
+/* In full screen the stage behind the toolbar is dark, so the buttons need their
+   own light background to stay visible and clickable. */
+.toolbar.is-overlay .play-button {
+  background-color: rgba(255, 255, 255, 0.92);
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+/*
+   Portrait fullscreen viewer: the run controls move to a horizontal row in the
+   bottom-right corner instead of a vertical column (a column would eat the
+   narrow side of the screen). DOM order is fullscreen, stop, pause, run, so a
+   plain row reads right-to-left as run / pause / stop / fullscreen.
+*/
+.toolbar.is-overlay.is-portrait {
+  top: auto;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: auto;
+  width: 100%;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0 6px calc(6px + env(safe-area-inset-bottom, 0px));
+  /* Let taps through the empty part of the bar reach the stage. */
+  pointer-events: none;
+}
+
+.toolbar.is-overlay.is-portrait .play-controls {
+  flex-direction: row;
+  gap: 6px;
+  padding: 4px;
+  pointer-events: auto;
+}
+
+/* Opens to the left (towards the editor) and closes back into the button. */
+@keyframes ae-popup-in {
+  from {
+    opacity: 0;
+    transform: translateX(8px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ae-popup-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(8px) scale(0.96);
+  }
+}

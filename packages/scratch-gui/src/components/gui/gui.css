@@ -2,10 +2,30 @@
 @import '../../css/colors.css';
 @import '../../css/z-index.css';
 
+/*
+   The editor is a full-screen app: nothing outside it scrolls, and every
+   percentage height inside the layout resolves against the viewport rather
+   than against the tallest piece of content (which is what `height: 100%`
+   with no anchored ancestor used to do).
+*/
+:global(html),
+:global(body) {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+:global(#app) {
+  height: 100%;
+}
+
 .page-wrapper {
   height: 100%;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
 .body-wrapper {
@@ -380,8 +400,11 @@
   position: absolute;
   bottom: 0;
   left: 0;
-  right: 0;
-  z-index: $z-index-extension-button;
+  /* Small square in the bottom left corner, like Scratch, instead of a full width bar. */
+  right: auto;
+  /* Above the blocks SVG: scratch-blocks gives .injectionDiv z-index 50 and it covers
+     the whole workspace, which otherwise swallows this button. */
+  z-index: 60;
   background: $looks-secondary;
 
   border: 1px solid $looks-secondary;
@@ -478,4 +501,295 @@ $fade-out-distance: 15px;
   height: 100%;
   /* overridden by JS; this will be used if the browser can't understand that color */
   background-color: white;
+}
+
+/* Mobile landscape layout */
+
+.mobile-body {
+  display: flex;
+  flex-grow: 1;
+  flex-shrink: 1;
+  min-height: 0;
+  /* Not hidden: the block drag surface has to be able to render over the toolbar
+     while a stack is being dragged. */
+  overflow: visible;
+  background-color: $ui-primary;
+}
+
+.mobile-main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: visible;
+}
+
+.workspace-area {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-height: 0;
+  background-color: $ui-white;
+  /* Switching editors is a display:none toggle, which restarts this animation
+     every time the workspace comes back. Opacity only: a transform here would
+     become the containing block for Blockly's drag layer. */
+  animation: ae-workspace-in var(--ae-dur-pop, 180ms) var(--ae-ease-out, cubic-bezier(0.23, 1, 0.32, 1)) both;
+}
+
+@keyframes ae-workspace-in {
+  from {
+    opacity: 0.35;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.viewport-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Blocks the editor until the device is rotated back to landscape. */
+.rotate-hint {
+  display: none;
+}
+
+@media (orientation: portrait) {
+  .rotate-hint {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: var(--ae-z-hint);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: $ui-modal-overlay;
+  }
+
+  .rotate-hint-text {
+    padding: 16px 24px;
+    border-radius: var(--ae-radius-l);
+    background-color: $ui-modal-background;
+    color: $text-primary;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 16px;
+  }
+}
+
+/* The desktop menu bar becomes a vertical accordion inside the more panel. */
+.file-page-menu-bar {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.file-page-menu-bar [class*='menu-bar_menu-bar'] {
+  flex-direction: column;
+  align-items: stretch;
+  height: auto;
+  gap: 0;
+  background: transparent;
+}
+
+.file-page-menu-bar [class*='menu-bar_main-menu'] {
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  gap: 0;
+}
+
+.file-page-menu-bar [class*='menu-bar_menu-group'],
+.file-page-menu-bar [class*='menu-bar_file-group'] {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+.file-page-menu-bar [class*='menu-bar_menu-bar-item'] {
+  width: 100%;
+  height: auto;
+  min-height: 44px;
+  justify-content: flex-start;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+.file-page-menu-bar [class*='menu-bar_menu-bar-menu'] {
+  position: static;
+  width: 100%;
+  margin-top: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Only the File / Edit / Tools menus matter here; hide everything else. */
+.file-page-menu-bar [class*='menu-bar_control-bar-inner'],
+.file-page-menu-bar [class*='menu-bar_account-info-group'],
+.file-page-menu-bar [class*='menu-bar_menu-bar-button'],
+.file-page-menu-bar [data-menu='settings'],
+.file-page-menu-bar [data-menu='errors'],
+.file-page-menu-bar [class*='menu-bar_menu-group'] > img {
+  display: none;
+}
+
+/* Inline the dropdown panel so it reads as an accordion instead of a popup. */
+.file-page-menu-bar [class*='menu_menu'] {
+  position: static;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.file-page-menu-bar [class*='menu_menu-item'] {
+  border-radius: 6px;
+}
+
+.is-hidden {
+  display: none;
+}
+
+/* The stage is always mounted (the VM needs its renderer), so park it off screen
+   while the blocks editor is showing. */
+.stage-host {
+  position: absolute;
+  top: 0;
+  left: -3000px;
+  width: 480px;
+  height: 360px;
+  overflow: hidden;
+}
+
+/* In full screen mode the stage wrapper is position: fixed, so this container is
+   irrelevant; only the desktop menu-bar offset has to go. */
+.stage-host [class*='stage-wrapper_full-screen'] {
+  top: 0 !important;
+  height: 100% !important;
+  padding: 0 !important;
+  /* No stage header in the mobile shell: centre the stage instead of leaving it
+     stuck to the top edge. */
+  justify-content: center;
+  /* A fullscreen viewer should letterbox against black, like a video player.
+     The themed $fullscreen-background is white in light mode, which made the
+     empty area look like the stage had failed to fill the screen. */
+  background-color: #000 !important;
+}
+
+/*
+   Portrait viewer: the stage is *not* rotated, it is just laid out against the
+   bare viewport (see getStageDimensions), so a portrait-sized project fills the
+   screen while a landscape one is letterboxed as usual.
+*/
+.stage-host.is-portrait [class*='stage-wrapper_full-screen'] {
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+}
+
+/* The rotate button is anchored in screen space, never inside the rotated layer.
+   Same box as the toolbar buttons so it reads as part of the same control strip. */
+.stage-rotate-button {
+  position: fixed;
+  top: calc(6px + env(safe-area-inset-top, 0px));
+  right: calc(6px + env(safe-area-inset-right, 0px));
+  z-index: var(--ae-z-overlay-button);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--ae-control);
+  height: var(--ae-control);
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--ae-radius-m);
+  background-color: rgba(255, 255, 255, 0.92);
+  /* Literal colour, not $text-primary: that variable flips to white in dark
+     mode and the icon vanished against the white button. */
+  color: #575e75;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stage-rotate-button.is-portrait-anchor {
+  top: auto;
+  right: auto;
+  bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+  left: calc(6px + env(safe-area-inset-left, 0px));
+}
+
+.stage-rotate-button:active {
+  background-color: rgba(255, 255, 255, 1);
+}
+
+.stage-rotate-icon {
+  width: 100%;
+  height: 100%;
+  background-color: currentColor;
+  pointer-events: none;
+}
+
+/* Dropping onto a sprite tile: set directly on the tile element while a drag is in
+   progress, so the feedback does not depend on hover events being delivered. */
+:global(.ae-sprite-drop-hover) {
+  background-color: $drop-highlight !important;
+  transition: all 0.25s ease;
+}
+
+/* Invisible layer behind the panels: tapping the editor closes them. */
+.panel-scrim {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--ae-z-scrim);
+  background-color: transparent;
+}
+
+/* The backpack is a real row of the editor layout, not an overlay: expanding it pushes
+   the workspace up instead of covering it. It has to stay mounted so it is a valid drop
+   target before a drag starts. */
+.backpack-dock {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  /* Above the panel scrim so it stays a live drop target while a panel is open. */
+  z-index: calc(var(--ae-z-scrim) + 5);
+}
+
+.backpack-dock > div {
+  flex-shrink: 0;
+}
+
+/* Keep the list readable if it grows over the workspace. */
+.backpack-dock [class*='backpack_backpack-list'] {
+  background-color: $ui-secondary;
+  max-height: 40vh;
+}
+
+/* A collapsed bar is the drop target, so it needs to be a comfortable touch target. */
+.backpack-dock [class*='backpack_backpack-header'] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  box-sizing: border-box;
 }

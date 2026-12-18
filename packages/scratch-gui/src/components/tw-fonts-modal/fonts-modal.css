@@ -8,10 +8,6 @@
 }
 
 .body {
-  background: $ui-modal-background;
-  padding: 1.5rem 2.25rem;
-  max-height: calc(100vh - 150px);
-  overflow: auto;
   display: flex;
   flex-direction: column;
   gap: 1rem;

@@ -12,7 +12,18 @@ import Loader from '../loader/loader.jsx';
 import styles from './stage-wrapper.css';
 
 const StageWrapperComponent = function (props) {
-  const { isEmbedded, isFullScreen, isRtl, isRendererSupported, loading, stageSize, vm } = props;
+  const {
+    hideStageHeader,
+    isEmbedded,
+    isFullScreen,
+    isPlayerHome,
+    isPortrait,
+    isRtl,
+    isRendererSupported,
+    loading,
+    stageSize,
+    vm
+  } = props;
 
   return (
     <Box
@@ -24,15 +35,19 @@ const StageWrapperComponent = function (props) {
       })}
       dir={isRtl ? 'rtl' : 'ltr'}
     >
-      <Box className={styles.stageMenuWrapper}>
-        <StageHeader stageSize={stageSize} vm={vm} />
-      </Box>
+      {hideStageHeader ? null : (
+        <Box className={styles.stageMenuWrapper}>
+          <StageHeader isPlayerHome={isPlayerHome} stageSize={stageSize} vm={vm} />
+        </Box>
+      )}
       <Box
         className={classNames(styles.stageCanvasWrapper, {
           [styles.isfullScreen]: isFullScreen
         })}
       >
-        {isRendererSupported ? <Stage stageSize={stageSize} vm={vm} /> : null}
+        {isRendererSupported ? (
+          <Stage isPlayerHome={isPlayerHome} isPortrait={isPortrait} stageSize={stageSize} vm={vm} />
+        ) : null}
       </Box>
       {loading ? <Loader isFullScreen={isFullScreen} /> : null}
     </Box>
@@ -40,9 +55,12 @@ const StageWrapperComponent = function (props) {
 };
 
 StageWrapperComponent.propTypes = {
+  hideStageHeader: PropTypes.bool,
   isEmbedded: PropTypes.bool,
   isFullScreen: PropTypes.bool,
   isRendererSupported: PropTypes.bool.isRequired,
+  isPlayerHome: PropTypes.bool,
+  isPortrait: PropTypes.bool,
   isRtl: PropTypes.bool.isRequired,
   loading: PropTypes.bool,
   stageSize: PropTypes.oneOf(Object.keys(STAGE_DISPLAY_SIZES)).isRequired,

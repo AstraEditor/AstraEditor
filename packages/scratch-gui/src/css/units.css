@@ -3,7 +3,7 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
 
 $space: 0.5rem;
 
-$sprites-per-row: 5;
+$sprites-per-row: 4;
 
 $menu-bar-height: 3rem;
 $sprite-info-height: 6.3rem;
@@ -27,3 +27,9 @@ $menu-bar-large-font-size: 0.875rem;
 $menu-bar-button-size: 2rem;
 
 $menu-bar-item-max-width: 12rem;
+
+/* mobile (landscape) layout */
+$ae-toolbar-width: 48px;
+$ae-toolbar-button: 36px;
+$ae-touch-target: 40px;
+$ae-screen-header-height: 2.75rem;

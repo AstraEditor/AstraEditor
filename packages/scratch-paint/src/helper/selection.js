@@ -63,16 +63,13 @@ const getAllSelectableRootItems = function () {
 };
 
 const selectItemSegments = function (item, state) {
-  if (item.children) {
+  if (item.children && item.children.length > 0) {
     for (let i = 0; i < item.children.length; i++) {
-      const child = item.children[i];
-      if (child.children && child.children.length > 0) {
-        selectItemSegments(child, state);
-      } else {
-        child.fullySelected = state;
-      }
+      selectItemSegments(item.children[i], state);
     }
-  } else {
+  } else if (item.segments) {
+    // Rasters and text items have no segments, so they have nothing to select
+    // here; guarding this keeps "select all" from throwing in reshape mode.
     for (let i = 0; i < item.segments.length; i++) {
       item.segments[i].selected = state;
     }

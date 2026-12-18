@@ -5,6 +5,7 @@
 .editor-container {
   width: 100%;
   height: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   padding: calc(3 * $grid-unit);
@@ -19,6 +20,10 @@
 .editor-container-top {
   border-bottom: 1px dashed $ui-pane-border;
   padding-bottom: calc(2 * $grid-unit);
+}
+
+.tool-bar {
+  display: contents;
 }
 
 .top-align-row {
@@ -110,6 +115,57 @@ $border-radius: 0.25rem;
 
 .mod-mode-tools {
   margin-left: calc(2 * $grid-unit);
+}
+
+/* Tool specific options, shown inline on narrow (non phone) screens. */
+.mode-tools-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+  margin-left: calc(2 * $grid-unit);
+}
+
+/* Dropdown that replaces the old right-click menu (import / paste / copy).
+   The trigger is styled through the wrapper: whatever class is handed to the
+   Dropdown also lands on the popover container, and a fixed height there would
+   squeeze the menu into one row. */
+.actions-wrap {
+  display: flex;
+  align-items: center;
+  margin-left: calc(2 * $grid-unit);
+}
+
+.actions-wrap [class*='dropdown_dropdown_'] {
+  height: 2.15rem;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.actions-menu {
+  display: flex;
+  flex-direction: column;
+}
+
+.action-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 9rem;
+  padding: calc(2 * $grid-unit) calc(3 * $grid-unit);
+  border-radius: 4px;
+  white-space: nowrap;
+  font-size: 0.78rem;
+  text-align: start;
+  transition: background-color 0.1s ease;
+}
+
+.action-item:hover {
+  background-color: $looks-transparent;
 }
 
 [dir='ltr'] .mod-margin-after {
@@ -242,4 +298,223 @@ $border-radius: 0.25rem;
 .button-text {
   width: 100%; /* Fixes button text wrapping in Edge */
   white-space: nowrap;
+}
+
+/* ==========================================================================
+   Landscape phone (596 x 287 of usable screen)
+
+   Three fixed rows on top of each other (tools / mode grid / canvas controls)
+   left almost nothing for the canvas and still overflowed sideways. The layout
+   is now: one 40px tool row, the canvas, and one 44px bottom bar that holds the
+   drawing tools plus the colour controls. Canvas controls float over the canvas
+   so they cost no height at all.
+   ========================================================================== */
+
+@media (max-height: 420px) {
+  .editor-container {
+    position: relative;
+    height: auto;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 3px 6px 0 6px;
+    overflow: hidden;
+  }
+
+  /* ---- top tool row ---- */
+  .editor-container-top {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+    height: 40px;
+    flex: 0 0 40px;
+    padding-bottom: 0;
+    border-bottom: none;
+    overflow: visible;
+  }
+
+  .editor-container-top > .row {
+    flex-shrink: 0;
+  }
+
+  /* The second row is empty on phones (colours and tool options live in the
+     bottom bar), so it must not eat any height. */
+  .editor-container-top > .row:empty {
+    display: none;
+  }
+
+  .editor-container-top .row + .row {
+    margin-top: 0;
+    margin-left: 4px;
+  }
+
+  .mod-labeled-icon-height {
+    height: 2.15rem;
+  }
+
+  /* Tool options of the selected tool: between the tool strip and the colours.
+     Sizing is left to the shell's compact control spec (compact-editor.css), so
+     each tool can bring its own set of controls without a fixed layout here.
+     No overflow here on purpose: the dropdowns open as popovers and would be
+     clipped by a scrolling container. */
+  .mode-tools-cluster {
+    order: 2;
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    margin: 0 0 0 6px;
+    padding: 0 0 0 6px;
+    border-left: 1px dashed $ui-pane-border;
+  }
+
+  /* ---- canvas + bottom bar ---- */
+  .top-align-row {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    padding-top: 0;
+    overflow: hidden;
+  }
+
+  /* One bottom bar: drawing tools on the left, then the options of the active
+     tool, then the colours. When the tool options no longer fit beside the tool
+     strip, they wrap onto a second row instead of squeezing the tools away. */
+  .tool-bar {
+    order: 2;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 3px;
+    width: 100%;
+    flex: 0 0 auto;
+    margin-top: 3px;
+  }
+
+  .controls-container {
+    order: 1;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    position: relative;
+  }
+
+  .canvas-container {
+    min-width: 0;
+    min-height: 0;
+  }
+
+  /* Tool strip takes the free width; tool options and colours follow it.
+     The flex-basis is the line-break point: when the strip would end up narrower
+     than roughly seven tool buttons, the bar wraps the tool options onto a row
+     of their own instead of scrolling a sliver of tool strip. */
+  .mode-selector {
+    order: 1;
+    flex: 1 1 200px;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    max-width: none;
+    min-width: 200px;
+    width: auto;
+    margin-top: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .mode-selector::-webkit-scrollbar {
+    display: none;
+  }
+
+  .color-cluster {
+    order: 3;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex: 0 0 auto;
+    margin-top: 0;
+    margin-left: 6px;
+    padding-left: 6px;
+    border-left: 1px solid $ui-pane-border;
+  }
+
+  /* Canvas controls are a HUD over the canvas, not a row of their own. */
+  .canvas-controls {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    /* Above the tool rows: the addon settings panels live inside this element,
+       so with a lower z-index the top toolbar painted over their upper rows. */
+    z-index: 20;
+    /* Addons inject their own groups here (onion skin, zoom wrapper); a fixed
+       height left them sticking out above and below the HUD. */
+    height: auto;
+    min-height: 26px;
+    margin: 0;
+    padding: 2px 4px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    border-radius: 6px;
+    background-color: rgba(22, 24, 29, 0.55);
+    opacity: 0.92;
+  }
+
+  .canvas-controls button {
+    height: 22px;
+  }
+
+  .canvas-controls:active {
+    opacity: 1;
+  }
+
+  /* Keep the floating HUD small: it covers the artwork. */
+  .canvas-controls [class*='button-group-button_'],
+  .canvas-controls [class*='bitmap-button_'] {
+    height: 22px;
+    padding: 0 4px;
+    font-size: 0.62rem;
+    line-height: 1;
+  }
+
+  .canvas-controls img,
+  .canvas-controls [class*='button-group-button-icon_'] {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* The canvas is panned/zoomed with gestures; native scrollbars only add noise. */
+  [class*='scrollable-canvas'] {
+    scrollbar-width: none;
+  }
+
+  [class*='scrollable-canvas']::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bitmap-button {
+    padding: 1px 4px;
+    line-height: 1.1rem;
+  }
+}
+
+/* Narrow phones cannot fit the tool strip, the tool options and the colours on
+   one line. Instead of letting the options push the colours onto a third row,
+   the options take a row of their own and the colours stay on the tool row. */
+@media (max-height: 420px) and (max-width: 840px) {
+  .color-cluster {
+    order: 2;
+  }
+
+  .mode-tools-cluster {
+    order: 3;
+    flex: 0 1 100%;
+    margin-left: 0;
+    padding-left: 0;
+    border-left: none;
+  }
 }

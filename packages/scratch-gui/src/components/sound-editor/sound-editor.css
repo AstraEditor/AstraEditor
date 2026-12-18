@@ -5,6 +5,9 @@
   display: flex;
   flex-direction: column;
   flex-grow: 1;
+  /* Flex items default to min-width:auto; the 10-effect palette is ~600px wide
+     and would stretch the whole editor past the screen. */
+  min-width: 0;
   padding: calc(2 * $space);
 }
 
@@ -278,4 +281,123 @@ $border-radius: 0.25rem;
 .too-large {
   background-color: rgba(255, 119, 0, 0.3);
   border-color: rgb(255, 119, 0);
+}
+
+/* ==========================================================================
+   Landscape phone (596 x 287 of usable screen)
+
+   Four bands used to fight for 287px. The waveform now owns the free height,
+   the header keeps only name + edit actions, and the effect palette scrolls
+   sideways in the same band as the play button instead of wrapping into rows.
+   ========================================================================== */
+
+.waveform-row {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+@media (max-height: 420px) {
+  .editor-container {
+    min-width: 0;
+    min-height: 0;
+    padding: 4px 8px 2px 8px;
+    overflow: hidden;
+  }
+
+  .row + .row {
+    margin-top: 5px;
+  }
+
+  .waveform-row {
+    flex: 1 1 auto;
+    min-height: 52px;
+    margin-top: 5px;
+  }
+
+  .waveform-container {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 52px;
+    margin: 0;
+  }
+
+  /* header band */
+  .button {
+    height: 30px;
+    padding: 0.2rem;
+  }
+
+  .controls-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .controls-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .controls-row .input-group {
+    flex-shrink: 0;
+  }
+
+  .name-input {
+    width: auto;
+    min-width: 90px;
+    flex: 1 1 auto;
+  }
+
+  /* play + effects band */
+  .round-button {
+    width: 38px;
+    height: 38px;
+    padding: 8px;
+  }
+
+  .effects {
+    width: auto;
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 0;
+  }
+
+  .effects::-webkit-scrollbar {
+    display: none;
+  }
+
+  .effect-button {
+    flex: 0 0 auto;
+    min-width: 44px;
+    padding: 2px 0;
+    font-size: 0.7rem;
+  }
+
+  .effect-button img {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-bottom: 0;
+  }
+
+  .info-row {
+    margin-top: 3px;
+    font-size: 0.62rem;
+    line-height: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .alert {
+    margin-top: 3px;
+    padding: 3px;
+    font-size: 0.65rem;
+  }
 }

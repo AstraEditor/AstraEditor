@@ -337,6 +337,13 @@ class Runtime extends EventEmitter {
     this.turboMode = false;
 
     /**
+     * Whether the runtime is paused. While paused, threads are not stepped,
+     * but their state is preserved so the project can resume where it left off.
+     * @type {Boolean}
+     */
+    this.paused = false;
+
+    /**
      * tw: Responsible for managing the VM's many timers.
      */
     this.frameLoop = new FrameLoop(this);
@@ -572,7 +579,7 @@ class Runtime extends EventEmitter {
     /**
      * 作品ID
      */
-    this._projectid = crypto.randomUUID();
+    this._projectid = uuid.v4();
 
     /**
      * 存储于sb3的自定义键值对
@@ -750,6 +757,22 @@ class Runtime extends EventEmitter {
    */
   static get PROJECT_RUN_STOP() {
     return 'PROJECT_RUN_STOP';
+  }
+
+  /**
+   * Event name when the runtime is paused.
+   * @const {string}
+   */
+  static get PROJECT_PAUSED() {
+    return 'PROJECT_PAUSED';
+  }
+
+  /**
+   * Event name when the runtime is resumed.
+   * @const {string}
+   */
+  static get PROJECT_RESUMED() {
+    return 'PROJECT_RESUMED';
   }
 
   /**
@@ -1010,7 +1033,7 @@ class Runtime extends EventEmitter {
    * @returns {string} 作品 ID
    */
   getProjectId() {
-    if (!this._projectid) this._projectid = crypto.randomUUID();
+    if (!this._projectid) this._projectid = uuid.v4();
     return this._projectid;
   }
 
@@ -1020,7 +1043,7 @@ class Runtime extends EventEmitter {
    * @returns {string} 作品 ID
    */
   setProjectId(projectId) {
-    this._projectid = projectId || crypto.randomUUID();
+    this._projectid = projectId || uuid.v4();
     return this._projectid;
   }
 
@@ -2554,9 +2577,32 @@ class Runtime extends EventEmitter {
   }
 
   /**
+   * Pause or resume the project. Threads are kept intact so the project
+   * continues from the same point after resuming.
+   * @param {boolean} paused Whether the project should be paused.
+   */
+  setPaused(paused) {
+    const next = !!paused;
+    if (this.paused === next) return;
+    this.paused = next;
+    this.emit(next ? Runtime.PROJECT_PAUSED : Runtime.PROJECT_RESUMED);
+  }
+
+  /**
+   * Toggle the paused state of the project.
+   * @returns {boolean} The new paused state.
+   */
+  togglePause() {
+    this.setPaused(!this.paused);
+    return this.paused;
+  }
+
+  /**
    * Start all threads that start with the green flag.
    */
   greenFlag() {
+    // Starting the project always leaves the paused state.
+    this.setPaused(false);
     this.stopAll();
     this.emit(Runtime.PROJECT_START);
     this.updateCurrentMSecs();
@@ -2573,6 +2619,8 @@ class Runtime extends EventEmitter {
    * Stop "everything."
    */
   stopAll() {
+    // Stopping everything also leaves the paused state.
+    this.setPaused(false);
     // Emit stop event to allow blocks to clean up any state.
     this.emit(Runtime.PROJECT_STOP_ALL);
 
@@ -2627,8 +2675,13 @@ class Runtime extends EventEmitter {
    * inactive threads after each iteration.
    */
   _step() {
-    if (this.sampler.enableBasic) this.sampler.pc[0] = Sampler.RUNTIME;
+    // While paused, keep the current frame on screen but don't advance any threads.
+    if (this.paused) {
+      this.redrawRequested = false;
+      return;
+    }
 
+    if (this.sampler.enableBasic) this.sampler.pc[0] = Sampler.RUNTIME;
     if (this.interpolationEnabled) {
       interpolate.setupInitialState(this);
     }

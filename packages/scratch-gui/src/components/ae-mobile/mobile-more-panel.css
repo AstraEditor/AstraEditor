@@ -1,0 +1,263 @@
+@import '../../css/units.css';
+@import '../../css/colors.css';
+
+/* More panel: project info, four entries, and a second level for each entry.
+   Same header, surface, width, elevation and motion as the sprite panel. */
+
+.panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--ae-z-panel);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 360px;
+  max-width: 100%;
+  background-color: $ui-secondary;
+  border-left: 1px solid $ui-black-transparent;
+  box-shadow: var(--ae-shadow-panel);
+  user-select: none;
+  -webkit-user-select: none;
+  animation: ae-panel-in var(--ae-dur-panel) var(--ae-ease-out) both;
+}
+
+.is-closing {
+  animation: ae-panel-out var(--ae-dur-exit) var(--ae-ease-in) both;
+  pointer-events: none;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  height: var(--ae-header);
+  padding: 0 var(--ae-pad);
+  gap: 6px;
+  border-bottom: 1px solid $ui-black-transparent;
+  background-color: $ui-tertiary;
+}
+
+.header-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex-grow: 1;
+  min-width: 0;
+  gap: 1px;
+}
+
+.project-title-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 1px 4px;
+  border: 1px solid transparent;
+  border-radius: var(--ae-radius-s);
+  background-color: transparent;
+  color: $text-primary;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.25;
+  font-weight: 500;
+}
+
+.project-title-input:focus {
+  outline: none;
+  border-color: $looks-secondary;
+  background-color: $ui-white;
+}
+
+.project-title {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: $text-primary;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.block-count {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  line-height: 1.2;
+  color: $text-primary-transparent;
+}
+
+.title {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: $text-primary;
+}
+
+.back-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ae-control-lg);
+  height: var(--ae-control-lg);
+  padding: 6px;
+  border: none;
+  border-radius: var(--ae-radius-m);
+  background: none;
+  color: $text-primary;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--ae-dur-press) var(--ae-ease-standard);
+}
+
+.back-button:active {
+  background-color: $ui-secondary;
+}
+
+.back-icon {
+  width: 100%;
+  height: 100%;
+  background-color: currentColor;
+}
+
+.close-button {
+  flex-shrink: 0;
+  height: var(--ae-control-lg);
+  padding: 0 12px;
+  border: 1px solid $ui-black-transparent;
+  border-radius: var(--ae-radius-m);
+  background-color: $ui-white;
+  color: $text-primary;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color var(--ae-dur-press) var(--ae-ease-standard);
+}
+
+.close-button:active {
+  background-color: $ui-secondary;
+}
+
+.entries {
+  display: flex;
+  flex-direction: column;
+  padding: var(--ae-pad);
+  gap: 6px;
+  overflow-y: auto;
+  /* Keyed on the entry list / sub-page, so going one level in or out is a
+     transition instead of a hard swap. */
+  animation: ae-page-in var(--ae-dur-pop) var(--ae-ease-out) both;
+}
+
+/* One row spec for the whole shell: --ae-row tall, radius m, 14px label. */
+.entry {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: var(--ae-row);
+  padding: 0 12px;
+  gap: 12px;
+  border: 1px solid $ui-black-transparent;
+  border-radius: var(--ae-radius-m);
+  background-color: $ui-white;
+  color: $text-primary;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color var(--ae-dur-press) var(--ae-ease-standard),
+    border-color var(--ae-dur-press) var(--ae-ease-standard);
+}
+
+.entry:active {
+  background-color: $ui-secondary;
+}
+
+.entry-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: $text-primary;
+}
+
+.entry-icon-image {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.entry-icon-mask {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  background-color: $text-primary;
+  -webkit-mask-image: var(--mask-url);
+  mask-image: var(--mask-url);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.entry-label {
+  flex-grow: 1;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-height: 0;
+  padding: var(--ae-pad);
+  overflow-y: auto;
+  animation: ae-page-in var(--ae-dur-pop) var(--ae-ease-out) both;
+}
+
+/* Contents reused from the desktop menu bar need to fill the panel. */
+.content > * {
+  max-width: 100%;
+}
+
+/* Content of the panel: entry list or sub-page. */
+@keyframes ae-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Slides in from the edge it is anchored to, and retracts the same way. */
+@keyframes ae-panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ae-panel-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+}

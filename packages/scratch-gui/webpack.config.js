@@ -93,7 +93,7 @@ const base = {
     host: '0.0.0.0',
     allowedHosts: 'all',
     compress: true,
-    port: process.env.PORT || 8601,
+    port: process.env.PORT || 1145,
     headers: {
       // Enable SharedArrayBuffer
       'Document-Isolation-Policy': 'isolate-and-credentialless'

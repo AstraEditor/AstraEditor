@@ -42,7 +42,7 @@
   cursor: pointer;
   background: $ui-tertiary;
   color: $ui-modal-foreground;
-  transition: all 0.2s ease;
+  transition: all var(--ae-dur-pop, 180ms) var(--ae-ease-standard, ease);
 }
 
 .languageButton:hover {
@@ -76,7 +76,7 @@
   cursor: pointer;
   background: $ui-tertiary;
   color: $ui-modal-foreground;
-  transition: all 0.2s ease;
+  transition: all var(--ae-dur-pop, 180ms) var(--ae-ease-standard, ease);
 }
 
 .toolbarButton:hover {
@@ -110,11 +110,6 @@
   font-size: 1rem;
   padding: 1rem;
   text-align: center;
-}
-
-:global(.file-selection-modal) {
-  width: 320px !important;
-  max-width: 320px !important;
 }
 
 /* ========== 编辑器主体布局样式 ========== */
@@ -165,7 +160,7 @@
   cursor: pointer;
   background-color: transparent;
   border-left: 2px solid transparent;
-  transition: background-color 0.15s;
+  transition: background-color var(--ae-dur-press, 120ms) var(--ae-ease-standard, ease);
 }
 
 .file-item:hover {
@@ -208,7 +203,7 @@
   display: flex;
   gap: 4px;
   opacity: 0;
-  transition: opacity 0.15s;
+  transition: opacity var(--ae-dur-press, 120ms) var(--ae-ease-standard, ease);
 }
 
 .file-item:hover .file-actions {
@@ -296,7 +291,7 @@
   background-color: $ui-secondary;
   color: $text-primary-transparent;
   font-size: 13px;
-  transition: background-color 0.15s;
+  transition: background-color var(--ae-dur-press, 120ms) var(--ae-ease-standard, ease);
   font-family: inherit;
   border: none;
   width: 100%;
@@ -389,6 +384,21 @@
   align-items: center;
   gap: 4px;
   font-family: inherit;
+}
+
+.generate-icon {
+  display: none;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  background-color: currentColor;
+}
+
+.sidebar-toggle-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  background-color: currentColor;
 }
 
 .generate-btn:hover {
@@ -491,7 +501,7 @@
   margin-bottom: 6px;
   border-radius: 6px;
   cursor: pointer;
-  transition: background-color 0.15s;
+  transition: background-color var(--ae-dur-press, 120ms) var(--ae-ease-standard, ease);
   border: 1px solid $ui-tertiary;
   background-color: $ui-secondary;
 }
@@ -780,4 +790,133 @@
 }
 .editor-wrapper :global(.monaco-scrollable-element) > :global(.scrollbar) > :global(.slider.active) {
   background-color: $looks-secondary !important;
+}
+
+/* ==========================================================================
+   Landscape phone
+   - the 200px sidebar becomes a slide-over drawer (a third of a 596px screen
+     was permanently gone),
+   - file actions are always visible because there is no hover on touch,
+   - the header wraps instead of squeezing the generate button.
+   ========================================================================== */
+
+.sidebar-toggle {
+  display: none;
+}
+
+.sidebar-scrim {
+  display: none;
+}
+
+@media (max-height: 420px), (hover: none) {
+  .file-actions {
+    opacity: 1;
+  }
+
+  .file-action-btn {
+    min-width: 32px;
+    min-height: 32px;
+    font-size: 15px;
+  }
+
+  .file-item {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+}
+
+@media (max-height: 420px) {
+  .editor-wrapper {
+    position: relative;
+  }
+
+  .toolbar {
+    min-height: 36px;
+    height: 36px;
+    padding: 0 8px;
+  }
+
+  .sidebar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 30;
+    width: 240px;
+    max-width: 78%;
+    transform: translateX(-100%);
+    transition: transform var(--ae-dur-pop, 180ms) var(--ae-ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+    box-shadow: none;
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+    box-shadow: 4px 0 16px rgba(0, 0, 0, 0.35);
+  }
+
+  .sidebar-scrim.is-open {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 25;
+    background-color: transparent;
+  }
+
+  .sidebar-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 0 10px;
+    border: 1px solid $ui-tertiary;
+    border-radius: 6px;
+    background: $ui-tertiary;
+    color: $text-primary;
+    font-family: inherit;
+    font-size: 12px;
+    max-width: 45vw;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .editor-header {
+    padding: 4px 8px;
+    gap: 6px;
+  }
+
+  .editor-header-left,
+  .editor-header-right {
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .editor-filename {
+    display: none;
+  }
+
+  .zoom-control {
+    padding: 0 2px;
+  }
+
+  .zoom-btn {
+    min-width: 32px;
+    min-height: 30px;
+    font-size: 16px;
+  }
+
+  .zoom-value {
+    min-width: 26px;
+  }
+
+  .generate-icon {
+    display: block;
+  }
+
+  .generate-label {
+    display: none;
+  }
 }

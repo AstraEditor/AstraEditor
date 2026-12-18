@@ -24,10 +24,10 @@ import Dropdown from '../dropdown/dropdown.jsx';
 import Modes from '../../lib/modes';
 import Formats, { isBitmap, isVector } from '../../lib/format';
 import { hideLabel } from '../../lib/hide-label';
-import layout from '../../lib/layout-constants';
 import styles from './mode-tools.css';
 
 import copyIcon from '!../../tw-recolor/build!./icons/copy.svg';
+import rotateIcon from './icons/rotate.svg';
 import pasteIcon from '!../../tw-recolor/build!./icons/paste.svg';
 import deleteIcon from '!../../tw-recolor/build!./icons/delete.svg';
 
@@ -39,7 +39,6 @@ import curvedPointIcon from '!../../tw-recolor/build!./icons/curved-point.svg';
 import eraserIcon from '../eraser-mode/eraser.svg';
 import flipHorizontalIcon from '!../../tw-recolor/build!./icons/flip-horizontal.svg';
 import flipVerticalIcon from '!../../tw-recolor/build!./icons/flip-vertical.svg';
-import rotateIcon from './icons/rotate.svg';
 import straightPointIcon from '!../../tw-recolor/build!./icons/straight-point.svg';
 import bitOvalIcon from '../bit-oval-mode/oval.svg';
 import bitRectIcon from '../bit-rect-mode/rectangle.svg';
@@ -267,78 +266,37 @@ const ModeToolsComponent = (props) => {
       const booleanDisabled = !props.selectedItems || props.selectedItems.length < 2;
       return (
         <div className={classNames(props.className, styles.modeTools)}>
-          <InputGroup>
-            <div>
-              <img
-                alt={props.intl.formatMessage(messages.rotation)}
-                className={styles.modeToolsIcon}
-                draggable={false}
-                src={rotateIcon}
-              />
-            </div>
+          {/* Rotation and clipboard share one group: no divider between them, so
+              the whole option set still fits one row on a phone. */}
+          <InputGroup className={styles.modLabeledIconHeight}>
+            <img
+              alt={props.intl.formatMessage(messages.rotation)}
+              className={styles.modeToolsIcon}
+              draggable={false}
+              src={rotateIcon}
+            />
             <LiveInput small type="number" value={props.rotation} onSubmit={props.onRotationChange} />
+            <LabeledIconButton
+              hideLabel={hideLabel(props.intl.locale)}
+              imgSrc={copyIcon}
+              title={props.intl.formatMessage(messages.copy)}
+              onClick={props.onCopyToClipboard}
+            />
+            <LabeledIconButton
+              disabled={!(props.clipboardItems.length > 0)}
+              hideLabel={hideLabel(props.intl.locale)}
+              imgSrc={pasteIcon}
+              title={props.intl.formatMessage(messages.paste)}
+              onClick={props.onPasteFromClipboard}
+            />
+            <LabeledIconButton
+              hideLabel={hideLabel(props.intl.locale)}
+              imgSrc={deleteIcon}
+              title={props.intl.formatMessage(messages.delete)}
+              onClick={props.onDelete}
+            />
           </InputGroup>
-          {/* Copy/Paste/Delete — wide screen (width >= 1550): direct buttons */}
-          <MediaQuery minWidth={1550}>
-            <InputGroup className={classNames(styles.modDashedBorder, styles.modLabeledIconHeight)}>
-              <LabeledIconButton
-                hideLabel={hideLabel(props.intl.locale)}
-                imgSrc={copyIcon}
-                title={props.intl.formatMessage(messages.copy)}
-                onClick={props.onCopyToClipboard}
-              />
-              <LabeledIconButton
-                disabled={!(props.clipboardItems.length > 0)}
-                hideLabel={hideLabel(props.intl.locale)}
-                imgSrc={pasteIcon}
-                title={props.intl.formatMessage(messages.paste)}
-                onClick={props.onPasteFromClipboard}
-              />
-            </InputGroup>
-            <InputGroup className={classNames(styles.modDashedBorder, styles.modLabeledIconHeight)}>
-              <LabeledIconButton
-                hideLabel={hideLabel(props.intl.locale)}
-                imgSrc={deleteIcon}
-                title={props.intl.formatMessage(messages.delete)}
-                onClick={props.onDelete}
-              />
-            </InputGroup>
-          </MediaQuery>
-          {/* Copy/Paste/Delete — narrow screen (width <= 1549): dropdown */}
-          <MediaQuery maxWidth={1549}>
-            <InputGroup className={classNames(styles.modDashedBorder, styles.modLabeledIconHeight)}>
-              <Dropdown
-                className={styles.modUnselect}
-                enterExitTransitionDurationMs={20}
-                popoverContent={
-                  <InputGroup className={styles.modContextMenu}>
-                    <Button className={styles.modMenuItem} onClick={props.onCopyToClipboard}>
-                      <TWRenderRecoloredImage className={styles.menuItemIcon} draggable={false} src={copyIcon} />
-                      <span>{props.intl.formatMessage(messages.copy)}</span>
-                    </Button>
-                    <Button
-                      className={classNames(styles.modMenuItem, {
-                        [styles.modDisabled]: !(props.clipboardItems.length > 0)
-                      })}
-                      disabled={!(props.clipboardItems.length > 0)}
-                      onClick={props.onPasteFromClipboard}
-                    >
-                      <TWRenderRecoloredImage className={styles.menuItemIcon} draggable={false} src={pasteIcon} />
-                      <span>{props.intl.formatMessage(messages.paste)}</span>
-                    </Button>
-                    <Button className={styles.modMenuItem} onClick={props.onDelete}>
-                      <TWRenderRecoloredImage className={styles.menuItemIcon} draggable={false} src={deleteIcon} />
-                      <span>{props.intl.formatMessage(messages.delete)}</span>
-                    </Button>
-                  </InputGroup>
-                }
-                tipSize={0.01}
-              >
-                {props.intl.formatMessage(messages.more)}
-              </Dropdown>
-            </InputGroup>
-          </MediaQuery>
-          <InputGroup className={classNames(styles.modDashedBorder, styles.modLabeledIconHeight)}>
+          <InputGroup className={styles.modLabeledIconHeight}>
             <LabeledIconButton
               hideLabel={props.intl.locale !== 'en'}
               imgSrc={flipHorizontalIcon}
@@ -389,7 +347,7 @@ const ModeToolsComponent = (props) => {
           </MediaQuery>
           {/* Boolean operations — narrow screen (width <= 1549): dropdown */}
           <MediaQuery maxWidth={1549}>
-            <InputGroup className={classNames(styles.modDashedBorder, styles.modLabeledIconHeight)}>
+            <InputGroup className={styles.modLabeledIconHeight}>
               <Dropdown
                 className={styles.modUnselect}
                 enterExitTransitionDurationMs={20}
@@ -439,7 +397,12 @@ const ModeToolsComponent = (props) => {
                 }
                 tipSize={0.01}
               >
-                {props.intl.formatMessage(messages.boolean)}
+                <TWRenderRecoloredImage
+                  className={styles.toolsDropdownIcon}
+                  draggable={false}
+                  src={uniteIcon}
+                  title={props.intl.formatMessage(messages.boolean)}
+                />
               </Dropdown>
             </InputGroup>
           </MediaQuery>

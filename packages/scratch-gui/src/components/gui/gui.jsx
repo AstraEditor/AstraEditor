@@ -1,17 +1,12 @@
 import classNames from 'classnames';
-import omit from 'lodash.omit';
 import PropTypes from 'prop-types';
 import React, { useLayoutEffect, useState, useEffect, useRef } from 'react';
-import { defineMessages, FormattedMessage, injectIntl, intlShape } from 'react-intl';
-import { connect, dispatch } from 'react-redux';
-import MediaQuery from 'react-responsive';
-import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
-import tabStyles from 'react-tabs/style/react-tabs.css';
+import { injectIntl, intlShape } from 'react-intl';
+import { connect } from 'react-redux';
 import VM from 'scratch-vm';
 
 import Blocks from '../../containers/blocks.jsx';
 import CostumeTab from '../../containers/costume-tab.jsx';
-import TargetPane from '../../containers/target-pane.jsx';
 import SoundTab from '../../containers/sound-tab.jsx';
 import StageWrapper from '../../containers/stage-wrapper.jsx';
 import Loader from '../loader/loader.jsx';
@@ -19,13 +14,21 @@ import Box from '../box/box.jsx';
 import MenuBar from '../menu-bar/menu-bar.jsx';
 import CostumeLibrary from '../../containers/costume-library.jsx';
 import BackdropLibrary from '../../containers/backdrop-library.jsx';
-import Watermark from '../../containers/watermark.jsx';
-import MonacoEditor from '../../containers/monaco-editor.jsx';
-
-import Backpack from '../../containers/backpack.jsx';
+import SpriteLibrary from '../../containers/sprite-library.jsx';
+import MobileToolbar from '../ae-mobile/mobile-toolbar.jsx';
+import MobileSpritePanel from '../ae-mobile/mobile-sprite-panel.jsx';
+import MobileMorePanel from '../ae-mobile/mobile-more-panel.jsx';
+import MobileScreen from '../ae-mobile/mobile-screen.jsx';
+import usePresence from '../ae-mobile/use-presence.js';
+import { RotateStageIcon } from '../ae-mobile/icons.jsx';
+import LanguageMenu from '../menu-bar/language-menu.jsx';
+import TWGuiThemeMenu from '../menu-bar/tw-theme-gui.jsx';
+import TWBlocksThemeMenu from '../menu-bar/tw-theme-blocks.jsx';
+import TWAccentThemeMenu from '../menu-bar/tw-theme-accent.jsx';
 import BrowserModal from '../browser-modal/browser-modal.jsx';
 import TipsLibrary from '../../containers/tips-library.jsx';
 import Cards from '../../containers/cards.jsx';
+import Backpack from '../../containers/backpack.jsx';
 import Alerts from '../../containers/alerts.jsx';
 import DragLayer from '../../containers/drag-layer.jsx';
 import ConnectionModal from '../../containers/connection-modal.jsx';
@@ -43,43 +46,48 @@ import CustomThemeModal from '../../containers/tw-custom-theme-modal.jsx';
 import AEReadMe from '../../containers/ae-readme.jsx';
 import AeFeaturesModal from '../../containers/ae-features-modal.jsx';
 import version from '../../lib/ae-version.js';
+import { elementAtPoint, closestFromPoint } from '../../lib/drag-zone';
+import DragConstants from '../../lib/drag-constants';
+import installDropZonePatch from '../../lib/backpack-drop-zone';
 import { loadData } from '../ae-readme/ae-readme.jsx';
 
 import { openAeFeaturesModal } from '../../reducers/modals.js';
 
 import ExtensionManager from '../extension-chooser/extension-chooser.jsx';
+import MonacoEditor from '../../containers/monaco-editor.jsx';
+import MoreFilePage from '../ae-mobile/more-file-page.jsx';
+import MoreViewPage from '../ae-mobile/more-view-page.jsx';
+import MoreAboutPage from '../ae-mobile/more-about-page.jsx';
+import { persistTheme } from '../../lib/themes/themePersistance.js';
+import { setTheme } from '../../reducers/theme.js';
+import { setProjectTitle } from '../../reducers/project-title';
 import PreviewExt from '../../containers/ae-preview-ext.jsx';
 
-import { STAGE_SIZE_MODES, FIXED_WIDTH, UNCONSTRAINED_NON_STAGE_WIDTH } from '../../lib/layout-constants';
-import { getStageDimensions, resolveStageSize } from '../../lib/screen-utils';
+import { closeSpriteLibrary, openReadme, openSettingsModal } from '../../reducers/modals.js';
+import {
+  BLOCKS_TAB_INDEX,
+  COSTUMES_TAB_INDEX,
+  MONACO_EDITOR_TAB_INDEX,
+  SOUNDS_TAB_INDEX
+} from '../../reducers/editor-tab';
+import { setFullScreen } from '../../reducers/mode';
+import { updateAssetDrag } from '../../reducers/asset-drag';
+import { setHoveredSprite } from '../../reducers/hovered-target';
+
+import { STAGE_SIZE_MODES } from '../../lib/layout-constants';
+import { resolveStageSize } from '../../lib/screen-utils';
 import { Theme } from '../../lib/themes';
-import { MONACO_EDITOR_TAB_INDEX } from '../../reducers/editor-tab';
 
 import { isRendererSupported, isBrowserSupported } from '../../lib/tw-environment-support-prober';
 
 import styles from './gui.css';
 import addExtensionIcon from './icon--extensions.svg';
-import codeIcon from '!../../lib/tw-recolor/build!./icon--code.svg';
-import costumesIcon from '!../../lib/tw-recolor/build!./icon--costumes.svg';
-import soundsIcon from '!../../lib/tw-recolor/build!./icon--sounds.svg';
-import monacoIcon from '!../../lib/tw-recolor/build!./icon--monaco.svg';
-import readmeIcon from '!../../lib/tw-recolor/build!./readme.svg';
-import { openReadme } from '../../reducers/modals.js';
-
 import { get, reset, STORAGE_KEY } from '../../lib/settings.js';
 /* 检测设置 */
 
 if (localStorage.getItem(STORAGE_KEY) === 'undefined' || localStorage.getItem(STORAGE_KEY) === undefined) {
   reset();
 }
-const storedSettings = localStorage.getItem(STORAGE_KEY);
-let vscodeLayoutRef = false;
-try {
-  vscodeLayoutRef = JSON.parse(storedSettings).EnableVSCodeLayout;
-} catch (e) {
-  vscodeLayoutRef = false;
-}
-
 const getFullscreenBackgroundColor = () => {
   const params = new URLSearchParams(location.search);
   if (params.has('fullscreen-background')) {
@@ -93,6 +101,17 @@ const getFullscreenBackgroundColor = () => {
 
 const fullscreenBackgroundColor = getFullscreenBackgroundColor();
 
+// Drag types that transfer something into the sprite panel. Reordering a sprite inside
+// the panel should leave the panel open, everything else closes it once dropped.
+const PANEL_DROP_TYPES = [
+  DragConstants.COSTUME,
+  DragConstants.SOUND,
+  DragConstants.BACKPACK_COSTUME,
+  DragConstants.BACKPACK_SOUND,
+  DragConstants.BACKPACK_SPRITE,
+  DragConstants.BACKPACK_CODE
+];
+
 const GUIComponent = (props) => {
   const {
     accountNavOpen,
@@ -103,7 +122,11 @@ const GUIComponent = (props) => {
     authorUsername,
     basePath,
     backdropLibraryVisible,
+    assetDragging,
+    assetDragType,
     backpackHost,
+    blockDragging,
+    hoveredSpriteId,
     backpackVisible,
     blocksId,
     blocksTabVisible,
@@ -123,11 +146,13 @@ const GUIComponent = (props) => {
     costumeLibraryVisible,
     costumesTabVisible,
     customStageSize,
+    editingTarget,
     enableCommunity,
     intl,
     isCreating,
     isEmbedded,
     isFullScreen,
+    isPlayerHome,
     isPlayerOnly,
     isRtl,
     isShared,
@@ -174,6 +199,10 @@ const GUIComponent = (props) => {
     showOpenFilePicker,
     showSaveFilePicker,
     soundsTabVisible,
+    spriteLibraryVisible,
+    sprites,
+    stage,
+    projectTitle,
     stageSizeMode,
     targetIsStage,
     telemetryModalVisible,
@@ -196,7 +225,7 @@ const GUIComponent = (props) => {
     dispatch,
     aeFeaturesModalVisible,
     ...componentProps
-  } = omit(props, '');
+  } = props;
   const updateCanShowReadme = () => {
     if (!vm.editingTarget || !vm.editingTarget.comments) {
       setCanShowReadme(false);
@@ -216,6 +245,236 @@ const GUIComponent = (props) => {
     updateCanShowReadme;
   });
   const [loaderExiting, setLoaderExiting] = useState(false);
+  const [spritePanelOpen, setSpritePanelOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [morePage, setMorePage] = useState(null);
+  // The drawers keep their open flag for logic, but stay mounted for one exit
+  // animation so they can slide away instead of disappearing in a frame.
+  const spritePanel = usePresence(spritePanelOpen);
+  const morePanel = usePresence(moreOpen);
+  const [isRunning, setIsRunning] = useState(false);
+  const [backpackExpanded, setBackpackExpanded] = useState(false);
+  // Fullscreen only: presents the stage rotated 90 degrees so a 4:3 project can
+  // fill a portrait phone instead of being letterboxed to a thin strip.
+  const [stagePortrait, setStagePortrait] = useState(false);
+  // Latest "which sprite tile is hovered" value, readable from timer callbacks without
+  // re-creating them on every hover change.
+  const hoveredSpriteRef = useRef(hoveredSpriteId);
+  useEffect(() => {
+    hoveredSpriteRef.current = hoveredSpriteId;
+  }, [hoveredSpriteId]);
+  // Pointer position shared with the drag timer; must survive the effect rebuilds caused
+  // by the sprite panel opening during a drag.
+  const pointerRef = useRef({ x: 0, y: 0 });
+  const wasDraggingRef = useRef(false);
+
+  // Drag zones are resolved from the pointer position: HTML5 drag targets can be the
+  // drag image or the body, and Blockly drags move the stack on a drag surface that sits
+  // under the cursor, so event.target is not reliable here.
+  const resolveDragZone = (x, y) => {
+    const element = elementAtPoint(x, y);
+    if (!element || !element.closest) return null;
+    if (element.closest('[data-ae-toolbar]')) return 'toolbar';
+    if (element.closest('[data-ae-backpack]')) return 'backpack';
+    if (element.closest('[data-ae-sprite-panel]')) return 'panel';
+    return 'outside';
+  };
+
+  const applyDragZone = (zone) => {
+    if (!zone) return;
+    if (zone === 'toolbar') {
+      if (!spritePanelOpen) {
+        setSpritePanelOpen(true);
+        setBackpackExpanded(false);
+      }
+      return;
+    }
+    if (zone === 'backpack') {
+      setBackpackExpanded(true);
+      return;
+    }
+    // Never close the panel while something is being dragged: the panel owns both drag
+    // sources (sprite tiles) and drop targets (the sprite grid), and unmounting it mid
+    // drag leaves the drag without a source to finish it.
+    setBackpackExpanded(false);
+  };
+
+  // The backpack and the sprite panel float over the blocks canvas; teach Blockly that a
+  // drop on them ends the drag outside the workspace.
+  useEffect(() => {
+    installDropZonePatch();
+  }, []);
+
+  // A drag can outlive the component that started it (its tile unmounts with the panel)
+  // and then nothing dispatches `dragging: false`: the drag image stays pinned to the
+  // cursor and the editor stops responding. Only the leftover case is cleaned up here,
+  // after the normal end-of-drag handlers had their turn.
+  const assetDragRef = useRef({ dragging: assetDragging, type: assetDragType });
+  useEffect(() => {
+    assetDragRef.current = { dragging: assetDragging, type: assetDragType };
+  }, [assetDragging, assetDragType]);
+
+  useEffect(() => {
+    if (!assetDragging) return undefined;
+    const pointer = { x: 0, y: 0 };
+    const track = (event) => {
+      const touch = event.touches && event.touches[0];
+      const source = touch || event;
+      if (typeof source.clientX !== 'number') return;
+      pointer.x = source.clientX;
+      pointer.y = source.clientY;
+    };
+    let timer = null;
+    const handleRelease = () => {
+      if (timer) return;
+      // Let the drag source finish its own drop first (it dispatches on mouseup too).
+      timer = setTimeout(() => {
+        timer = null;
+        const { dragging, type } = assetDragRef.current;
+        if (dragging) {
+          dispatch(
+            updateAssetDrag({
+              img: null,
+              currentOffset: null,
+              dragging: false,
+              dragType: null,
+              index: null
+            })
+          );
+        }
+        // Dropping an asset on the sprite panel is a one-shot action; leaving the panel
+        // open afterwards just blocks the editor behind its scrim.
+        if (PANEL_DROP_TYPES.includes(type) && closestFromPoint(pointer.x, pointer.y, '[data-ae-sprite-panel]')) {
+          setSpritePanelOpen(false);
+        }
+      }, 0);
+    };
+    document.addEventListener('pointermove', track);
+    document.addEventListener('touchmove', track, { passive: true });
+    document.addEventListener('mouseup', handleRelease);
+    document.addEventListener('touchend', handleRelease);
+    document.addEventListener('touchcancel', handleRelease);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('pointermove', track);
+      document.removeEventListener('touchmove', track, { passive: true });
+      document.removeEventListener('mouseup', handleRelease);
+      document.removeEventListener('touchend', handleRelease);
+      document.removeEventListener('touchcancel', handleRelease);
+    };
+  }, [assetDragging, dispatch]);
+
+  // Blockly drags don't fire HTML5 drag events, so watch the drag surface and the pointer.
+  useEffect(() => {
+    if (isFullScreen) return undefined;
+    // The pointer lives in a ref: this effect is rebuilt whenever the panel opens, and a
+    // local variable would lose the position and stop resolving the hovered sprite.
+    const pointer = pointerRef.current;
+    const handlePointerMove = (event) => {
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+    };
+    // Touch drags go through touchmove; keep a position for those too. The check runs
+    // right away because a finger drag has no hover state to fall back on.
+    const handleTouchMove = (event) => {
+      const touch = event.touches && event.touches[0];
+      if (!touch) return;
+      pointer.x = touch.clientX;
+      pointer.y = touch.clientY;
+      check();
+    };
+    // Same value, painted straight onto the DOM: the tile highlight must be visible even
+    // if the component tree does not re-render fast enough during a drag.
+    const highlightTile = (spriteId) => {
+      const tiles = document.querySelectorAll('[data-ae-sprite-id]');
+      for (let i = 0; i < tiles.length; i++) {
+        const tile = tiles[i];
+        const isTarget = spriteId !== null && tile.getAttribute('data-ae-sprite-id') === spriteId;
+        if (isTarget !== tile.classList.contains('ae-sprite-drop-hover')) {
+          tile.classList.toggle('ae-sprite-drop-hover', isTarget);
+        }
+      }
+    };
+    const setHovered = (spriteId) => {
+      highlightTile(spriteId);
+      if (spriteId !== hoveredSpriteRef.current) {
+        dispatch(setHoveredSprite(spriteId));
+      }
+    };
+    // While dragging, mouseover is the most reliable signal: it fires on every element
+    // the cursor travels over, including when the panel is inserted under a still pointer.
+    const handleMouseOver = (event) => {
+      if (!assetDragging && !document.querySelector('.blocklyDragging')) return;
+      const target = event.target;
+      const tile = target && target.closest && target.closest('[data-ae-sprite-id]');
+      setHovered(tile ? tile.getAttribute('data-ae-sprite-id') : null);
+    };
+    const check = () => {
+      // Scratch-Blocks puts .blocklyDragging on the block being dragged; costumes and
+      // sounds are dragged through the assetDrag redux state instead.
+      const dragging = Boolean(document.querySelector('.blocklyDragging')) || assetDragging;
+      if (!dragging) {
+        if (wasDraggingRef.current) {
+          wasDraggingRef.current = false;
+          setBackpackExpanded(false);
+          highlightTile(null);
+        }
+        return;
+      }
+      wasDraggingRef.current = true;
+      applyDragZone(resolveDragZone(pointer.x, pointer.y));
+      // Track which sprite tile is under the pointer for the duration of the drag. Mouse
+      // enter events are not dependable while something is being dragged, and both the
+      // tile highlight and "drop blocks on another sprite" read this state.
+      const tile = closestFromPoint(pointer.x, pointer.y, '[data-ae-sprite-id]');
+      setHovered(tile ? tile.getAttribute('data-ae-sprite-id') : null);
+    };
+    const interval = setInterval(check, 120);
+    document.addEventListener('pointermove', handlePointerMove);
+    document.addEventListener('mousemove', handlePointerMove);
+    document.addEventListener('mouseover', handleMouseOver, true);
+    document.addEventListener('touchmove', handleTouchMove, { passive: true });
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener('pointermove', handlePointerMove);
+      document.removeEventListener('mousemove', handlePointerMove);
+      document.removeEventListener('mouseover', handleMouseOver, true);
+      document.removeEventListener('touchmove', handleTouchMove, { passive: true });
+    };
+  }, [assetDragging, isFullScreen, spritePanelOpen]);
+
+  useEffect(() => {
+    if (!vm) return undefined;
+    const handleStart = () => setIsRunning(true);
+    const handleStop = () => setIsRunning(false);
+    vm.on('PROJECT_RUN_START', handleStart);
+    vm.on('PROJECT_RUN_STOP', handleStop);
+    return () => {
+      vm.off('PROJECT_RUN_START', handleStart);
+      vm.off('PROJECT_RUN_STOP', handleStop);
+    };
+  }, [vm]);
+  const [isPaused, setIsPaused] = useState(() => Boolean(vm && vm.runtime && vm.runtime.paused));
+
+  // The editor only works in landscape; ask the platform to lock it when possible.
+  useEffect(() => {
+    const orientation = window.screen && window.screen.orientation;
+    if (orientation && typeof orientation.lock === 'function') {
+      orientation.lock('landscape').catch(() => {});
+    }
+  }, []);
+
+  // Keep the pause button in sync when the runtime is paused by something else (e.g. an addon).
+  useEffect(() => {
+    if (!vm || !vm.runtime) return undefined;
+    const handlePauseChange = () => setIsPaused(Boolean(vm.runtime.paused));
+    vm.runtime.on('PROJECT_PAUSED', handlePauseChange);
+    vm.runtime.on('PROJECT_RESUMED', handlePauseChange);
+    return () => {
+      vm.runtime.off('PROJECT_PAUSED', handlePauseChange);
+      vm.runtime.off('PROJECT_RESUMED', handlePauseChange);
+    };
+  }, [vm]);
   useEffect(() => {
     if (!vm) return;
 
@@ -302,314 +561,395 @@ const GUIComponent = (props) => {
       }
     }
   }, []);
-  const tabClassNames = {
-    tabs: styles.tabs,
-    tab: classNames(tabStyles.reactTabsTab, styles.tab),
-    tabList: classNames(tabStyles.reactTabsTabList, styles.tabList),
-    tabPanel: classNames(tabStyles.reactTabsTabPanel, styles.tabPanel),
-    tabPanelSelected: classNames(tabStyles.reactTabsTabPanelSelected, styles.isSelected),
-    tabSelected: classNames(tabStyles.reactTabsTabSelected, styles.isSelected),
-    vscode: styles.vscode,
-    vscodeList: styles.vscodeList
+  const stageSize = resolveStageSize(stageSizeMode, true);
+
+  // Leaving the fullscreen stage always returns to the landscape presentation.
+  useEffect(() => {
+    if (!isFullScreen) setStagePortrait(false);
+  }, [isFullScreen]);
+
+  const handleRotateStage = () => {
+    setStagePortrait(!stagePortrait);
+    // The stage measures itself on window resize; rotating is a layout change
+    // the renderer cannot see on its own.
+    window.setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
   };
 
-  const unconstrainedWidth =
-    UNCONSTRAINED_NON_STAGE_WIDTH + FIXED_WIDTH + Math.max(0, customStageSize.width - FIXED_WIDTH);
+  // Sprites, costumes, sounds and backpack items use HTML5 drag events.
+  useEffect(() => {
+    const handleDragOver = (event) => {
+      applyDragZone(resolveDragZone(event.clientX, event.clientY));
+    };
+    document.addEventListener('dragover', handleDragOver, true);
+    return () => document.removeEventListener('dragover', handleDragOver, true);
+  });
+
+  const handleDragEnd = () => {
+    setBackpackExpanded(false);
+  };
+  let activeScreen = 'code';
+  if (activeTabIndex === COSTUMES_TAB_INDEX) activeScreen = 'costumes';
+  else if (activeTabIndex === SOUNDS_TAB_INDEX) activeScreen = 'sounds';
+  else if (activeTabIndex === MONACO_EDITOR_TAB_INDEX) activeScreen = 'monaco';
+
+  const handleSwitchScreen = (screen) => {
+    dispatch(setFullScreen(false));
+    if (screen === 'costumes') {
+      onActivateTab(COSTUMES_TAB_INDEX);
+    } else if (screen === 'monaco') {
+      onActivateTab(MONACO_EDITOR_TAB_INDEX);
+    } else if (screen === 'sounds') {
+      onActivateTab(SOUNDS_TAB_INDEX);
+    } else {
+      onActivateTab(BLOCKS_TAB_INDEX);
+    }
+  };
+
+  const handleStart = () => {
+    vm.start();
+    vm.greenFlag();
+    setIsPaused(false);
+  };
+
+  const handleStop = () => {
+    vm.stopAll();
+    setIsPaused(false);
+  };
+
+  const handlePause = () => {
+    setIsPaused(Boolean(vm.togglePause()));
+  };
+
+  const handleMoreEntry = (entry) => {
+    if (entry === 'addons') {
+      setMoreOpen(false);
+      if (onClickAddonSettings) onClickAddonSettings();
+      return;
+    }
+    setMorePage(entry);
+  };
+
+  const alwaysEnabledModals = (
+    <React.Fragment>
+      <TWSecurityManager securityManager={securityManager} />
+      <TWRestorePointManager />
+      {usernameModalVisible && <TWUsernameModal />}
+      {settingsModalVisible && <TWSettingsModal />}
+      {customExtensionModalVisible && <TWCustomExtensionModal />}
+      {fontsModalVisible && <TWFontsModal />}
+      {unknownPlatformModalVisible && <TWUnknownPlatformModal />}
+      {invalidProjectModalVisible && <TWInvalidProjectModal />}
+      {customThemeVisible && <CustomThemeModal />}
+      {readmeModalVisible && <AEReadMe />}
+      {extensionManagerVisible && (
+        <ExtensionManager
+          vm={vm}
+          onRequestClose={onRequestCloseExtensionManager}
+          onOpenExtensionLibrary={onOpenExtensionLibrary}
+          onOpenCodeLibrary={onOpenExtensionEditor}
+          onOpenCustomExtensionModal={onOpenCustomExtensionModal}
+          dispatch={dispatch}
+        />
+      )}
+      {previewExtVisible && <PreviewExt />}
+      {aeFeaturesModalVisible && <AeFeaturesModal />}
+    </React.Fragment>
+  );
+
+  // Closing only flips the flag: the page is deliberately left alone so the
+  // panel slides out showing what the user was looking at, not the entry list.
+  // It is reset when the panel is opened again.
+  const closeMorePanel = () => {
+    setMoreOpen(false);
+  };
+
+  const morePageContent =
+    morePage === 'file' ? (
+      <MoreFilePage
+        projectTitle={projectTitle}
+        vm={vm}
+        onOpenExtensionEditor={onOpenExtensionEditor}
+        onStartSelectingFileUpload={onStartSelectingFileUpload}
+        onToggle={closeMorePanel}
+      />
+    ) : morePage === 'view' ? (
+      <MoreViewPage
+        theme={theme}
+        onChangeTheme={(key, value) => {
+          const nextTheme = theme.set(key, value);
+          dispatch(setTheme(nextTheme));
+          persistTheme(nextTheme);
+        }}
+      />
+    ) : morePage === 'projectSettings' ? (
+      <TWSettingsModal inline where="settings" />
+    ) : morePage === 'editorSettings' ? (
+      <TWSettingsModal inline where="ae" />
+    ) : morePage === 'about' ? (
+      <MoreAboutPage />
+    ) : null;
 
   return (
-    <MediaQuery minWidth={unconstrainedWidth}>
-      {(isUnconstrained) => {
-        const stageSize = resolveStageSize(stageSizeMode, isUnconstrained);
-        const stageDimensions = getStageDimensions(stageSize, customStageSize, false);
-        const stageColumnWidth = stageDimensions.width + 2;
+    <Box className={styles.pageWrapper} dir={isRtl ? 'rtl' : 'ltr'}>
+      {alwaysEnabledModals}
+      {telemetryModalVisible ? (
+        <TelemetryModal
+          isRtl={isRtl}
+          isTelemetryEnabled={isTelemetryEnabled}
+          onCancel={onTelemetryModalCancel}
+          onOptIn={onTelemetryModalOptIn}
+          onOptOut={onTelemetryModalOptOut}
+          onRequestClose={onRequestCloseTelemetryModal}
+          onShowPrivacyPolicy={onShowPrivacyPolicy}
+        />
+      ) : null}
+      {loading || loaderExiting ? (
+        <Loader isFullScreen isExiting={loaderExiting} />
+      ) : isCreating ? (
+        <Loader isFullScreen messageId="gui.loader.creating" />
+      ) : null}
+      {isBrowserSupported() ? null : <BrowserModal isRtl={isRtl} onClickDesktopSettings={onClickDesktopSettings} />}
+      {tipsLibraryVisible ? <TipsLibrary /> : null}
+      {cardsVisible ? <Cards /> : null}
+      {alertsVisible ? <Alerts className={styles.alertsContainer} /> : null}
+      {connectionModalVisible ? <ConnectionModal vm={vm} /> : null}
+      {costumeLibraryVisible ? <CostumeLibrary vm={vm} onRequestClose={onRequestCloseCostumeLibrary} /> : null}
+      {backdropLibraryVisible ? <BackdropLibrary vm={vm} onRequestClose={onRequestCloseBackdropLibrary} /> : null}
+      {spriteLibraryVisible ? (
+        <SpriteLibrary
+          vm={vm}
+          onActivateBlocksTab={() => onActivateTab(BLOCKS_TAB_INDEX)}
+          onRequestClose={() => dispatch(closeSpriteLibrary())}
+        />
+      ) : null}
 
-        const alwaysEnabledModals = (
-          <React.Fragment>
-            <TWSecurityManager securityManager={securityManager} />
-            <TWRestorePointManager />
-            {usernameModalVisible && <TWUsernameModal />}
-            {settingsModalVisible && <TWSettingsModal />}
-            {customExtensionModalVisible && <TWCustomExtensionModal />}
-            {fontsModalVisible && <TWFontsModal />}
-            {unknownPlatformModalVisible && <TWUnknownPlatformModal />}
-            {invalidProjectModalVisible && <TWInvalidProjectModal />}
-            {customThemeVisible && <CustomThemeModal />}
-            {readmeModalVisible && <AEReadMe />}
-            {extensionManagerVisible && (
-              <ExtensionManager
+      {isPlayerOnly ? (
+        <React.Fragment>
+          {isWindowFullScreen ? (
+            <div
+              className={styles.fullscreenBackground}
+              style={{
+                backgroundColor: fullscreenBackgroundColor
+              }}
+            />
+          ) : null}
+          {isFullScreen ? (
+            <Box className={classNames(styles.stageHost, { [styles.isPortrait]: stagePortrait })}>
+              <StageWrapper
+                hideStageHeader
+                isFullScreen
+                isEmbedded={isEmbedded}
+                isPlayerHome={isPlayerHome}
+                isPortrait={stagePortrait}
+                isRendererSupported={isRendererSupported()}
+                isRtl={isRtl}
+                loading={loading}
+                stageSize={STAGE_SIZE_MODES.full}
                 vm={vm}
-                onRequestClose={onRequestCloseExtensionManager}
-                onOpenExtensionLibrary={onOpenExtensionLibrary}
-                onOpenCodeLibrary={onOpenExtensionEditor}
-                onOpenCustomExtensionModal={onOpenCustomExtensionModal}
-                dispatch={dispatch}
               />
-            )}
-            {previewExtVisible && <PreviewExt />}
-            {aeFeaturesModalVisible && <AeFeaturesModal />}
-          </React.Fragment>
-        );
-
-        return isPlayerOnly ? (
-          <React.Fragment>
-            {/* TW: When the window is fullscreen, use an element to display the background color */}
-            {/* The default color for transparency is inconsistent between browsers and there isn't an existing */}
-            {/* element for us to style that fills the entire screen. */}
-            {isWindowFullScreen ? (
-              <div
-                className={styles.fullscreenBackground}
-                style={{
-                  backgroundColor: fullscreenBackgroundColor
-                }}
-              />
-            ) : null}
+            </Box>
+          ) : (
             <StageWrapper
-              isFullScreen={isFullScreen}
+              isFullScreen={false}
               isEmbedded={isEmbedded}
+              isPlayerHome={isPlayerHome}
               isRendererSupported={isRendererSupported()}
               isRtl={isRtl}
               loading={loading}
               stageSize={STAGE_SIZE_MODES.full}
               vm={vm}
-            >
-              {alertsVisible ? <Alerts className={styles.alertsContainer} /> : null}
-            </StageWrapper>
-            {alwaysEnabledModals}
-          </React.Fragment>
-        ) : (
-          <Box
-            className={styles.pageWrapper}
-            dir={isRtl ? 'rtl' : 'ltr'}
-            style={{
-              minWidth: 1024 + Math.max(0, customStageSize.width - 480),
-              minHeight: 640 + Math.max(0, customStageSize.height - 360)
-            }}
-            {...componentProps}
-          >
-            {alwaysEnabledModals}
-            {telemetryModalVisible ? (
-              <TelemetryModal
-                isRtl={isRtl}
-                isTelemetryEnabled={isTelemetryEnabled}
-                onCancel={onTelemetryModalCancel}
-                onOptIn={onTelemetryModalOptIn}
-                onOptOut={onTelemetryModalOptOut}
-                onRequestClose={onRequestCloseTelemetryModal}
-                onShowPrivacyPolicy={onShowPrivacyPolicy}
-              />
-            ) : null}
-            {loading || loaderExiting ? (
-              <Loader isFullScreen isExiting={loaderExiting} />
-            ) : isCreating ? (
-              <Loader isFullScreen messageId="gui.loader.creating" />
-            ) : null}
-            {isBrowserSupported() ? null : (
-              <BrowserModal isRtl={isRtl} onClickDesktopSettings={onClickDesktopSettings} />
-            )}
-            {tipsLibraryVisible ? <TipsLibrary /> : null}
-            {cardsVisible ? <Cards /> : null}
-            {alertsVisible ? <Alerts className={styles.alertsContainer} /> : null}
-            {connectionModalVisible ? <ConnectionModal vm={vm} /> : null}
-            {costumeLibraryVisible ? <CostumeLibrary vm={vm} onRequestClose={onRequestCloseCostumeLibrary} /> : null}
-            {backdropLibraryVisible ? <BackdropLibrary vm={vm} onRequestClose={onRequestCloseBackdropLibrary} /> : null}
-            <MenuBar
-              accountNavOpen={accountNavOpen}
-              authorId={authorId}
-              authorThumbnailUrl={authorThumbnailUrl}
-              authorUsername={authorUsername}
-              canChangeLanguage={canChangeLanguage}
-              canChangeTheme={canChangeTheme}
-              canCreateCopy={canCreateCopy}
-              canCreateNew={canCreateNew}
-              canEditTitle={canEditTitle}
-              canManageFiles={canManageFiles}
-              canRemix={canRemix}
-              canSave={canSave}
-              canShare={canShare}
-              className={styles.menuBarPosition}
-              enableCommunity={enableCommunity}
-              isShared={isShared}
-              isTotallyNormal={isTotallyNormal}
-              logo={logo}
-              renderLogin={renderLogin}
-              showComingSoon={showComingSoon}
-              showOpenFilePicker={showOpenFilePicker}
-              showSaveFilePicker={showSaveFilePicker}
-              onClickAbout={onClickAbout}
-              onClickAccountNav={onClickAccountNav}
-              onClickAddonSettings={onClickAddonSettings}
-              onClickDesktopSettings={onClickDesktopSettings}
-              onClickMinimize={onClickMinimize}
-              onClickMaximize={onClickMaximize}
-              isMaximize={isMaximize}
-              onClickClose={onClickClose}
-              onClickNewWindow={onClickNewWindow}
-              onClickPackager={onClickPackager}
-              onClickLogo={onClickLogo}
-              onCloseAccountNav={onCloseAccountNav}
-              onLogOut={onLogOut}
-              onOpenRegistration={onOpenRegistration}
-              onProjectTelemetryEvent={onProjectTelemetryEvent}
-              onSeeCommunity={onSeeCommunity}
-              onShare={onShare}
-              onStartSelectingFileUpload={onStartSelectingFileUpload}
-              onToggleLoginOpen={onToggleLoginOpen}
-              onOpenExtensionEditor={onOpenExtensionEditor}
             />
-            <Box className={styles.bodyWrapper}>
-              <Box
-                className={styles.flexWrapper}
-                style={
-                  get('EnableMobileLayout')
-                    ? {
-                        flexDirection: 'column-reverse'
-                      }
-                    : {
-                        flexDirection: 'row'
-                      }
-                }
-              >
-                <Box className={styles.editorWrapper}>
-                  <Tabs
-                    forceRenderTabPanel
-                    className={
-                      vscodeLayoutRef ? `${tabClassNames.tabs} ${tabClassNames.vscodeList}` : tabClassNames.tabs
-                    }
-                    selectedIndex={activeTabIndex}
-                    selectedTabClassName={tabClassNames.tabSelected}
-                    selectedTabPanelClassName={tabClassNames.tabPanelSelected}
-                    onSelect={onActivateTab}
-                  >
-                    <TabList
-                      className={
-                        vscodeLayoutRef ? `${tabClassNames.tabList} ${tabClassNames.vscode}` : tabClassNames.tabList
-                      }
-                    >
-                      <Tab className={tabClassNames.tab}>
-                        <img draggable={false} src={codeIcon()} />
-                        <FormattedMessage
-                          defaultMessage="Code"
-                          description="Button to get to the code panel"
-                          id="gui.gui.codeTab"
-                        />
-                      </Tab>
-                      <Tab className={tabClassNames.tab}>
-                        <img draggable={false} src={costumesIcon()} />
-                        {targetIsStage ? (
-                          <FormattedMessage
-                            defaultMessage="Backdrops"
-                            description="Button to get to the backdrops panel"
-                            id="gui.gui.backdropsTab"
-                          />
-                        ) : (
-                          <FormattedMessage
-                            defaultMessage="Costumes"
-                            description="Button to get to the costumes panel"
-                            id="gui.gui.costumesTab"
-                          />
-                        )}
-                      </Tab>
-                      <Tab className={tabClassNames.tab}>
-                        <img draggable={false} src={soundsIcon()} />
-                        <FormattedMessage
-                          defaultMessage="Sounds"
-                          description="Button to get to the sounds panel"
-                          id="gui.gui.soundsTab"
-                        />
-                      </Tab>
-                      <Tab className={tabClassNames.tab}>
-                        <img draggable={false} src={monacoIcon()} />
-                        <FormattedMessage
-                          defaultMessage="Editor"
-                          description="Button to get to the monaco editor panel"
-                          id="gui.gui.monacoEditorTab"
-                        />
-                      </Tab>
-                      {canShowReadme && (
-                        <button className={styles.readmeButton} data-sa-readme-tab onClick={onOpenReadme}>
-                          {vscodeLayoutRef ? (
-                            <img
-                              src={readmeIcon()}
-                              draggable={false}
-                              alt="readme"
-                              style={{
-                                width: '24px'
-                              }}
-                            />
-                          ) : (
-                            'README'
-                          )}
-                        </button>
-                      )}
-                    </TabList>
-                    <TabPanel className={tabClassNames.tabPanel}>
-                      <Box className={styles.blocksWrapper}>
-                        <Blocks
-                          key={`${blocksId}/${theme.id}`}
-                          canUseCloud={canUseCloud}
-                          grow={1}
-                          isVisible={blocksTabVisible}
-                          options={{
-                            media: `${basePath}static/${theme.getBlocksMediaFolder()}/`
-                          }}
-                          stageSize={stageSize}
-                          onOpenCustomExtensionModal={onOpenCustomExtensionModal}
-                          theme={theme}
-                          vm={vm}
-                        />
-                      </Box>
-                      <Box className={styles.extensionButtonContainer}>
-                        <button className={styles.extensionButton} onClick={onExtensionButtonClick}>
-                          <img className={styles.extensionButtonIcon} draggable={false} src={addExtensionIcon} />
-                        </button>
-                      </Box>
-                      <Box className={styles.watermark}>
-                        <Watermark />
-                      </Box>
-                    </TabPanel>
-                    <TabPanel className={tabClassNames.tabPanel}>
-                      {costumesTabVisible ? <CostumeTab vm={vm} /> : null}
-                    </TabPanel>
-                    <TabPanel className={tabClassNames.tabPanel}>
-                      {soundsTabVisible ? <SoundTab vm={vm} /> : null}
-                    </TabPanel>
-                    <TabPanel className={tabClassNames.tabPanel}>
-                      <Box className={styles.monacoEditorWrapper}>
-                        <MonacoEditor vm={vm} />
-                      </Box>
-                    </TabPanel>
-                  </Tabs>
-                  {backpackVisible ? <Backpack host={backpackHost} /> : null}
-                </Box>
+          )}
+          {/* Fullscreen preview reuses the editor's floating toolbar: StageHeader
+              hides itself behind a hover zone, which a touch screen never hovers. */}
+          {isFullScreen ? (
+            <MobileToolbar
+              activeScreen="code"
+              isMoreOpen={false}
+              isPaused={isPaused}
+              isPortraitStage={stagePortrait}
+              isRunning={isRunning}
+              isSpritePanelOpen={false}
+              isStageOpen
+              onMore={() => {}}
+              onPause={handlePause}
+              onSprites={() => {}}
+              onStage={() => dispatch(setFullScreen(false))}
+              onStart={handleStart}
+              onStop={handleStop}
+              onSwitchScreen={() => {}}
+              vm={vm}
+            />
+          ) : null}
+        </React.Fragment>
+      ) : (
+        <Box className={styles.mobileBody} onDragEnd={handleDragEnd} onDrop={handleDragEnd}>
+          {/*
+            The stage has to stay mounted: vm.attachRenderer() is called inside the Stage
+            container, and the VM needs a renderer even while the stage is not visible.
+            While editing it is parked off screen, in full screen mode it covers the viewport.
+          */}
+          <Box className={classNames(styles.stageHost, { [styles.isPortrait]: isFullScreen && stagePortrait })}>
+            <StageWrapper
+              hideStageHeader
+              isFullScreen={isFullScreen}
+              isRendererSupported={isRendererSupported()}
+              isPortrait={stagePortrait}
+              isRtl={isRtl}
+              stageSize={STAGE_SIZE_MODES.full}
+              vm={vm}
+            />
+          </Box>
+          {isFullScreen ? null : (
+            <Box className={styles.mobileMain}>
+              {activeScreen === 'costumes' ? (
+                <MobileScreen>{costumesTabVisible ? <CostumeTab vm={vm} /> : null}</MobileScreen>
+              ) : null}
 
-                <Box
-                  className={classNames(styles.stageAndTargetWrapper, styles[stageSize])}
-                  style={
-                    activeTabIndex === MONACO_EDITOR_TAB_INDEX
-                      ? {
-                          display: 'none'
-                        }
-                      : {}
-                  }
-                >
-                  <StageWrapper
-                    isFullScreen={isFullScreen}
-                    isRendererSupported={isRendererSupported()}
-                    isRtl={isRtl}
+              {activeScreen === 'sounds' ? (
+                <MobileScreen>{soundsTabVisible ? <SoundTab vm={vm} /> : null}</MobileScreen>
+              ) : null}
+
+              {activeScreen === 'monaco' ? <MonacoEditor /> : null}
+
+              {/* Kept mounted so switching between code/costumes doesn't rebuild the Blockly workspace. */}
+              <Box
+                className={classNames(styles.workspaceArea, {
+                  [styles.isHidden]: activeScreen !== 'code'
+                })}
+              >
+                <Box className={styles.blocksWrapper}>
+                  <Blocks
+                    key={`${blocksId}/${theme.id}`}
+                    canUseCloud={canUseCloud}
+                    grow={1}
+                    isVisible={blocksTabVisible && activeScreen === 'code'}
+                    options={{
+                      media: `${basePath}static/${theme.getBlocksMediaFolder()}/`
+                    }}
                     stageSize={stageSize}
+                    onOpenCustomExtensionModal={onOpenCustomExtensionModal}
+                    theme={theme}
                     vm={vm}
                   />
-                  <Box className={styles.targetWrapper}>
-                    <TargetPane stageSize={stageSize} vm={vm} />
-                  </Box>
+                </Box>
+                <Box className={styles.extensionButtonContainer}>
+                  <button className={styles.extensionButton} onClick={onExtensionButtonClick}>
+                    <img className={styles.extensionButtonIcon} draggable={false} src={addExtensionIcon} />
+                  </button>
                 </Box>
               </Box>
+
+              {spritePanelOpen || moreOpen ? (
+                <div
+                  className={styles.panelScrim}
+                  onClick={() => {
+                    setSpritePanelOpen(false);
+                    setMoreOpen(false);
+                  }}
+                />
+              ) : null}
+
+              {/*
+                The backpack has to be mounted before a drag starts: its drop area is
+                measured from the DOM, and blocks / costumes / sounds are dropped based on
+                state that only exists while it is alive. Keeping it inside the sprite
+                panel meant it only appeared mid-drag, so every drop was lost.
+              */}
+              {backpackVisible ? (
+                <div className={styles.backpackDock} data-ae-backpack="true">
+                  <Backpack forceExpanded={backpackExpanded} host={backpackHost} />
+                </div>
+              ) : null}
+
+              {spritePanel.mounted ? (
+                <MobileSpritePanel
+                  editingTarget={editingTarget}
+                  isClosing={spritePanel.closing}
+                  stage={stage}
+                  vm={vm}
+                  onClose={() => setSpritePanelOpen(false)}
+                  onOpenCode={() => onActivateTab(BLOCKS_TAB_INDEX)}
+                />
+              ) : null}
+
+              {morePanel.mounted ? (
+                <MobileMorePanel
+                  isClosing={morePanel.closing}
+                  page={morePage}
+                  projectTitle={projectTitle}
+                  vm={vm}
+                  onClose={() => {
+                    setMoreOpen(false);
+                    setMorePage(null);
+                  }}
+                  onSelectEntry={handleMoreEntry}
+                  onUpdateTitle={(title) => dispatch(setProjectTitle(title))}
+                >
+                  {morePageContent}
+                </MobileMorePanel>
+              ) : null}
             </Box>
-            <DragLayer />
-          </Box>
-        );
-      }}
-    </MediaQuery>
+          )}
+
+          <MobileToolbar
+            activeScreen={activeScreen}
+            isMoreOpen={moreOpen}
+            isPaused={isPaused}
+            isPortraitStage={isFullScreen && stagePortrait}
+            isRunning={isRunning}
+            isSpritePanelOpen={spritePanelOpen}
+            isStageOpen={isFullScreen}
+            onMore={() => {
+              setSpritePanelOpen(false);
+              // Reset the sub-page when opening, never when closing: the panel
+              // animates out and must keep showing the page it was on.
+              if (!moreOpen) {
+                setMorePage(null);
+              }
+              setMoreOpen(!moreOpen);
+            }}
+            onPause={handlePause}
+            onSprites={() => {
+              setMoreOpen(false);
+              setSpritePanelOpen(!spritePanelOpen);
+            }}
+            onStage={() => dispatch(setFullScreen(!isFullScreen))}
+            onStart={handleStart}
+            onStop={handleStop}
+            onSwitchScreen={handleSwitchScreen}
+            vm={vm}
+          />
+        </Box>
+      )}
+
+      {/*
+        Fullscreen stage only, for both the editor and the preview page. The button
+        lives outside the rotated layer and is anchored in screen coordinates:
+        top-right while landscape, bottom-left while portrait, so it never ends up
+        under a thumb or off a corner.
+      */}
+      {isFullScreen ? (
+        <button
+          aria-label={intl.formatMessage({ defaultMessage: 'Rotate stage', id: 'ae.mobile.rotateStage' })}
+          className={classNames(styles.stageRotateButton, {
+            [styles.isPortraitAnchor]: stagePortrait
+          })}
+          title={intl.formatMessage({ defaultMessage: 'Rotate stage', id: 'ae.mobile.rotateStage' })}
+          onClick={handleRotateStage}
+        >
+          <RotateStageIcon className={styles.stageRotateIcon} />
+        </button>
+      ) : null}
+
+      <DragLayer />
+
+      {isFullScreen || isPlayerOnly ? null : (
+        <div className={styles.rotateHint}>
+          <span className={styles.rotateHintText}>请将设备横屏使用</span>
+        </div>
+      )}
+    </Box>
   );
 };
 const mapDispatchToProps = (dispatch) => ({
@@ -624,6 +964,10 @@ GUIComponent.propTypes = {
   authorUsername: PropTypes.oneOfType([PropTypes.string, PropTypes.bool]), // can be false
   backdropLibraryVisible: PropTypes.bool,
   backpackHost: PropTypes.string,
+  assetDragging: PropTypes.bool,
+  assetDragType: PropTypes.string,
+  blockDragging: PropTypes.bool,
+  hoveredSpriteId: PropTypes.string,
   backpackVisible: PropTypes.bool,
   basePath: PropTypes.string,
   blocksTabVisible: PropTypes.bool,
@@ -651,6 +995,7 @@ GUIComponent.propTypes = {
   isCreating: PropTypes.bool,
   isEmbedded: PropTypes.bool,
   isFullScreen: PropTypes.bool,
+  isPlayerHome: PropTypes.bool,
   isPlayerOnly: PropTypes.bool,
   isRtl: PropTypes.bool,
   isShared: PropTypes.bool,
@@ -695,6 +1040,7 @@ GUIComponent.propTypes = {
   showOpenFilePicker: PropTypes.func,
   showSaveFilePicker: PropTypes.func,
   soundsTabVisible: PropTypes.bool,
+  spriteLibraryVisible: PropTypes.bool,
   stageSizeMode: PropTypes.oneOf(Object.keys(STAGE_SIZE_MODES)),
   targetIsStage: PropTypes.bool,
   telemetryModalVisible: PropTypes.bool,
@@ -750,7 +1096,12 @@ const mapStateToProps = (state) => ({
   customThemeVisible: state.scratchGui.modals.customtheme,
   readmeModalVisible: state.scratchGui.modals.readme,
   previewExtVisible: state.scratchGui.modals.previewExt,
-  aeFeaturesModalVisible: state.scratchGui.modals.aeFeaturesModal
+  aeFeaturesModalVisible: state.scratchGui.modals.aeFeaturesModal,
+  editingTarget: state.scratchGui.targets.editingTarget,
+  sprites: state.scratchGui.targets.sprites,
+  stage: state.scratchGui.targets.stage,
+  spriteLibraryVisible: state.scratchGui.modals.spriteLibrary,
+  projectTitle: state.scratchGui.projectTitle
 });
 
 export default injectIntl(connect(mapStateToProps, mapDispatchToProps)(GUIComponent));

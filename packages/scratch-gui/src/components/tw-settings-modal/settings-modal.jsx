@@ -514,20 +514,20 @@ const LoadExtensionToDataURL = (props) => (
           id="tw.settingsModal.loadExtensionToDataURLHelp"
         />
         <WarningTip>
-            <FormattedMessage
-              defaultMessage="This will significantly increase the size of the .sb3 file."
-              id="tw.settingsModal.LoadExtensionToDataURLWarn"
-            />
+          <FormattedMessage
+            defaultMessage="This will significantly increase the size of the .sb3 file."
+            id="tw.settingsModal.LoadExtensionToDataURLWarn"
+          />
         </WarningTip>
       </>
     }
   />
-)
+);
 const WarningTip = (props) => {
   return <div className={styles.warning}>{props.children}</div>;
 };
 const SettingsModalComponent = (props) => {
-  const tabState = useState(props.where)
+  const tabState = useState(props.where);
   /** @type {'ae' | 'settings'} */
   const settingsTab = tabState[0];
   /** @type {(where: 'ae' | 'settings') => void} */
@@ -536,44 +536,41 @@ const SettingsModalComponent = (props) => {
   const update = () => {
     onUpdate(!settingsUpdate);
   };
-  return (
-    <Modal
-      className={styles.modalContent}
-      onRequestClose={props.onClose}
-      contentLabel={props.intl.formatMessage(messages.title)}
-      id="settingsModal"
-    >
-      <div
-        className={styles.Modaltab}
-        style={{
-          margin: '0'
-        }}
-      >
-        <button
-          className={settingsTab === 'settings' ? styles.tabButtonEnable : styles.tabButtonUnable}
+  const body = (
+    <React.Fragment>
+      {props.inline ? null : (
+        <div
+          className={styles.Modaltab}
           style={{
-            display: 'inline-block',
-            width: `50%`,
-            height: '100%'
+            margin: '0'
           }}
-          onClick={() => setSettingsTab('settings')}
         >
-          <FormattedMessage defaultMessage="Project" description="Settings modal tab" id="tw.settingsModal.project" />
-        </button>
-        <button
-          className={settingsTab === 'ae' ? styles.tabButtonEnable : styles.tabButtonUnable}
-          style={{
-            display: 'inline-block',
-            width: `50%`,
-            height: '100%'
-          }}
-          onClick={() => setSettingsTab('ae')}
-        >
-          AstraEditor
-        </button>
-      </div>
+          <button
+            className={settingsTab === 'settings' ? styles.tabButtonEnable : styles.tabButtonUnable}
+            style={{
+              display: 'inline-block',
+              width: `50%`,
+              height: '100%'
+            }}
+            onClick={() => setSettingsTab('settings')}
+          >
+            <FormattedMessage defaultMessage="Project" description="Settings modal tab" id="tw.settingsModal.project" />
+          </button>
+          <button
+            className={settingsTab === 'ae' ? styles.tabButtonEnable : styles.tabButtonUnable}
+            style={{
+              display: 'inline-block',
+              width: `50%`,
+              height: '100%'
+            }}
+            onClick={() => setSettingsTab('ae')}
+          >
+            AstraEditor
+          </button>
+        </div>
+      )}
 
-      <Box className={styles.body}>
+      <Box className={`${styles.body} modal-body`}>
         {settingsTab === 'settings' && (
           <>
             <Header>
@@ -649,31 +646,33 @@ const SettingsModalComponent = (props) => {
               onChange={(e) => {
                 set('loadExtensionToDataURL', e.target.checked);
                 update();
-              }} 
-            />
-            <Header>
-              <FormattedMessage
-                defaultMessage="Interface Settings"
-                description="Settings modal interface. settings"
-                id="tw.settingsModal.interfaceSettings"
-              />
-            </Header>
-            <EnableVSCodeLayout
-              value={get('EnableVSCodeLayout')}
-              onChange={(e) => {
-                set('EnableVSCodeLayout', e.target.checked);
-                location.reload();
-                update();
               }}
             />
           </>
         )}
       </Box>
+    </React.Fragment>
+  );
+
+  // `inline` renders the same settings UI inside the mobile side panel instead of a modal.
+  if (props.inline) {
+    return <Box className={styles.inlineBody}>{body}</Box>;
+  }
+
+  return (
+    <Modal
+      className={styles.modalContent}
+      onRequestClose={props.onClose}
+      contentLabel={props.intl.formatMessage(messages.title)}
+      id="settingsModal"
+    >
+      {body}
     </Modal>
   );
 };
 
 SettingsModalComponent.propTypes = {
+  inline: PropTypes.bool,
   intl: intlShape,
   onClose: PropTypes.func,
   isEmbedded: PropTypes.bool,

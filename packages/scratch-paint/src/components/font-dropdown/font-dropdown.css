@@ -25,17 +25,22 @@
   flex-direction: column;
 }
 
-.mod-unselect {
-  user-select: none;
-}
-
 .displayed-font-name {
   font-size: 0.8rem;
   overflow: hidden;
   white-space: nowrap;
 }
 
-.font-dropdown {
+.font-dropdown-wrap {
+  display: flex;
+  align-items: center;
+  user-select: none;
+}
+
+/* Trigger only. Kept off the Dropdown's className on purpose: that className is
+   forwarded to the popover container too, and this fixed size would clip the
+   font list down to a single row. */
+.font-dropdown-wrap [class*='dropdown_dropdown_'] {
   align-items: center;
   color: $text-primary;
   display: flex;

@@ -30,6 +30,20 @@ const STAGE_DIMENSION_DEFAULTS = {
 };
 
 /**
+ * Chrome around the stage on the player homepage: the project menu bar, the
+ * stage header (green flag / stop / fullscreen), and the breathing room above
+ * and below. Used to fit the preview into a phone screen instead of letting it
+ * overflow the viewport.
+ */
+const PLAYER_HOME_CHROME = {
+  menuBar: 48,
+  menuGap: 8,
+  stageHeader: 45,
+  margin: 8,
+  sideMargin: 12
+};
+
+/**
  * Get the current menu bar height from CSS custom property.
  * Plugins can override --stage-fullscreen-top to change this value.
  * @returns {number} menu bar height in pixels
@@ -79,9 +93,11 @@ const resolveStageSize = (stageSizeMode, isUnconstrained) => {
  * @param {STAGE_DISPLAY_SIZES} stageSize - the current fully-resolved stage size.
  * @param {{width: number, height: number}} customStageSize Custom stage size
  * @param {boolean} isFullScreen - true if full-screen mode is enabled.
+ * @param {boolean} isPortrait - true when the fullscreen viewer uses the portrait layout.
+ * @param {boolean} isPlayerHome - true on the project preview page (menu bar + stage header shown).
  * @return {StageDimensions} - an object describing the dimensions of the stage.
  */
-const getStageDimensions = (stageSize, customStageSize, isFullScreen) => {
+const getStageDimensions = (stageSize, customStageSize, isFullScreen, isPortrait, isPlayerHome) => {
   const stageDimensions = {
     heightDefault: customStageSize.height,
     widthDefault: customStageSize.width,
@@ -91,23 +107,54 @@ const getStageDimensions = (stageSize, customStageSize, isFullScreen) => {
   };
 
   if (isFullScreen) {
-    stageDimensions.height =
-      window.innerHeight -
-      STAGE_DIMENSION_DEFAULTS.menuHeightAdjustment -
-      getMenuBarHeight() -
-      STAGE_DIMENSION_DEFAULTS.fullScreenSpacingBorderAdjustment;
+    // The portrait viewer is a bare fullscreen surface: no stage header, no menu
+    // bar, nothing to subtract. That is what lets a portrait project (custom
+    // stage size) hug the screen edge to edge instead of floating in the middle.
+    if (isPortrait) {
+      // 2px accounts for the 1px fullscreen border on each side, so the rendered
+      // stage lands exactly on the viewport edges.
+      const maxWidth = window.innerWidth - 2;
+      const maxHeight = window.innerHeight - 2;
+      stageDimensions.height = maxHeight;
+      stageDimensions.width = stageDimensions.height * (customStageSize.width / customStageSize.height);
+      if (stageDimensions.width > maxWidth) {
+        stageDimensions.width = maxWidth;
+        stageDimensions.height = stageDimensions.width * (customStageSize.height / customStageSize.width);
+      }
+      stageDimensions.scale = stageDimensions.width / stageDimensions.widthDefault;
+    } else {
+      stageDimensions.height =
+        window.innerHeight -
+        STAGE_DIMENSION_DEFAULTS.menuHeightAdjustment -
+        getMenuBarHeight() -
+        STAGE_DIMENSION_DEFAULTS.fullScreenSpacingBorderAdjustment;
 
-    stageDimensions.width = stageDimensions.height * (customStageSize.width / customStageSize.height);
+      stageDimensions.width = stageDimensions.height * (customStageSize.width / customStageSize.height);
 
-    const maxWidth = maxScaleParam
-      ? Math.min(window.innerWidth, maxScaleParam * customStageSize.width)
-      : window.innerWidth;
-    if (stageDimensions.width > maxWidth) {
-      stageDimensions.width = maxWidth;
-      stageDimensions.height = stageDimensions.width * (customStageSize.height / customStageSize.width);
+      const maxWidth = maxScaleParam
+        ? Math.min(window.innerWidth, maxScaleParam * customStageSize.width)
+        : window.innerWidth;
+      if (stageDimensions.width > maxWidth) {
+        stageDimensions.width = maxWidth;
+        stageDimensions.height = stageDimensions.width * (customStageSize.height / customStageSize.width);
+      }
+
+      stageDimensions.scale = stageDimensions.width / stageDimensions.widthDefault;
     }
-
-    stageDimensions.scale = stageDimensions.width / stageDimensions.widthDefault;
+  } else if (isPlayerHome) {
+    // Fit the preview between the menu bar and the bottom of the viewport.
+    // The stage never grows past its design size, so desktop is unchanged.
+    const maxHeight =
+      window.innerHeight -
+      PLAYER_HOME_CHROME.menuBar -
+      PLAYER_HOME_CHROME.menuGap -
+      PLAYER_HOME_CHROME.stageHeader -
+      PLAYER_HOME_CHROME.margin;
+    const maxWidth = window.innerWidth - PLAYER_HOME_CHROME.sideMargin * 2;
+    const scale = Math.max(0, Math.min(1, maxHeight / customStageSize.height, maxWidth / customStageSize.width));
+    stageDimensions.scale = scale;
+    stageDimensions.width = scale * customStageSize.width;
+    stageDimensions.height = scale * customStageSize.height;
   } else {
     const metadata = STAGE_DISPLAY_SCALE_METADATA[stageSize];
     if (metadata.width) {

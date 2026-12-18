@@ -1,0 +1,254 @@
+@import '../../css/units.css';
+@import '../../css/colors.css';
+
+/* Sliding panel: sprite grid, sprite info bar, and a separate stage row at the bottom.
+   Same header, surface, width, elevation and motion as the more panel. */
+
+.panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--ae-z-panel);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 360px;
+  max-width: 100%;
+  background-color: $ui-secondary;
+  border-left: 1px solid $ui-black-transparent;
+  box-shadow: var(--ae-shadow-panel);
+  animation: ae-panel-in var(--ae-dur-panel) var(--ae-ease-out) both;
+}
+
+.is-closing {
+  animation: ae-panel-out var(--ae-dur-exit) var(--ae-ease-in) both;
+  pointer-events: none;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  height: var(--ae-header);
+  padding: 0 var(--ae-pad);
+  gap: 6px;
+  border-bottom: 1px solid $ui-black-transparent;
+  background-color: $ui-tertiary;
+}
+
+.back-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ae-control-lg);
+  height: var(--ae-control-lg);
+  padding: 6px;
+  border: none;
+  border-radius: var(--ae-radius-m);
+  background: none;
+  color: $text-primary;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--ae-dur-press) var(--ae-ease-standard);
+}
+
+.back-button:active {
+  background-color: $ui-secondary;
+}
+
+.back-icon {
+  width: 100%;
+  height: 100%;
+}
+
+.title {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: $text-primary;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/*
+ * Sprite info: the desktop layout puts name, X and Y on one row, which is wider
+ * than this panel (the editor-compact addon also pins the box to a fixed height,
+ * so the last row gets clipped). Lay it out as three rows instead:
+ *   name
+ *   X / Y / show
+ *   size / direction
+ * `display: contents` promotes the two original rows' children into this flex
+ * container, so the markup stays untouched.
+ */
+.content [class*='sprite-info_sprite-info'] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-shrink: 0;
+  gap: 6px 8px;
+  height: auto !important;
+  padding: 8px 10px !important;
+  overflow: visible;
+}
+
+.content [class*='sprite-info_row'] {
+  display: contents;
+}
+
+/* Name gets a full row of its own. */
+.content [class*='sprite-info_row-primary'] > *:first-child {
+  flex: 0 0 100%;
+}
+
+.content [class*='sprite-info_row-primary'] > *:first-child label {
+  width: 100%;
+}
+
+.content [class*='sprite-info_sprite-input'] {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+}
+
+/* Gaps come from the flex container; the addon's per-group margin would add up
+   and push the last group past the panel edge again. */
+.content [class*='sprite-info_group'] {
+  margin-inline-end: 0 !important;
+}
+
+/* The addon sizes the scroll area with a hard-coded 4.75rem; the info box is
+   taller here, so let flex own the remaining height instead. */
+.content [class*='sprite-selector_scroll-wrapper'] {
+  flex: 1 1 auto;
+  height: auto !important;
+}
+
+/* Collapsing-sprite-properties is a desktop addon; inside this panel the info
+   box is always visible, and its collapse button has no place here. */
+.content :global(.sa-sprite-properties-close-btn) {
+  display: none;
+}
+
+/* Adding a sprite lives in the toolbar now. */
+.content [class*='sprite-selector_add-button'] {
+  display: none;
+}
+
+/* Sticky hover states on touch screens leave the red delete badge visible all the
+   time; deletion is available from the context menu instead. */
+.content [class*='sprite-selector-item_delete-button'] {
+  display: none;
+}
+
+/* The desktop grid caps each tile at 6rem; in this wider panel let the tiles fill the row. */
+.content [class*='sprite-selector_sprite-wrapper'] {
+  max-width: none;
+}
+
+/* The backpack sits under the sprite grid, as in the desktop target pane. */
+.backpack-slot {
+  flex-shrink: 0;
+  border-top: 1px solid $ui-black-transparent;
+}
+
+/* Stage row: a separate block, visually different from the sprite tiles. */
+.stage-row {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 100%;
+  height: 3.75rem;
+  padding: 0 12px;
+  gap: 10px;
+  border: none;
+  border-top: 1px solid $ui-black-transparent;
+  background-color: $ui-tertiary;
+  cursor: pointer;
+  text-align: left;
+  touch-action: manipulation;
+  transition: background-color var(--ae-dur-press) var(--ae-ease-standard);
+}
+
+.stage-row:active {
+  background-color: $ui-secondary;
+}
+
+/* Same 3px accent bar as the selected row in the more panel's lists. */
+.stage-row-selected {
+  box-shadow: inset 3px 0 0 $looks-secondary;
+}
+
+.stage-thumb-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 64px;
+  height: 44px;
+  border: 1px solid $ui-black-transparent;
+  border-radius: var(--ae-radius-s);
+  background-color: $ui-white;
+  overflow: hidden;
+}
+
+.stage-thumb {
+  background-color: #ffffff;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.stage-text {
+  display: flex;
+  align-items: baseline;
+  flex-grow: 1;
+  min-width: 0;
+  gap: 6px;
+}
+
+.stage-title {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: $text-primary;
+}
+
+.stage-count {
+  font-size: 11px;
+  color: $text-primary-transparent;
+}
+
+/* Slides in from the edge it is anchored to, and retracts the same way. */
+@keyframes ae-panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ae-panel-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+}

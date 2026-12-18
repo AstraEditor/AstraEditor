@@ -1,0 +1,46 @@
+@import '../../css/units.css';
+@import '../../css/colors.css';
+
+/* Full-page container for the costume and sound editors. It used to carry a
+   header of its own, which made three different header specs in one shell;
+   the toolbar's editor switch is the way back, so the header is gone. */
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  /* Share the column with the backpack bar instead of pushing it off screen. */
+  flex: 1 1 auto;
+  min-height: 0;
+  background-color: $ui-primary;
+  /* Last-resort scroll: the costume and sound editors are still tuned for a
+     320-430px tall viewport, so a short screen must be scrollable rather than
+     silently clipped. */
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  /* Same entrance as the other editor screens, so switching never snaps. */
+  animation: ae-screen-in var(--ae-dur-pop, 180ms) var(--ae-ease-out, cubic-bezier(0.23, 1, 0.32, 1)) both;
+}
+
+@keyframes ae-screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-height: 0;
+  overflow: hidden;
+}

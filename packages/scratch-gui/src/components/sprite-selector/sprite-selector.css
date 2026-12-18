@@ -3,7 +3,10 @@
 @import '../../css/z-index.css';
 
 .sprite-selector {
+  display: flex;
+  flex-direction: column;
   flex-grow: 1;
+  min-height: 0;
   position: relative;
   font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   /* margin-right: calc($space / 2); disable*/
@@ -52,12 +55,25 @@
               also introduces a new bug in Chrome when vertically resizing window down,
               then back up, introduces white space in the outside the page container.
     */
-  height: calc(100% - $sprite-info-height);
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
 }
 
+/* Backpack sprites become a new sprite rather than targeting one, so the whole list is
+   marked as the drop area. Everything else highlights the individual sprite tiles. */
 .scroll-wrapper-dragging {
   background-color: $drop-highlight;
+}
+
+/*
+   Hover highlight that does not depend on any JavaScript: while a drag is in progress the
+   browser itself knows which tile the pointer is over, so this works even when mouse and
+   pointer events are being swallowed by the dragged element.
+*/
+.dragging .sprite:hover {
+  background-color: $drop-highlight;
+  transition: all var(--ae-dur-pop, 180ms) var(--ae-ease-standard, ease);
 }
 
 .items-wrapper {
@@ -88,7 +104,7 @@
 
 .raised {
   background-color: $drop-highlight;
-  transition: all 0.25s ease;
+  transition: all var(--ae-dur-pop, 180ms) var(--ae-ease-standard, ease);
 }
 
 .raised:hover {

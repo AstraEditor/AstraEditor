@@ -35,3 +35,59 @@ $arrow-border-width: 14px;
   padding-bottom: 0;
   padding-top: 0.2rem;
 }
+
+.menu {
+  /* Wrapper that carries the enter/exit animation hooks. */
+  display: block;
+}
+
+/* The menu is placed below its button, so it should grow downwards out of the
+   button and retract upwards back into it. Duration and curve come from the
+   mobile shell's tokens so a dropdown and a panel leave at the same speed. */
+.menu-closing {
+  animation-name: dropOutUp;
+  animation-duration: var(--ae-dur-exit, 200ms);
+  animation-timing-function: var(--ae-ease-in, cubic-bezier(0.4, 0, 1, 1));
+  animation-fill-mode: forwards;
+  pointer-events: none;
+}
+
+[class*='Popover-above'] .menu-closing {
+  animation-name: dropOutDown;
+}
+
+@keyframes dropInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dropInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dropOutUp {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes dropOutDown {
+  to {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

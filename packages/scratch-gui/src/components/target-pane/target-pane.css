@@ -1,25 +1,17 @@
 @import '../../css/units.css';
+@import '../../css/colors.css';
+
+/* Inside the mobile sprite panel the target pane is a vertical stack: sprite grid,
+   then the sprite info bar. The stage is rendered by the panel itself. */
 
 .target-pane {
-  /* Makes columns for the sprite library selector + and the stage selector */
+  position: relative;
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   flex-grow: 1;
   min-height: 0;
 }
 
 .stage-selector-wrapper {
-  display: flex;
-  flex-basis: 72px;
-  flex-shrink: 0;
+  display: none;
 }
-
-/*
-[dir="ltr"] .stage-selector-wrapper {
-    margin-left: calc($space / 2);
-}
-
-[dir="rtl"] .stage-selector-wrapper {
-    margin-right: calc($space / 2);
-}
-disable */
