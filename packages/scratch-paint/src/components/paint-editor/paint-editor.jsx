@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import paper from '@turbowarp/paper';
 import classNames from 'classnames';
 import { defineMessages, injectIntl, intlShape } from 'react-intl';
@@ -32,7 +32,6 @@ import RectMode from '../../containers/rect-mode.jsx';
 import ReshapeMode from '../../containers/reshape-mode.jsx';
 import RoundedRectMode from '../../containers/rounded-rect-mode.jsx';
 import SelectMode from '../../containers/select-mode.jsx';
-import ContextMenu from '../context-menu/context-menu.jsx';
 import Dropdown from '../dropdown/dropdown.jsx';
 import StrokeColorIndicatorComponent from '../../containers/stroke-color-indicator.jsx';
 import StrokeWidthIndicatorComponent from '../../containers/stroke-width-indicator.jsx';
@@ -50,10 +49,10 @@ import zoomResetIcon from './icons/zoom-reset.svg';
 import themeIcon from './icons/theme.svg';
 
 const messages = defineMessages({
-  moreTools: {
-    id: 'paint.paintEditor.moreTools',
-    defaultMessage: 'Tools',
-    description: 'Label for the dropdown that holds rotation, flip and other selection tools'
+  actions: {
+    id: 'paint.paintEditor.actions',
+    defaultMessage: 'Actions',
+    description: 'Label for the dropdown that holds import, paste and copy actions'
   },
   bitmap: {
     defaultMessage: 'Convert to Bitmap',
@@ -70,10 +69,15 @@ const messages = defineMessages({
     description: 'Label for button that Import image',
     id: 'paint.paintEditor.importImage'
   },
-  copyAs: {
-    defaultMessage: 'Copy the selected image(s) as {value}',
-    description: 'Label for button that copy image',
-    id: 'paint.paintEditor.copyImage'
+  copyAsPng: {
+    defaultMessage: 'Copy as PNG',
+    description: 'Menu item that copies the selection to the clipboard as a PNG',
+    id: 'paint.paintEditor.copyAsPng'
+  },
+  copyAsSvg: {
+    defaultMessage: 'Copy as SVG',
+    description: 'Menu item that copies the selection to the clipboard as SVG markup',
+    id: 'paint.paintEditor.copyAsSvg'
   },
   pasteFromClipboard: {
     defaultMessage: 'Paste from clipboard',
@@ -83,13 +87,7 @@ const messages = defineMessages({
 });
 
 const PaintEditorComponent = (props) => {
-  const [contextMenu, setContextMenu] = useState(null);
   const fileInputRef = useRef(null);
-
-  const handleContextMenu = (e) => {
-    e.preventDefault();
-    setContextMenu({ x: e.clientX, y: e.clientY });
-  };
 
   const handleImportImage = () => {
     if (fileInputRef.current) {
@@ -208,30 +206,54 @@ const PaintEditorComponent = (props) => {
     }
   };
 
-  const contextMenuItems = [
-    { label: props.intl.formatMessage(messages.importImage), onClick: handleImportImage },
-    { label: props.intl.formatMessage(messages.pasteFromClipboard), onClick: handlePasteFromClipboard },
+  const actionMenuItems = [
+    { id: 'import', label: props.intl.formatMessage(messages.importImage), handleClick: handleImportImage },
     {
-      label: props.intl.formatMessage(messages.copyAs, {
-        value: 'PNG'
-      }),
-      onClick: handleCopyAsPNG
+      id: 'paste',
+      label: props.intl.formatMessage(messages.pasteFromClipboard),
+      handleClick: handlePasteFromClipboard
     },
     {
-      label: props.intl.formatMessage(messages.copyAs, {
-        value: 'SVG'
-      }),
-      onClick: handleCopyAsSVG
+      id: 'copy-png',
+      label: props.intl.formatMessage(messages.copyAsPng),
+      handleClick: handleCopyAsPNG
+    },
+    {
+      id: 'copy-svg',
+      label: props.intl.formatMessage(messages.copyAsSvg),
+      handleClick: handleCopyAsSVG
     }
   ];
 
+  // Tool specific options (brush size, rotation, boolean ops, font, ...).
+  // They are rendered inline in the tool rows instead of inside a "Tools" menu.
+  const modeTools = <ModeToolsContainer onManageFonts={props.onManageFonts} onUpdateImage={props.onUpdateImage} />;
+
+  const actionsDropdown = (
+    // The className must not go on the Dropdown itself: it is forwarded to the
+    // popover container as well, and the trigger's height/padding then clipped
+    // the menu to a single row.
+    <div className={styles.actionsWrap}>
+      <Dropdown
+        enterExitTransitionDurationMs={20}
+        popoverContent={
+          <div className={styles.actionsMenu}>
+            {actionMenuItems.map((item) => (
+              <Button key={item.id} className={styles.actionItem} onClick={item.handleClick}>
+                <span>{item.label}</span>
+              </Button>
+            ))}
+          </div>
+        }
+        tipSize={0.01}
+      >
+        {props.intl.formatMessage(messages.actions)}
+      </Dropdown>
+    </div>
+  );
+
   return (
-    <div
-      className={styles.editorContainer}
-      dir={props.rtl ? 'rtl' : 'ltr'}
-      data-paint-theme={props.theme}
-      onContextMenu={handleContextMenu}
-    >
+    <div className={styles.editorContainer} dir={props.rtl ? 'rtl' : 'ltr'} data-paint-theme={props.theme}>
       {props.canvas !== null ? ( // eslint-disable-line no-negated-condition
         <div className={styles.editorContainerTop}>
           {/* First row */}
@@ -246,6 +268,7 @@ const PaintEditorComponent = (props) => {
               onUpdateName={props.onUpdateName}
               width={props.width}
             />
+            {actionsDropdown}
           </div>
           {/* Second Row */}
           {isVector(props.format) ? (
@@ -261,27 +284,12 @@ const PaintEditorComponent = (props) => {
                 </InputGroup>
               </MediaQuery>
               <MediaQuery minWidth={layout.fullSizeEditorMinWidth}>
-                <InputGroup className={styles.modModeTools}>
-                  <ModeToolsContainer onUpdateImage={props.onUpdateImage} onManageFonts={props.onManageFonts} />
-                </InputGroup>
+                <InputGroup className={styles.modModeTools}>{modeTools}</InputGroup>
               </MediaQuery>
-              <MediaQuery maxWidth={layout.fullSizeEditorMinWidth - 1}>
-                <Dropdown
-                  className={styles.modeToolsButton}
-                  enterExitTransitionDurationMs={20}
-                  popoverContent={
-                    <div className={styles.modeToolsPopover}>
-                      <ModeToolsContainer
-                        className={styles.modeToolsPopoverBody}
-                        onManageFonts={props.onManageFonts}
-                        onUpdateImage={props.onUpdateImage}
-                      />
-                    </div>
-                  }
-                  tipSize={0.01}
-                >
-                  {props.intl.formatMessage(messages.moreTools)}
-                </Dropdown>
+              {/* Narrow screens: the tool options sit inline in this row; on phones
+                  they move to the bottom tool bar (see below). */}
+              <MediaQuery maxWidth={layout.fullSizeEditorMinWidth - 1} minHeight={421}>
+                <div className={styles.modeToolsInline}>{modeTools}</div>
               </MediaQuery>
             </div>
           ) : isBitmap(props.format) ? (
@@ -293,27 +301,10 @@ const PaintEditorComponent = (props) => {
                 </InputGroup>
               </MediaQuery>
               <MediaQuery minWidth={layout.fullSizeEditorMinWidth}>
-                <InputGroup className={styles.modModeTools}>
-                  <ModeToolsContainer onUpdateImage={props.onUpdateImage} onManageFonts={props.onManageFonts} />
-                </InputGroup>
+                <InputGroup className={styles.modModeTools}>{modeTools}</InputGroup>
               </MediaQuery>
-              <MediaQuery maxWidth={layout.fullSizeEditorMinWidth - 1}>
-                <Dropdown
-                  className={styles.modeToolsButton}
-                  enterExitTransitionDurationMs={20}
-                  popoverContent={
-                    <div className={styles.modeToolsPopover}>
-                      <ModeToolsContainer
-                        className={styles.modeToolsPopoverBody}
-                        onManageFonts={props.onManageFonts}
-                        onUpdateImage={props.onUpdateImage}
-                      />
-                    </div>
-                  }
-                  tipSize={0.01}
-                >
-                  {props.intl.formatMessage(messages.moreTools)}
-                </Dropdown>
+              <MediaQuery maxWidth={layout.fullSizeEditorMinWidth - 1} minHeight={421}>
+                <div className={styles.modeToolsInline}>{modeTools}</div>
               </MediaQuery>
             </div>
           ) : null}
@@ -351,7 +342,17 @@ const PaintEditorComponent = (props) => {
             </div>
           ) : null}
 
-          {/* Phone layout: colours live in the bottom bar, right after the tools. */}
+          {/* Phone layout: the options of the selected tool are part of the bottom
+              bar, sitting between the tool strip and the colour controls, instead
+              of hiding behind a "Tools" menu. Which controls appear depends on the
+              active tool, so the group sizes itself from its content. */}
+          <MediaQuery maxHeight={420} maxWidth={layout.fullSizeEditorMinWidth - 1}>
+            {props.canvas !== null && (isVector(props.format) || isBitmap(props.format)) ? (
+              <div className={styles.modeToolsCluster}>{modeTools}</div>
+            ) : null}
+          </MediaQuery>
+
+          {/* Phone layout: colours live in the bottom bar, at its right end. */}
           <MediaQuery maxWidth={layout.fullSizeEditorMinWidth - 1}>
             {props.canvas !== null && (isVector(props.format) || isBitmap(props.format)) ? (
               <div className={styles.colorCluster}>
@@ -426,14 +427,6 @@ const PaintEditorComponent = (props) => {
             </InputGroup>
           </div>
         </div>
-        {contextMenu && (
-          <ContextMenu
-            x={contextMenu.x}
-            y={contextMenu.y}
-            items={contextMenuItems}
-            onClose={() => setContextMenu(null)}
-          />
-        )}
         <input
           type="file"
           ref={fileInputRef}

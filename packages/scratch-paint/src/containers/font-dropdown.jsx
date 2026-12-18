@@ -119,6 +119,9 @@ class FontDropdown extends React.Component {
       this.dropDown.handleClosePopover();
       this.props.onUpdateImage();
     }
+    // The choice is final; a later stray outer action must not revert it.
+    this.savedFont = null;
+    this.savedSelection = null;
   }
   handleOpenDropdown() {
     this.savedFont = this.props.font;
@@ -129,18 +132,27 @@ class FontDropdown extends React.Component {
     this.cancelFontChange();
   }
   cancelFontChange() {
-    this.dropDown.handleClosePopover();
+    if (this.dropDown) {
+      this.dropDown.handleClosePopover();
+    }
+
+    // Nothing was previewed (the menu was never opened, or it was already
+    // cancelled), so there is nothing to revert.
+    const savedFont = this.savedFont;
+    const savedSelection = this.savedSelection || [];
+    this.savedFont = null;
+    this.savedSelection = null;
 
     // Cancel font change
-    for (const item of this.savedSelection) {
+    for (const item of savedSelection) {
       if (item instanceof paper.PointText) {
-        item.font = this.savedFont;
+        item.font = savedFont;
       }
     }
 
-    this.props.changeFont(this.savedFont);
-    this.savedFont = null;
-    this.savedSelection = null;
+    if (savedFont) {
+      this.props.changeFont(savedFont);
+    }
   }
   setDropdown(element) {
     this.dropDown = element;

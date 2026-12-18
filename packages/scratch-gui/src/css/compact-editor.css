@@ -108,13 +108,72 @@
     font-size: 0.72rem;
   }
 
+  /* ---------- tool options in the bottom bar ---------- */
+  /* What sits here depends on the active tool (size slider, rotation field,
+     flip/delete icons, boolean dropdown, font picker...), so nothing below sets
+     a group width: icon buttons become a square, dropdowns hug their label and
+     number fields get a fixed narrow width. Popover menu items are left alone —
+     they are matched by neither selector on purpose. */
+  html body[class*='sa-body-editor'] [class*='paint-editor_mode-tools-cluster']
+    [class*='labeled-icon-button_mod-edit-field'] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.875rem;
+    min-width: 0;
+    height: 1.875rem;
+    padding: 0;
+  }
+
+  html body[class*='sa-body-editor'] [class*='paint-editor_mode-tools-cluster']
+    img[class*='labeled-icon-button_edit-field-icon'] {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  html body[class*='sa-body-editor'] [class*='paint-editor_mode-tools-cluster'] [class*='dropdown_dropdown_'] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 0;
+    height: 1.875rem;
+    padding: 0 6px;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  html body[class*='sa-body-editor'] [class*='paint-editor_mode-tools-cluster'] input[class*='input_input-form'] {
+    width: 2.25rem;
+    height: 1.875rem;
+    padding: 0 4px;
+    border-radius: 6px;
+    font-size: 0.72rem;
+  }
+
+  /* Groups of tool options sit tighter together than the default 8px gap, so a
+     selection tool's options fit the tool row on a normal phone. */
+  html body[class*='sa-body-editor'] [dir='ltr'] [class*='paint-editor_mode-tools-cluster']
+    [class*='input-group'] + [class*='input-group'] {
+    margin-left: 4px;
+  }
+
+  html body[class*='sa-body-editor'] [dir='rtl'] [class*='paint-editor_mode-tools-cluster']
+    [class*='input-group'] + [class*='input-group'] {
+    margin-right: 4px;
+  }
+
   /* ---------- tool strip ---------- */
   html body[class*='sa-body-editor'] [class*='paint-editor_mode-selector'] [class*='button_button_'] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 1.875rem;
-    height: 1.875rem;
+    /* 28px keeps ten tools, the options of a selection tool and the colours on
+       one row of an 844px wide screen. */
+    width: 1.75rem;
+    height: 1.75rem;
     padding: 0;
   }
 
@@ -128,7 +187,7 @@
   /* The two swatches and the width button are one row: equal gaps between them,
      otherwise the pair reads as a separate group. */
   html body[class*='sa-body-editor'] [class*='paint-editor_color-cluster'] {
-    gap: 8px;
+    gap: 6px;
   }
 
   /* The base sheet spaces consecutive input groups by 8px on its own, which
@@ -172,9 +231,9 @@
     align-items: center;
     justify-content: center;
     gap: 3px;
-    min-width: 2.5rem;
+    min-width: 2.25rem;
     height: 1.875rem;
-    padding: 0 6px;
+    padding: 0 4px;
     border-radius: 6px;
     font-size: 0.72rem;
   }

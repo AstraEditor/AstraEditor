@@ -74,3 +74,38 @@
   margin-right: 0;
   margin-left: calc(2 * $grid-unit);
 }
+
+/* Glyph shown by the dropdown that folds the boolean operations together. */
+.tools-dropdown-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  filter: $filter-icon-gray;
+}
+
+/* Phones: the options of the active tool sit in the bottom bar. Only the
+   spacing is tightened here — the controls themselves keep their regular size
+   and the bar grows to fit whatever set the current tool brings. */
+@media (max-height: 420px) {
+  .mode-tools {
+    min-height: 0;
+    gap: 4px;
+  }
+
+  .mode-tools-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-right: 4px;
+  }
+
+  [dir='ltr'] .mod-dashed-border {
+    padding-right: 4px;
+  }
+
+  [dir='rtl'] .mod-dashed-border {
+    padding-left: 4px;
+  }
+
+  .mod-labeled-icon-height {
+    height: auto;
+  }
+}
