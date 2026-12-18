@@ -6,7 +6,7 @@ import { connect } from 'react-redux';
 
 import { MenuItem, Submenu } from '../menu/menu.jsx';
 import { GUI_DARK, GUI_DEEKDARK, GUI_LIGHT, GUI_MODERNWHITE, Theme } from '../../lib/themes/index.js';
-import { closeSettingsMenu, openGUIAccentMenu, accentMenuOpen } from '../../reducers/menus.js';
+import { closeSettingsMenu, openGUIAccentMenu, GUIAccentMenuOpen } from '../../reducers/menus.js';
 import check from './check.svg';
 import { setTheme } from '../../reducers/theme.js';
 import { persistTheme } from '../../lib/themes/themePersistance.js';
@@ -98,7 +98,7 @@ GuiThemeMenu.propTypes = {
 };
 
 const mapStateToProps = (state) => ({
-  isOpen: accentMenuOpen(state),
+  isOpen: GUIAccentMenuOpen(state),
   isRtl: state.locales.isRtl,
   theme: state.scratchGui.theme.theme
 });
