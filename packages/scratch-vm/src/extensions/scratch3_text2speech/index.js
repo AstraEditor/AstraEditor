@@ -29,7 +29,7 @@ const blockIconURI =
  * The url of the synthesis server.
  * @type {string}
  */
-const SERVER_HOST = 'https://synthesis-service.scratch.mit.edu';
+const SERVER_HOST = 'https://trampoline.turbowarp.org/tts';
 
 /**
  * How long to wait in ms before timing out requests to synthesis server.

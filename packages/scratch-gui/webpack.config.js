@@ -94,6 +94,10 @@ const base = {
     allowedHosts: 'all',
     compress: true,
     port: process.env.PORT || 1145,
+    headers: {
+      // Enable SharedArrayBuffer
+      'Document-Isolation-Policy': 'isolate-and-credentialless'
+    },
     // allows ROUTING_STYLE=wildcard to work properly
     historyApiFallback: {
       rewrites: [

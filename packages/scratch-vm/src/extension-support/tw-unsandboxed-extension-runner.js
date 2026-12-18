@@ -3,6 +3,7 @@ const createScratchX = require('./tw-scratchx-compatibility-layer');
 const AsyncLimiter = require('../util/async-limiter');
 const createTranslate = require('./tw-l10n');
 const staticFetch = require('../util/tw-static-fetch');
+const loadScriptElement = require('./tw-load-script-element');
 
 /* eslint-disable require-await */
 
@@ -94,6 +95,11 @@ const setupUnsandboxedExtensionAPI = (vm) =>
       if (!parsed) {
         return false;
       }
+      // Embedding javascript: can execute code in the embedding page's origin.
+      // eslint-disable-next-line no-script-url
+      if (parsed.protocol === 'javascript:') {
+        return false;
+      }
       return vm.securityManager.canEmbed(parsed.href);
     };
 
@@ -178,67 +184,21 @@ const teardownUnsandboxedExtensionAPI = () => {
  * @param {Virtualmachine} vm
  * @returns {Promise<object[]>} Resolves with a list of extension objects if the extension was loaded successfully.
  */
-const loadUnsandboxedExtension = (extensionURL, vm) =>
-  new Promise((resolve, reject) => {
-    let isResolved = false;
-    const script = document.createElement('script');
-
-    document.dispatchEvent(new CustomEvent('loadExtension'));
-
-    const errorHandler = (event) => {
-      if (isResolved) return;
-      const scriptSrc = event.filename || (event.target && event.target.src);
-      // 检测是不是当前扩展的错误
-      if (scriptSrc === extensionURL || event.target === script) {
-        isResolved = true;
-        window.removeEventListener('error', errorHandler);
-        document.dispatchEvent(
-          new CustomEvent('loadExtensionDone', {
-            detail: {
-              state: 'error',
-              info: event.message || 'Unknown error'
-            }
-          })
-        );
-      }
-    };
-    window.addEventListener('error', errorHandler);
-
-    setupUnsandboxedExtensionAPI(vm)
-      .then((objects) => {
-        if (!isResolved) {
-          isResolved = true;
-          window.removeEventListener('error', errorHandler);
-          resolve(objects);
-        }
-      })
-      .catch((error) => {
-        if (!isResolved) {
-          isResolved = true;
-          window.removeEventListener('error', errorHandler);
-          reject(error);
-        }
-      });
-
-    script.onerror = () => {
-      if (!isResolved) {
-        isResolved = true;
-        window.removeEventListener('error', errorHandler);
-        document.dispatchEvent(
-          new CustomEvent('loadExtensionDone', {
-            detail: {
-              state: 'error',
-              info: `Error loading unsandboxed script ${extensionURL.slice(0, 100)}${extensionURL.length > 100 ? '...' : ''}. Check the console for more information.`
-            }
-          })
-        );
-      }
-    };
-    script.onload = () => {
-      // Script loaded successfully, waiting for extension to call Scratch.extensions.register()
-    };
-    script.src = extensionURL;
-    document.body.appendChild(script);
+const loadUnsandboxedExtension = (extensionURL, vm) => {
+  document.dispatchEvent(new CustomEvent('loadExtension'));
+  return new Promise((resolve, reject) => {
+    setupUnsandboxedExtensionAPI(vm).then(resolve);
+    loadScriptElement(extensionURL).catch((error) => {
+      document.dispatchEvent(
+        new CustomEvent('loadExtensionDone', {
+          detail: {
+            state: 'error',
+            info: `${error}`
+          }
+        })
+      );
+      reject(error);
+    });
   })
     .then((objects) => {
       teardownUnsandboxedExtensionAPI();
@@ -248,6 +208,7 @@ const loadUnsandboxedExtension = (extensionURL, vm) =>
       teardownUnsandboxedExtensionAPI();
       throw error;
     });
+};
 
 // Because loading unsandboxed extensions requires messing with global state (global.Scratch),
 // only let one extension load at a time.

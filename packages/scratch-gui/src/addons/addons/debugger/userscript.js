@@ -173,12 +173,12 @@ export default async function ({ addon, console, msg }) {
     mouseOffsetY = e.clientY - interfaceContainer.offsetTop;
     lastX = e.clientX;
     lastY = e.clientY;
-    document.addEventListener('mouseup', handleStopDrag);
-    document.addEventListener('mousemove', handleDragInterface);
+    document.addEventListener('pointerup', handleStopDrag);
+    document.addEventListener('pointermove', handleDragInterface);
   };
   const handleStopDrag = () => {
-    document.removeEventListener('mouseup', handleStopDrag);
-    document.removeEventListener('mousemove', handleDragInterface);
+    document.removeEventListener('pointerup', handleStopDrag);
+    document.removeEventListener('pointermove', handleDragInterface);
   };
   const moveInterface = (x, y) => {
     lastX = x;
@@ -200,7 +200,8 @@ export default async function ({ addon, console, msg }) {
       moveInterface(lastX, lastY);
     }
   });
-  interfaceHeader.addEventListener('mousedown', handleStartDrag);
+  interfaceHeader.addEventListener('pointerdown', handleStartDrag);
+  interfaceHeader.addEventListener('touchmove', (e) => e.preventDefault());
 
   interfaceHeader.append(tabListElement, buttonContainerElement);
   interfaceContainer.append(interfaceHeader, compilerWarning, tabContentContainer, interfaceFooter);
@@ -347,7 +348,7 @@ export default async function ({ addon, console, msg }) {
   };
 
   const goToBlock = (blockId) => {
-    const workspace = Blockly.getMainWorkspace();
+    const workspace = addon.tab.traps.getWorkspace();
     const block = workspace.getBlockById(blockId);
     if (!block) return;
 

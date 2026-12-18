@@ -23,6 +23,7 @@ const ScratchLinkWebSocket = require('../util/scratch-link-websocket');
 const FontManager = require('./tw-font-manager');
 const fetchWithTimeout = require('../util/fetch-with-timeout');
 const platform = require('./tw-platform.js');
+const Sampler = require('./tw-sampler.js');
 
 // Virtual I/O devices.
 const Clock = require('../io/clock');
@@ -390,10 +391,18 @@ class Runtime extends EventEmitter {
 
     /**
      * A runtime profiler that records timed events for later playback to
-     * diagnose Scratch performance.
+     * diagnose Scratch performance. This uses an instrumentation approach
+     * and gathers limited data. The sampler is more useful for analyzing
+     * performance on a per-block basis.
      * @type {Profiler}
      */
     this.profiler = null;
+
+    /**
+     * Sampling profiler.
+     * @type {Sampler}
+     */
+    this.sampler = new Sampler(this);
 
     this.cloudOptions = {
       limit: 10
@@ -2646,7 +2655,9 @@ class Runtime extends EventEmitter {
     interpolate.interpolate(this, progressInFrame);
 
     if (this.renderer) {
+      if (this.sampler.enableBasic) this.sampler.pc[0] = Sampler.RENDERER;
       this.renderer.draw();
+      if (this.sampler.enableBasic) this.sampler.pc[0] = Sampler.IDLE;
     }
   }
 
@@ -2670,6 +2681,7 @@ class Runtime extends EventEmitter {
       return;
     }
 
+    if (this.sampler.enableBasic) this.sampler.pc[0] = Sampler.RUNTIME;
     if (this.interpolationEnabled) {
       interpolate.setupInitialState(this);
     }
@@ -2728,7 +2740,9 @@ class Runtime extends EventEmitter {
       // Checking for the animation frame loop is more reliable than using
       // interpolationEnabled in some edge cases
       if (!document.hidden && !this.frameLoop._interpolationAnimation) {
+        if (this.sampler.enableBasic) this.sampler.pc[0] = Sampler.RENDERER;
         this.renderer.draw();
+        if (this.sampler.enableBasic) this.sampler.pc[0] = Sampler.RUNTIME;
       }
       if (this.profiler !== null) {
         this.profiler.stop();
@@ -2753,6 +2767,8 @@ class Runtime extends EventEmitter {
     if (this.interpolationEnabled) {
       this._lastStepTime = Date.now();
     }
+
+    if (this.sampler.enableBasic) this.sampler.pc[0] = Sampler.IDLE;
   }
 
   /**
@@ -2924,6 +2940,7 @@ class Runtime extends EventEmitter {
    * @param {string} options.procedureCode The ID of the block
    * @param {function} options.callback The callback, called with (args, BlockUtility). May return a promise.
    * @param {string[]} [options.arguments] Names of the arguments accepted. Optional if no arguments.
+   * @param {string[]} [options.argumentDefaults] Default values of the arguments.
    * @param {boolean} [options.hidden] True to not include this block in the block palette
    * @param {1|2} [options.return] 1 for round reporter, 2 for boolean reported, leave empty for statement.
    */
@@ -2933,7 +2950,10 @@ class Runtime extends EventEmitter {
     const argumentNames = options.arguments || [];
     const names = argumentNames;
     const ids = argumentNames.map((_, i) => `arg${i}`);
-    const defaults = argumentNames.map(() => '');
+    const argumentDefaults = options.argumentDefaults || [];
+    const defaults = argumentNames.map((_, i) =>
+      typeof argumentDefaults[i] === 'undefined' ? '' : `${argumentDefaults[i]}`
+    );
     this.addonBlocks[procedureCode] = {
       namesIdsDefaults: [names, ids, defaults],
       ...options
@@ -2963,6 +2983,22 @@ class Runtime extends EventEmitter {
         };
         this._blockInfo.unshift(blockInfo);
       }
+
+      const argumentTypes = procedureCode.match(/%[nbs]/g) || [];
+      const shadows = argumentTypes
+        .map((type, i) => {
+          if (defaults[i] === '' || (type !== '%s' && type !== '%n')) {
+            return '';
+          }
+          const shadowType = type === '%n' ? 'math_number' : 'text';
+          const fieldName = type === '%n' ? 'NUM' : 'TEXT';
+          return (
+            `<value name="${xmlEscape(ids[i])}"><shadow type="${shadowType}">` +
+            `<field name="${fieldName}">${xmlEscape(defaults[i])}</field></shadow></value>`
+          );
+        })
+        .join('');
+
       blockInfo.blocks.push({
         info: {},
         xml:
@@ -2972,7 +3008,7 @@ class Runtime extends EventEmitter {
           ` argumentids="${xmlEscape(JSON.stringify(ids))}"` +
           ` argumentdefaults="${xmlEscape(JSON.stringify(defaults))}"` +
           `${options.return ? ` return="${xmlEscape(options.return.toString())}"` : ''}` +
-          '></mutation></block>'
+          `></mutation>${shadows}</block>`
       });
     }
 

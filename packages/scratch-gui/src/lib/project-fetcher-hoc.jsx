@@ -19,6 +19,7 @@ import { activateTab, BLOCKS_TAB_INDEX } from '../reducers/editor-tab';
 
 import log from './log';
 import storage from './storage';
+import { ProjectFetchError, ProjectUnavailableLegalReasons } from './tw-load-project-error';
 
 import VM from 'scratch-vm';
 import { fetchProjectMeta } from './tw-project-meta-fetcher-hoc.jsx';
@@ -43,6 +44,10 @@ const fetchProjectToken = async (projectId) => {
     const metadata = await fetchProjectMeta(projectId);
     return metadata.project_token;
   } catch (e) {
+    if (e instanceof ProjectUnavailableLegalReasons) {
+      // Let the GUI show the legal takedown notice.
+      throw e;
+    }
     log.error(e);
     alert('Cannot access project token. Project is probably unshared. See https://docs.turbowarp.org/unshared-project');
     return null;
@@ -99,8 +104,11 @@ const ProjectFetcherHOC = function (WrappedComponent) {
       this.props.vm.quit();
 
       let assetPromise;
+      let projectUrl = null;
+      const isDirectUrl =
+        projectId.startsWith('data:') || projectId.startsWith('http://') || projectId.startsWith('https://');
       // Check if projectId is a direct URL (data URL or http/https URL)
-      if (projectId.startsWith('data:') || projectId.startsWith('http://') || projectId.startsWith('https://')) {
+      if (isDirectUrl) {
         assetPromise = fetch(projectId)
           .then((r) => {
             if (!r.ok) {
@@ -111,7 +119,7 @@ const ProjectFetcherHOC = function (WrappedComponent) {
           .then((buffer) => ({ data: buffer }));
       } else {
         // In case running in node...
-        let projectUrl =
+        projectUrl =
           typeof URLSearchParams === 'undefined' ? null : new URLSearchParams(location.search).get('project_url');
         if (projectUrl) {
           if (!projectUrl.startsWith('http:') && !projectUrl.startsWith('https:') && !projectUrl.startsWith('data:')) {
@@ -135,7 +143,9 @@ const ProjectFetcherHOC = function (WrappedComponent) {
               const projectAsset = defaultAssets.find((a) => a.assetType === 'Project');
               return projectAsset ? { data: projectAsset.data } : null;
             }
-            return storage.load(storage.AssetType.Project, projectId, storage.DataFormat.JSON);
+            return storage.load(storage.AssetType.Project, projectId, storage.DataFormat.JSON).catch((err) => {
+              throw new ProjectFetchError(`Could not load project: ${err}`);
+            });
           });
         }
       }
@@ -144,10 +154,15 @@ const ProjectFetcherHOC = function (WrappedComponent) {
         .then((projectAsset) => {
           if (projectAsset) {
             this.props.onFetchedProjectData(projectAsset.data, loadingState);
-          } else {
+          } else if (projectUrl || isDirectUrl) {
             // Treat failure to load as an error
             // Throw to be caught by catch later on
             throw new Error('Could not find project');
+          } else {
+            // We got a valid project token but no project data came back, so the token
+            // has likely expired or the project is otherwise unavailable.
+            // Throw to be caught by catch later on
+            throw new ProjectFetchError('Could not find project');
           }
         })
         .catch((err) => {

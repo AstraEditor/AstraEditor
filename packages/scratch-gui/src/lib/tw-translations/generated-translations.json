@@ -1066,7 +1066,9 @@
     "tw.viewOnScratch": "Näytä projekti Scratchissa",
     "tw.modernLightMode": "Moderni vaalea",
     "tw.deepDarkMode": "Syvä tumma",
-    "tw.guiAccent": "Käyttöliittymän teema"
+    "tw.guiAccent": "Käyttöliittymän teema",
+    "tw.extension.faceSensing.description": "Käytä kameraa kasvojen tunnistukseen.",
+    "tw.extension.faceSensing.name": "Kasvojen tunnistus"
   },
   "fr": {
     "tw.accent.blue": "Bleu",
@@ -1214,7 +1216,8 @@
     "tw.viewOnScratch": "Voir le projet sur Scratch",
     "tw.modernLightMode": "Clair Moderne",
     "tw.deepDarkMode": "Sombre Profond",
-    "tw.guiAccent": "Thème d'Interface"
+    "tw.guiAccent": "Thème d'Interface",
+    "tw.customExtensionModal.file": "Fichiers"
   },
   "he": {
     "tw.accent.blue": "כחול",
@@ -2134,7 +2137,9 @@
     "tw.viewOnScratch": "Scratchでプロジェクトを見る",
     "tw.modernLightMode": "モダンライト",
     "tw.deepDarkMode": "ディープダーク",
-    "tw.guiAccent": "インターフェーステーマ"
+    "tw.guiAccent": "インターフェーステーマ",
+    "tw.invalidProject.sb3fix": "sb3fixを使ってプロジェクトを修復する",
+    "tw.invalidProject.zipCorruption": "このエラーは通常、ファイルが破損していることを意味します。原因としては、ストレージデバイスの不具合、停電、または取り出し操作を行わずにUSBドライブを抜いたことなどが考えられます。この類のエラーは{usingSb3fix}で修正できる場合があります。"
   },
   "ja-hira": {
     "tw.alerts.creatingRestorePoint": "ふくげんしています…",
@@ -2263,7 +2268,7 @@
     "tw.clipboard.permission": "일부 브라우저에서는 클립보드에 접근이 불가능할 수 있습니다. 권한을 허용할 경우, 추가적인 클립보드 읽기 요청이 자동으로 허용됩니다.",
     "tw.clipboard.title": "프로젝트가 클립보드의 데이터 읽기 권한을 요청합니다.",
     "tw.cloudProvider": "서버 제공자 : {name}",
-    "tw.cloudServers": "거주지 근처에 있는 서버를 선택하세요 :",
+    "tw.cloudServers": "가까운 지역의 서버를 선택해주세요 :",
     "tw.code": "소스코드",
     "tw.confirmIncompatibleExtension": "이 확장 기능은 스크래치와 호환되지 않습니다.\n해당 확장 기능을 활성화할 경우 프로젝트가 스크래치 웹사이트에 업로드되지 않을 수 있습니다. 계속하시겠습니까?",
     "tw.createdBy": "제작자 : ",
@@ -2487,7 +2492,11 @@
     "tw.viewOnScratch": "스크래치에서 프로젝트 보기",
     "tw.modernLightMode": "모던 라이트",
     "tw.deepDarkMode": "딥 다크",
-    "tw.guiAccent": "인터페이스 테마"
+    "tw.guiAccent": "인터페이스 테마",
+    "tw.browserModal.desktopTitle": "지원되지 않는 실행 환경입니다",
+    "tw.browserModal.webgl1": "{APP_NAME}을(를) 실행하려면 WebGL을 지원해야 합니다. 현재 실행 환경에서는 WebGL이 지원되지 않습니다. 이 오류는 일시적으로 발생할 수 있으며 컴퓨터를 다시 시작하여 해결할 수 있습니다.",
+    "tw.browserModal.webglBrowser": "최신 버전의 웹 브라우저를 사용하고 그래픽카드 드라이버를 최신 버전으로 업데이트하시기 바랍니다. 또는 웹 브라우저의 [그래픽 가속] 혹은 [하드웨어 가속] 설정을 변경하여 문제를 해결할 수 있습니다.",
+    "tw.browserModal.webglDesktop": "또는 데스크톱 앱의 [그래픽 가속] 설정을 변경하여 문제를 해결할 수 있습니다."
   },
   "lt": {
     "tw.alerts.creatingRestorePoint": "Atkuriamas atkūrimo taškas...",
@@ -3080,7 +3089,8 @@
     "tw.viewOnScratch": "Dit project bekijken op Scratch",
     "tw.modernLightMode": "Modern Licht",
     "tw.deepDarkMode": "Diep Donker",
-    "tw.guiAccent": "Interface-thema"
+    "tw.guiAccent": "Interface-thema",
+    "tw.invalidProject.zipCorruption": "Deze fout wil vaak zeggen dat het bestand beschadigd is geraakt, mogelijk door een defect opslagapparaat, stroomuitval, of een USB-schijf die is verwijderd zonder veilig uit te werpen. Soms kan deze fout worden opgelost door {usingSb3fix}."
   },
   "pl": {
     "tw.alerts.creatingRestorePoint": "Tworzenie punktu przywracania…",

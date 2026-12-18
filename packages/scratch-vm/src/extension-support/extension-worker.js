@@ -6,39 +6,20 @@ const dispatch = require('../dispatch/worker-dispatch');
 const log = require('../util/log');
 const { isWorker } = require('./tw-extension-worker-context');
 const createTranslate = require('./tw-l10n');
+const loadScriptElement = require('./tw-load-script-element');
 
 const translate = createTranslate(null);
 
 const loadScripts = (url) => {
   if (isWorker) {
-    // In Worker, importScripts is synchronous and throws on error
     try {
       importScripts(url);
       return Promise.resolve();
     } catch (e) {
       return Promise.reject(new Error(`Failed to load extension script: ${e.message}`));
     }
-  } else {
-    // In iframe, use dynamic script loading with timeout
-    return new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      const timeoutId = setTimeout(() => {
-        reject(new Error(`Extension script loading timeout: ${url}`));
-      }, 10000); // 10 second timeout
-
-      script.onload = () => {
-        clearTimeout(timeoutId);
-        // Add a small delay to allow the script to execute and register
-        setTimeout(resolve, 100);
-      };
-      script.onerror = () => {
-        clearTimeout(timeoutId);
-        reject(new Error(`Error in sandboxed script: ${url}. Check the console for more information.`));
-      };
-      script.src = url;
-      document.body.appendChild(script);
-    });
   }
+  return loadScriptElement(url);
 };
 
 class ExtensionWorker {

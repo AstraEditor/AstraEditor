@@ -268,5 +268,14 @@
   "background/background-align-horizontal": "Horizontal align",
   "background/background-align-vertical": "Vertical align",
   "background/background-preview-empty": "No wallpaper selected",
-  "background/background-rotate": "Rotate"
+  "background/background-rotate": "Rotate",
+  "_general/blocks/anticlockwise": "반시계방향",
+  "_general/blocks/clockwise": "시계방향",
+  "debugger/default-timer-label": "타이머1",
+  "debugger/timing-average-time": "평균 시간",
+  "debugger/timing-label": "레이블",
+  "debugger/timing-percent-time": "퍼센트 시간",
+  "debugger/timing-ratio-time": "비율 시간",
+  "debugger/timing-total-time": "전체 시간",
+  "move-to-top-layer/move-to-front-layer": "맨앞으로"
 }
