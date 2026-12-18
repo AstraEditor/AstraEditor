@@ -338,11 +338,12 @@ export default async function ({ addon, msg, console }) {
           if (SideBar.getActivePlugin() === 'find-bar') {
             SideBar.close();
           } else {
-            // 如果未激活，显示 sidebar
+            // 如果未激活，显示 sidebar（仅代码工作区允许展开）
             SideBar.register('find-bar', this.getSidebarContent(), {});
-            SideBar.switchTo('find-bar');
-            SideBar.open();
-            if (this.sidebarFindInput) this.sidebarFindInput.focus();
+            if (SideBar.switchTo('find-bar')) {
+              SideBar.open();
+              if (this.sidebarFindInput) this.sidebarFindInput.focus();
+            }
           }
         } else {
           // 非 VSCode 布局下，显示浮动搜索栏
@@ -393,10 +394,9 @@ export default async function ({ addon, msg, console }) {
         // VSCode 布局下，使用 sidebar 输入框
         if (SideBar.getActivePlugin() !== 'find-bar') {
           SideBar.register('find-bar', this.getSidebarContent(), {});
-          SideBar.switchTo('find-bar');
-          SideBar.open();
+          if (SideBar.switchTo('find-bar')) SideBar.open();
         }
-        if (this.sidebarFindInput) {
+        if (SideBar.isOpen() && SideBar.getActivePlugin() === 'find-bar' && this.sidebarFindInput) {
           this.sidebarFindInput.focus();
           this.showDropDownSidebar(focusID, instanceBlock);
         }

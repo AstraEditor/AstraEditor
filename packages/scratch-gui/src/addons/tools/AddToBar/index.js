@@ -162,9 +162,11 @@ export default async function AddToBar(addon, config) {
             }
           });
         }
-        SideBar.switchTo(id);
-        SideBar.open();
-        enableEffect();
+        // 只有代码工作区才允许展开侧边栏（switchTo 会校验）
+        if (SideBar.switchTo(id)) {
+          SideBar.open();
+          enableEffect();
+        }
       }
     };
   } else {
