@@ -45,6 +45,17 @@ const base = {
         }
       },
       {
+        test: /\.(vert|frag|glsl)$/,
+        use: [
+          {
+            loader: 'raw-loader',
+            options: {
+              esModule: false
+            }
+          }
+        ]
+      },
+      {
         test: /\.mp3$/,
         type: 'asset/resource',
         generator: {
