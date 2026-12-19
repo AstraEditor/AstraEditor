@@ -68,13 +68,11 @@ export default async ({ addon, msg, console }) => {
     }
   };
 
-  // Get the main workspace (similar to Utils.getWorkspace)
+  // Get the main workspace via the addon hook rather than Blockly's global
+  // mainWorkspace, which can point at a stale/disposed workspace after remounts.
   const getWorkspace = () => {
-    const currentWorkspace = Blockly.getMainWorkspace();
-    if (currentWorkspace.getToolbox()) {
-      return currentWorkspace;
-    }
-    return Blockly.getMainWorkspace();
+    const workspace = addon.tab.traps.getWorkspace();
+    return workspace || Blockly.getMainWorkspace();
   };
 
   // Get current workspace state
