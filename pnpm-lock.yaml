@@ -50,7 +50,7 @@ importers:
         version: 9.0.6
       tap:
         specifier: ^16.3.10
-        version: 16.3.10(coveralls@3.1.1)(flow-remove-types@2.322.0)(supports-color@6.1.0)(ts-node@8.10.2(typescript@3.9.10))(typescript@3.9.10)
+        version: 16.3.10(coveralls@3.1.1)(flow-remove-types@2.322.0)(supports-color@8.1.1)(ts-node@8.10.2(typescript@3.9.10))(typescript@3.9.10)
       web-audio-test-api:
         specifier: 0.5.2
         version: 0.5.2
@@ -264,7 +264,7 @@ importers:
         version: 16.14.0(react@16.14.0)
       react-draggable:
         specifier: ^3.3.2
-        version: 3.3.2
+        version: 3.3.2(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       react-ga:
         specifier: 2.5.3
         version: 2.5.3
@@ -279,7 +279,7 @@ importers:
         version: 3.9.1(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       react-popover:
         specifier: 0.5.10
-        version: 0.5.10(supports-color@6.1.0)
+        version: 0.5.10(supports-color@8.1.1)
       react-redux:
         specifier: 5.0.7
         version: 5.0.7(react@16.14.0)(redux@3.7.2)
@@ -400,10 +400,10 @@ importers:
         version: 9.0.3(@babel/eslint-parser@7.18.2(@babel/core@7.29.7(supports-color@8.1.1))(eslint@8.55.0(supports-color@8.1.1)))(eslint@8.55.0(supports-color@8.1.1))
       eslint-import-resolver-webpack:
         specifier: 0.11.1
-        version: 0.11.1(eslint-plugin-import@2.29.1)(supports-color@6.1.0)(webpack@5.106.2)
+        version: 0.11.1(eslint-plugin-import@2.29.1)(supports-color@8.1.1)(webpack@5.106.2)
       eslint-plugin-import:
         specifier: 2.29.1
-        version: 2.29.1(eslint-import-resolver-webpack@0.11.1)(eslint@8.55.0(supports-color@8.1.1))(supports-color@6.1.0)
+        version: 2.29.1(eslint-import-resolver-webpack@0.11.1)(eslint@8.55.0(supports-color@8.1.1))(supports-color@8.1.1)
       eslint-plugin-jest:
         specifier: 22.17.0
         version: 22.17.0(eslint@8.55.0(supports-color@8.1.1))
@@ -478,7 +478,7 @@ importers:
         version: 5.1.4(webpack-dev-server@4.15.2)(webpack@5.106.2)
       webpack-dev-server:
         specifier: 4.15.2
-        version: 4.15.2(debug@4.4.3(supports-color@8.1.1))(supports-color@6.1.0)(webpack-cli@5.1.4)(webpack@5.106.2)
+        version: 4.15.2(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(webpack-cli@5.1.4)(webpack@5.106.2)
       worker-loader:
         specifier: ^3.0.8
         version: 3.0.8(webpack@5.106.2)
@@ -1008,6 +1008,9 @@ importers:
       lodash.defaultsdeep:
         specifier: 4.6.1
         version: 4.6.1
+      path-browserify:
+        specifier: ^1.0.1
+        version: 1.0.1
       pngjs:
         specifier: 3.3.3
         version: 3.3.3
@@ -7788,6 +7791,7 @@ packages:
 
   path-dirname@1.0.2:
     resolution: {integrity: sha512-ALzNPpyNq9AqXMBjeymIjFDAkAFH06mHJH/cSBHAgU0s4vfpBn6b2nf8tiRLvagKD8RbTpq2FKTBg7cl9l3c7Q==}
+    deprecated: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
 
   path-exists@3.0.0:
     resolution: {integrity: sha512-bpC7GYwiDYQ4wYLe+FA8lhRjhQCMcQGuSgGGqDkg/QerRWw9CmGRT0iSOVRSZJ29NMLZgIzqaljJ63oaL4NIJQ==}
@@ -8245,6 +8249,9 @@ packages:
 
   react-draggable@3.3.2:
     resolution: {integrity: sha512-oaz8a6enjbPtx5qb0oDWxtDNuybOylvto1QLydsXgKmwT7e3GXC2eMVDwEMIUYJIFqVG72XpOv673UuuAq6LhA==}
+    peerDependencies:
+      react: '>= 16.3.0'
+      react-dom: '>= 16.3.0'
 
   react-ga@2.5.3:
     resolution: {integrity: sha512-25wvPv1PVLDLhw1gEYP33h0V2sJHahKMfUCAxhq8JPYmNQwx1fcjJAkJk+WmSqGN93lHLhExDkxy3SQizQnx3A==}
@@ -13530,7 +13537,7 @@ snapshots:
       webpack: 5.106.2(clean-css@4.2.4)(html-minifier-terser@5.1.1)(postcss@8.5.17)(uglify-js@3.19.3)(webpack-cli@5.1.4)
       webpack-cli: 5.1.4(webpack-dev-server@4.15.2)(webpack@5.106.2)
     optionalDependencies:
-      webpack-dev-server: 4.15.2(debug@4.4.3(supports-color@8.1.1))(supports-color@6.1.0)(webpack-cli@5.1.4)(webpack@5.106.2)
+      webpack-dev-server: 4.15.2(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(webpack-cli@5.1.4)(webpack@5.106.2)
 
   '@xtuc/ieee754@1.2.0': {}
 
@@ -16529,14 +16536,6 @@ snapshots:
     optionalDependencies:
       eslint-plugin-react: 7.33.2(eslint@8.55.0(supports-color@8.1.1))
 
-  eslint-import-resolver-node@0.3.10(supports-color@6.1.0):
-    dependencies:
-      debug: 3.2.7(supports-color@6.1.0)
-      is-core-module: 2.16.2
-      resolve: 2.0.0-next.7
-    transitivePeerDependencies:
-      - supports-color
-
   eslint-import-resolver-node@0.3.10(supports-color@8.1.1):
     dependencies:
       debug: 3.2.7(supports-color@8.1.1)
@@ -16563,23 +16562,6 @@ snapshots:
       - supports-color
     optional: true
 
-  eslint-import-resolver-webpack@0.11.1(eslint-plugin-import@2.29.1)(supports-color@6.1.0)(webpack@5.106.2):
-    dependencies:
-      array-find: 1.0.0
-      debug: 2.6.9(supports-color@6.1.0)
-      enhanced-resolve: 0.9.1
-      eslint-plugin-import: 2.29.1(eslint-import-resolver-webpack@0.11.1)(eslint@8.55.0(supports-color@8.1.1))(supports-color@6.1.0)
-      find-root: 1.1.0
-      has: 1.0.4
-      interpret: 1.4.0
-      lodash: 4.18.1
-      node-libs-browser: 2.2.1
-      resolve: 1.22.12
-      semver: 5.7.2
-      webpack: 5.106.2(clean-css@4.2.4)(html-minifier-terser@5.1.1)(postcss@8.5.17)(uglify-js@3.19.3)(webpack-cli@5.1.4)
-    transitivePeerDependencies:
-      - supports-color
-
   eslint-import-resolver-webpack@0.11.1(eslint-plugin-import@2.29.1)(supports-color@8.1.1)(webpack@4.47.0):
     dependencies:
       array-find: 1.0.0
@@ -16598,13 +16580,20 @@ snapshots:
       - supports-color
     optional: true
 
-  eslint-module-utils@2.14.0(eslint-import-resolver-node@0.3.10(supports-color@6.1.0))(eslint-import-resolver-webpack@0.11.1)(eslint@8.55.0(supports-color@8.1.1))(supports-color@6.1.0):
+  eslint-import-resolver-webpack@0.11.1(eslint-plugin-import@2.29.1)(supports-color@8.1.1)(webpack@5.106.2):
     dependencies:
-      debug: 3.2.7(supports-color@6.1.0)
-    optionalDependencies:
-      eslint: 8.55.0(supports-color@8.1.1)
-      eslint-import-resolver-node: 0.3.10(supports-color@6.1.0)
-      eslint-import-resolver-webpack: 0.11.1(eslint-plugin-import@2.29.1)(supports-color@6.1.0)(webpack@5.106.2)
+      array-find: 1.0.0
+      debug: 2.6.9(supports-color@8.1.1)
+      enhanced-resolve: 0.9.1
+      eslint-plugin-import: 2.29.1(eslint-import-resolver-webpack@0.11.1)(eslint@8.55.0(supports-color@8.1.1))(supports-color@8.1.1)
+      find-root: 1.1.0
+      has: 1.0.4
+      interpret: 1.4.0
+      lodash: 4.18.1
+      node-libs-browser: 2.2.1
+      resolve: 1.22.12
+      semver: 5.7.2
+      webpack: 5.106.2(clean-css@4.2.4)(html-minifier-terser@5.1.1)(postcss@8.5.17)(uglify-js@3.19.3)(webpack-cli@5.1.4)
     transitivePeerDependencies:
       - supports-color
 
@@ -16696,17 +16685,17 @@ snapshots:
       - eslint-import-resolver-webpack
       - supports-color
 
-  eslint-plugin-import@2.29.1(eslint-import-resolver-webpack@0.11.1)(eslint@8.55.0(supports-color@8.1.1))(supports-color@6.1.0):
+  eslint-plugin-import@2.29.1(eslint-import-resolver-webpack@0.11.1)(eslint@8.55.0(supports-color@8.1.1))(supports-color@8.1.1):
     dependencies:
       array-includes: 3.1.9
       array.prototype.findlastindex: 1.2.6
       array.prototype.flat: 1.3.3
       array.prototype.flatmap: 1.3.3
-      debug: 3.2.7(supports-color@6.1.0)
+      debug: 3.2.7(supports-color@8.1.1)
       doctrine: 2.1.0
       eslint: 8.55.0(supports-color@8.1.1)
-      eslint-import-resolver-node: 0.3.10(supports-color@6.1.0)
-      eslint-module-utils: 2.14.0(eslint-import-resolver-node@0.3.10(supports-color@6.1.0))(eslint-import-resolver-webpack@0.11.1)(eslint@8.55.0(supports-color@8.1.1))(supports-color@6.1.0)
+      eslint-import-resolver-node: 0.3.10(supports-color@8.1.1)
+      eslint-module-utils: 2.14.0(eslint-import-resolver-node@0.3.10(supports-color@8.1.1))(eslint-import-resolver-webpack@0.11.1)(eslint@8.55.0(supports-color@8.1.1))(supports-color@8.1.1)
       hasown: 2.0.4
       is-core-module: 2.16.2
       is-glob: 4.0.3
@@ -19064,14 +19053,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  istanbul-lib-source-maps@4.0.1(supports-color@6.1.0):
-    dependencies:
-      debug: 4.4.3(supports-color@6.1.0)
-      istanbul-lib-coverage: 3.2.2
-      source-map: 0.6.1
-    transitivePeerDependencies:
-      - supports-color
-
   istanbul-lib-source-maps@4.0.1(supports-color@8.1.1):
     dependencies:
       debug: 4.4.3(supports-color@8.1.1)
@@ -20742,38 +20723,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  nyc@15.1.0(supports-color@6.1.0):
-    dependencies:
-      '@istanbuljs/load-nyc-config': 1.1.0
-      '@istanbuljs/schema': 0.1.6
-      caching-transform: 4.0.0
-      convert-source-map: 1.9.0
-      decamelize: 1.2.0
-      find-cache-dir: 3.3.2
-      find-up: 4.1.0
-      foreground-child: 2.0.0
-      get-package-type: 0.1.0
-      glob: 7.2.3
-      istanbul-lib-coverage: 3.2.2
-      istanbul-lib-hook: 3.0.0
-      istanbul-lib-instrument: 4.0.3(supports-color@8.1.1)
-      istanbul-lib-processinfo: 2.0.3
-      istanbul-lib-report: 3.0.1
-      istanbul-lib-source-maps: 4.0.1(supports-color@6.1.0)
-      istanbul-reports: 3.2.0
-      make-dir: 3.1.0
-      node-preload: 0.2.1
-      p-map: 3.0.0
-      process-on-spawn: 1.1.0
-      resolve-from: 5.0.0
-      rimraf: 3.0.2
-      signal-exit: 3.0.7
-      spawn-wrap: 2.0.0
-      test-exclude: 6.0.0
-      yargs: 15.4.1
-    transitivePeerDependencies:
-      - supports-color
-
   nyc@15.1.0(supports-color@8.1.1):
     dependencies:
       '@istanbuljs/load-nyc-config': 1.1.0
@@ -21609,10 +21558,12 @@ snapshots:
       prop-types: 15.8.1
       react: 16.2.0
 
-  react-draggable@3.3.2:
+  react-draggable@3.3.2(react-dom@16.14.0(react@16.14.0))(react@16.14.0):
     dependencies:
       classnames: 2.2.6
       prop-types: 15.8.1
+      react: 16.14.0
+      react-dom: 16.14.0(react@16.14.0)
 
   react-ga@2.5.3:
     optionalDependencies:
@@ -21673,15 +21624,6 @@ snapshots:
       react-dom: 16.14.0(react@16.14.0)
       react-lifecycles-compat: 3.0.4
       warning: 4.0.3
-
-  react-popover@0.5.10(supports-color@6.1.0):
-    dependencies:
-      css-vendor: 0.3.8
-      debug: 2.6.9(supports-color@6.1.0)
-      lodash.throttle: 3.0.4
-      prop-types: 15.8.1
-    transitivePeerDependencies:
-      - supports-color
 
   react-popover@0.5.10(supports-color@8.1.1):
     dependencies:
@@ -23107,19 +23049,6 @@ snapshots:
 
   taffydb@2.6.2: {}
 
-  tap-mocha-reporter@5.0.4(supports-color@6.1.0):
-    dependencies:
-      color-support: 1.1.3
-      debug: 4.4.3(supports-color@6.1.0)
-      diff: 4.0.4
-      escape-string-regexp: 2.0.0
-      glob: 7.2.3
-      tap-parser: 11.0.2
-      tap-yaml: 1.0.2
-      unicode-length: 2.1.0
-    transitivePeerDependencies:
-      - supports-color
-
   tap-mocha-reporter@5.0.4(supports-color@8.1.1):
     dependencies:
       color-support: 1.1.3
@@ -23213,7 +23142,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  tap@16.3.10(coveralls@3.1.1)(flow-remove-types@2.322.0)(supports-color@6.1.0)(ts-node@8.10.2(typescript@3.9.10))(typescript@3.9.10):
+  tap@16.3.10(coveralls@3.1.1)(flow-remove-types@2.322.0)(supports-color@8.1.1)(ts-node@8.10.2(typescript@3.9.10))(typescript@3.9.10):
     dependencies:
       chokidar: 3.6.0
       findit: 2.0.0
@@ -23226,12 +23155,12 @@ snapshots:
       libtap: 1.4.1
       minipass: 3.3.6
       mkdirp: 1.0.4
-      nyc: 15.1.0(supports-color@6.1.0)
+      nyc: 15.1.0(supports-color@8.1.1)
       opener: 1.5.2
       rimraf: 3.0.2
       signal-exit: 3.0.7
       source-map-support: 0.5.21
-      tap-mocha-reporter: 5.0.4(supports-color@6.1.0)
+      tap-mocha-reporter: 5.0.4(supports-color@8.1.1)
       tap-parser: 11.0.2
       tap-yaml: 1.0.2
       tcompare: 5.0.7
@@ -23936,7 +23865,7 @@ snapshots:
       webpack: 5.106.2(clean-css@4.2.4)(html-minifier-terser@5.1.1)(postcss@8.5.17)(uglify-js@3.19.3)(webpack-cli@5.1.4)
       webpack-merge: 5.10.0
     optionalDependencies:
-      webpack-dev-server: 4.15.2(debug@4.4.3(supports-color@8.1.1))(supports-color@6.1.0)(webpack-cli@5.1.4)(webpack@5.106.2)
+      webpack-dev-server: 4.15.2(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(webpack-cli@5.1.4)(webpack@5.106.2)
 
   webpack-dev-middleware@3.7.3(webpack@4.47.0):
     dependencies:
@@ -23996,47 +23925,6 @@ snapshots:
       webpack-cli: 3.3.12(webpack@4.47.0)
     transitivePeerDependencies:
       - bufferutil
-      - utf-8-validate
-
-  webpack-dev-server@4.15.2(debug@4.4.3(supports-color@8.1.1))(supports-color@6.1.0)(webpack-cli@5.1.4)(webpack@5.106.2):
-    dependencies:
-      '@types/bonjour': 3.5.13
-      '@types/connect-history-api-fallback': 1.5.4
-      '@types/express': 4.17.25
-      '@types/serve-index': 1.9.4
-      '@types/serve-static': 1.15.10
-      '@types/sockjs': 0.3.36
-      '@types/ws': 8.18.1
-      ansi-html-community: 0.0.8
-      bonjour-service: 1.4.3
-      chokidar: 3.6.0
-      colorette: 2.0.20
-      compression: 1.8.1(supports-color@6.1.0)
-      connect-history-api-fallback: 2.0.0
-      default-gateway: 6.0.3
-      express: 4.22.2(supports-color@8.1.1)
-      graceful-fs: 4.2.11
-      html-entities: 2.6.0
-      http-proxy-middleware: 2.0.10(@types/express@4.17.25)(debug@4.4.3(supports-color@8.1.1))
-      ipaddr.js: 2.4.0
-      launch-editor: 2.14.1
-      open: 8.4.2
-      p-retry: 4.6.2
-      rimraf: 3.0.2
-      schema-utils: 4.3.3
-      selfsigned: 2.4.1
-      serve-index: 1.9.2(supports-color@6.1.0)
-      sockjs: 0.3.24
-      spdy: 4.0.2(supports-color@6.1.0)
-      webpack-dev-middleware: 5.3.4(webpack@5.106.2)
-      ws: 8.21.0
-    optionalDependencies:
-      webpack: 5.106.2(clean-css@4.2.4)(html-minifier-terser@5.1.1)(postcss@8.5.17)(uglify-js@3.19.3)(webpack-cli@5.1.4)
-      webpack-cli: 5.1.4(webpack-dev-server@4.15.2)(webpack@5.106.2)
-    transitivePeerDependencies:
-      - bufferutil
-      - debug
-      - supports-color
       - utf-8-validate
 
   webpack-dev-server@4.15.2(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(webpack-cli@5.1.4)(webpack@5.106.2):
