@@ -923,6 +923,9 @@ importers:
       diff-match-patch:
         specifier: 1.0.4
         version: 1.0.4
+      events:
+        specifier: ^3.3.0
+        version: 3.3.0
       format-message:
         specifier: 6.2.1
         version: 6.2.1
