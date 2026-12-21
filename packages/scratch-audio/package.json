@@ -32,16 +32,16 @@
     "@turbowarp/startaudiocontext": "^1.0.0"
   },
   "devDependencies": {
-    "babel-core": "6.26.3",
+    "babel-core": "7.0.0-bridge.0",
     "babel-eslint": "10.1.0",
-    "babel-loader": "7.1.5",
+    "babel-loader": "10.1.1",
     "babel-preset-env": "1.7.0",
-    "eslint": "8.0.1",
-    "eslint-config-scratch": "9.0.3",
-    "json": "9.0.6",
-    "tap": "^16.3.10",
+    "eslint": "10.17.0",
+    "eslint-config-scratch": "16.0.20",
+    "json": "11.0.0",
+    "tap": "^21.8.2",
     "web-audio-test-api": "0.5.2",
-    "webpack": "4.47.0",
-    "webpack-cli": "3.3.12"
+    "webpack": "5.114.0",
+    "webpack-cli": "7.3.3"
   }
 }
