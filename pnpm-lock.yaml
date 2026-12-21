@@ -194,8 +194,8 @@ importers:
         specifier: 1.1.4
         version: 1.1.4
       immutable:
-        specifier: 3.8.2
-        version: 3.8.2
+        specifier: 3.8.4
+        version: 3.8.4
       intl:
         specifier: 1.2.5
         version: 1.2.5
@@ -876,8 +876,8 @@ importers:
         specifier: 3.10.0
         version: 3.10.0
       immutable:
-        specifier: 3.8.2
-        version: 3.8.2
+        specifier: 3.8.4
+        version: 3.8.4
       scratch-parser:
         specifier: github:TurboWarp/scratch-parser#master
         version: https://codeload.github.com/TurboWarp/scratch-parser/tar.gz/fb65ba09d78ab6a0d19ce908d64b72d1a122312f
@@ -5775,8 +5775,8 @@ packages:
   immediate@3.0.6:
     resolution: {integrity: sha512-XXOFtyqDjNDAQxVfYxuF7g9Il/IbWmmlQg2MYKOH8ExIT1qg6xc4zyS3HaEEATgs1btfzxq15ciUiY7gjSXRGQ==}
 
-  immutable@3.8.2:
-    resolution: {integrity: sha512-15gZoQ38eYjEjxkorfbcgBKBL6R7T459OuK+CpcWt7O3KF4uPCx2tD0uFETlUDIyo+1789crbMhTvQBSR5yBMg==}
+  immutable@3.8.4:
+    resolution: {integrity: sha512-ZQv17KolYrYmsDoDB8N67zhIKsNi9mGYlk96y/yuxyAqJB2hLzSGSM7k/sB0/ZvO4kx27U9+fBeD/XlLGh/uXQ==}
     engines: {node: '>=0.10.0'}
 
   import-cwd@2.1.0:
@@ -18267,7 +18267,7 @@ snapshots:
 
   immediate@3.0.6: {}
 
-  immutable@3.8.2: {}
+  immutable@3.8.4: {}
 
   import-cwd@2.1.0:
     dependencies:
