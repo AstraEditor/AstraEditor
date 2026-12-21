@@ -64,6 +64,7 @@ module.exports = {
     'array-callback-return': 'off',
     'no-unused-expressions': 'off',
     'no-confusing-arrow': ['error', { allowParens: true }],
+    'require-jsdoc': 'off',
     'import/no-commonjs': 'off',
     'import/no-mutable-exports': 'off',
     'import/no-unresolved': ['error', { ignore: ['\\?(url|raw|inline|worker|recolor)$'] }]

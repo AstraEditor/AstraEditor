@@ -3,8 +3,8 @@ import PropTypes from 'prop-types';
 import styles from './drag-layer.module.css';
 
 /* eslint no-confusing-arrow: ["error", {"allowParens": true}] */
-const DragLayer = ({ dragging, img, currentOffset }) =>
-  dragging ? (
+const DragLayer = ({ dragging, img, currentOffset }) => {
+  return dragging ? (
     <div className={styles.dragLayer}>
       <div
         className={styles.imageWrapper}
@@ -16,6 +16,7 @@ const DragLayer = ({ dragging, img, currentOffset }) =>
       </div>
     </div>
   ) : null;
+};
 
 DragLayer.propTypes = {
   currentOffset: PropTypes.shape({

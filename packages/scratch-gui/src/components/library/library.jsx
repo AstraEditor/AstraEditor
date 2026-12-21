@@ -323,8 +323,8 @@ class LibraryComponent extends React.Component {
           ref={this.setFilteredDataRef}
         >
           {filteredData &&
-            this.getFilteredData().map((dataItem, index) =>
-              dataItem === '---' ? (
+            this.getFilteredData().map((dataItem, index) => {
+              return dataItem === '---' ? (
                 <Separator key={index} />
               ) : (
                 <LibraryItem
@@ -356,8 +356,8 @@ class LibraryComponent extends React.Component {
                   onMouseLeave={this.handleMouseLeave}
                   onSelect={this.handleSelect}
                 />
-              )
-            )}
+              );
+            })}
           {filteredData && this.props.removedTrademarks && (
             <React.Fragment>
               {filteredData.length > 0 && <Separator />}

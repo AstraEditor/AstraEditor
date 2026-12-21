@@ -16,8 +16,8 @@ import styles from './save-status.module.css';
 // project has changed.
 // We decided to not use an inline message for "Save Now" because it is a reflection
 // of the project state, rather than an event.
-const SaveStatus = ({ alertsList, projectChanged, onClickSave }) =>
-  filterInlineAlerts(alertsList).length > 0 ? (
+const SaveStatus = ({ alertsList, projectChanged, onClickSave }) => {
+  return filterInlineAlerts(alertsList).length > 0 ? (
     <InlineMessages />
   ) : (
     projectChanged && (
@@ -30,6 +30,7 @@ const SaveStatus = ({ alertsList, projectChanged, onClickSave }) =>
       </div>
     )
   );
+};
 
 SaveStatus.propTypes = {
   alertsList: PropTypes.arrayOf(PropTypes.object),

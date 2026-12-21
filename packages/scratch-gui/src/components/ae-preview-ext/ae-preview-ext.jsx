@@ -24,8 +24,8 @@ const PreviewExtComponent = (props) => {
     if (extContent.startsWith('http')) {
       void (async function () {
         const extText = await fetch(extContent);
-        if (extText.ok && textareaRef.current) textareaRef.current.value = await extText.text();
-        else textareaRef.current.value = 'Cannot display extension preview.';
+        const text = extText.ok ? await extText.text() : 'Cannot display extension preview.';
+        if (textareaRef.current) textareaRef.current.value = text;
       })();
       return 'Loading...';
     }

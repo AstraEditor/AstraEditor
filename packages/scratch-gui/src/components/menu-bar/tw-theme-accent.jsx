@@ -82,8 +82,8 @@ const options = defineMessages({
 const icons = {
   [ACCENT_RAINBOW]: rainbowIcon
 };
-const ColorIcon = (props) =>
-  icons[props.id] ? (
+const ColorIcon = (props) => {
+  return icons[props.id] ? (
     <img
       className={styles.accentIconOuter}
       src={icons[props.id]}
@@ -103,6 +103,7 @@ const ColorIcon = (props) =>
   ) : (
     <img className={styles.accentIconOuter} src={customIcon} draggable={false} alt="" />
   );
+};
 
 ColorIcon.propTypes = {
   id: PropTypes.string

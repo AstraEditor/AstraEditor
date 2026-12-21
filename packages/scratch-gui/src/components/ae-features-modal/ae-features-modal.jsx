@@ -374,7 +374,7 @@ const AeFeaturesComponent = (props) => {
                 </h3>
                 <ul>
                   {localStorage.getItem('ae:webBuild') !== version.webBuild &&
-                    version.webUpdate.map((content) => <li>{content}</li>)}
+                    version.webUpdate.map((content, index) => <li key={index}>{content}</li>)}
                 </ul>
               </>
             )}
