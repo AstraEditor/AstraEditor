@@ -24,7 +24,7 @@
     "watch": "webpack --progress --color --watch --watch-poll"
   },
   "devDependencies": {
-    "@babel/core": "7.23.5",
+    "@babel/core": "8.1.8",
     "@babel/preset-env": "7.23.5",
     "babel-eslint": "10.1.0",
     "babel-loader": "9.1.3",
@@ -49,17 +49,17 @@
   },
   "dependencies": {
     "@turbowarp/ancient-hull.js": "^0.2.13",
-    "@turbowarp/nanolog": "^0.2.0",
+    "@turbowarp/nanolog": "^1.0.1",
     "@turbowarp/scratch-svg-renderer": "^1.0.0-202312242305-12c360b",
     "buffer": "^6.0.3",
-    "core-js": "^3.34.0",
+    "core-js": "^3.51.0",
     "grapheme-splitter": "1.0.4",
     "linebreak": "2.2.0",
     "path-browserify": "^1.0.1",
     "process": "^0.11.10",
-    "regenerator-runtime": "^0.14.0",
-    "scratch-storage": "^1.0.0",
-    "twgl.js": "4.4.0"
+    "regenerator-runtime": "^0.14.1",
+    "scratch-storage": "^6.2.1",
+    "twgl.js": "7.0.5"
   },
   "private": true
 }
