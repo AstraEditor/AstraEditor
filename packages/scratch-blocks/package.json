@@ -26,13 +26,13 @@
     "translate:update": "npm run translate:sync:src && npm run translate:sync:translations"
   },
   "dependencies": {
-    "exports-loader": "0.7.0",
-    "imports-loader": "0.8.0"
+    "exports-loader": "5.0.0",
+    "imports-loader": "5.0.0"
   },
   "devDependencies": {
     "async": "2.6.4",
     "chromedriver": "^118.0.1",
-    "copy-webpack-plugin": "4.6.0",
+    "copy-webpack-plugin": "14.0.0",
     "eslint": "4.19.1",
     "event-stream": "3.3.5",
     "gh-pages": "0.12.0",
