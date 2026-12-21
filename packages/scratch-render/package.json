@@ -24,7 +24,7 @@
     "watch": "webpack --progress --color --watch --watch-poll"
   },
   "devDependencies": {
-    "@babel/core": "7.23.5",
+    "@babel/core": "7.29.6",
     "@babel/preset-env": "7.23.5",
     "babel-eslint": "10.1.0",
     "babel-loader": "9.1.3",
