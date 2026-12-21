@@ -17,13 +17,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout AstraEditor
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Force Git to use HTTPS instead of SSH
         run: git config --global url."https://github.com/".insteadOf "git@github.com:"
 
       - name: Install Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
 
@@ -50,7 +50,7 @@ jobs:
           fi
 
       - name: Checkout astraeditor.github.io
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: AstraEditor/astraeditor.github.io
           token: ${{ secrets.DEPLOY_TOKEN }}
