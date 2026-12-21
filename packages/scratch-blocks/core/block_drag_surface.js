@@ -398,9 +398,7 @@ Blockly.BlockDragSurfaceSvg.prototype.translateSurfaceInternal_ = function () {
   // A 3d transform is what actually gets the surface onto the compositor; a 2d one only
   // does so when a will-change/transform hint is present. Both are kept so that the
   // behavior does not depend on the hint surviving downstream stylesheets.
-  var transform = this.composited_ ?
-    'translate3d(' + x + 'px, ' + y + 'px, 0)' :
-    'translate(' + x + 'px, ' + y + 'px)';
+  var transform = this.composited_ ? 'translate3d(' + x + 'px, ' + y + 'px, 0)' : 'translate(' + x + 'px, ' + y + 'px)';
   Blockly.utils.setCssTransform(this.SVG_, transform);
 };
 

@@ -25,7 +25,7 @@ import { setTheme } from '../../reducers/theme.js';
 import { persistTheme } from '../../lib/themes/themePersistance.js';
 import rainbowIcon from './tw-accent-rainbow.svg';
 import customIcon from './tw-accent-custom.svg';
-import styles from './settings-menu.css';
+import styles from './settings-menu.module.css';
 
 import { openCustomTheme } from '../../reducers/modals';
 

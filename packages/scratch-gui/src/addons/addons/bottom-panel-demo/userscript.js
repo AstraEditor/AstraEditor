@@ -66,12 +66,10 @@ export default async function ({ addon, console, msg }) {
   // 注册面板插件
   BottomPanel.register('bottom-panel-demo', demoContent, {
     onActivate: () => {
-      console.log('底部面板已激活');
       toggleBtn.textContent = msg('close-panel');
       toggleBtn.classList.add(addon.tab.scratchClass('button_is-active'));
     },
     onDeactivate: () => {
-      console.log('底部面板已停用');
       toggleBtn.textContent = msg('toggle-panel');
       toggleBtn.classList.remove(addon.tab.scratchClass('button_is-active'));
     }

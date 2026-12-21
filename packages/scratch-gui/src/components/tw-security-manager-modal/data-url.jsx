@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { base64ToArrayBuffer } from '../../lib/tw-base64-utils';
-import styles from './data-url.css';
+import styles from './data-url.module.css';
 
 /**
  * @param {string} dataURI data: URI

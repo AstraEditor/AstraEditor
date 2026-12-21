@@ -304,7 +304,9 @@ export const createContextDial = ({ msg, formatTokens, onEffortChange, getEffort
     if (fraction === undefined && slider.value !== String(index)) slider.value = String(index);
     // The filled part of the track gets stronger as the effort grows; the
     // colour is inherited by the tick labels from the effort block.
-    const position = Number.isFinite(fraction) ? Math.max(0, Math.min(1, fraction)) : index / (EFFORT_LEVELS.length - 1);
+    const position = Number.isFinite(fraction)
+      ? Math.max(0, Math.min(1, fraction))
+      : index / (EFFORT_LEVELS.length - 1);
     sliderTrack.style.setProperty('--sa-agent-slider-value', String(position));
     slider.dataset.effort = current;
     effortBlock.style.setProperty('--sa-agent-slider-color', EFFORT_COLORS[current] || EFFORT_COLORS.default);

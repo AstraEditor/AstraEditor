@@ -7,7 +7,7 @@ import downloadBlob from '../../lib/download-blob';
 import { projectTitleInitialState } from '../../reducers/project-title';
 import { getIsShowingProject } from '../../reducers/project-state';
 
-import styles from './crash-message.css';
+import styles from './crash-message.module.css';
 import reloadIcon from './reload.svg';
 
 const getProjectFilename = (curTitle, defaultTitle) => {

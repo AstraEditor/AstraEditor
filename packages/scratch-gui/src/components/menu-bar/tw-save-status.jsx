@@ -6,7 +6,7 @@ import InlineMessages from '../../containers/inline-messages.jsx';
 import SB3Downloader from '../../containers/sb3-downloader.jsx';
 import { filterInlineAlerts } from '../../reducers/alerts';
 
-import styles from './save-status.css';
+import styles from './save-status.module.css';
 
 const TWSaveStatus = ({ alertsList, fileHandle, projectChanged, showSaveFilePicker }) =>
   filterInlineAlerts(alertsList).length > 0 ? (

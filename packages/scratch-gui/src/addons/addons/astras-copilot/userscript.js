@@ -1,20 +1,20 @@
-import icon from '!../../../lib/tw-recolor/build!./icon.svg';
-import iconSidebar from '!../../../lib/tw-recolor/build!./icon-sidebar.svg';
-import iconBottom from '!../../../lib/tw-recolor/build!./icon-bottom.svg';
-import iconSetting from '!../../../lib/tw-recolor/build!./icon-setting.svg';
-import iconList from '!../../../lib/tw-recolor/build!./icon-list.svg';
-import iconBack from '!../../../lib/tw-recolor/build!./icon-back.svg';
-import iconPlus from '!../../../lib/tw-recolor/build!./icon-plus.svg';
-import iconRename from '!../../../lib/tw-recolor/build!./icon-rename.svg';
-import iconTrash from '!../../../lib/tw-recolor/build!./icon-trash.svg';
-import iconBuild from '!../../../lib/tw-recolor/build!./icon-build.svg';
-import iconPlan from '!../../../lib/tw-recolor/build!./icon-plan.svg';
-import iconUndo from '!../../../lib/tw-recolor/build!./icon-undo.svg';
-import iconRetry from '!../../../lib/tw-recolor/build!./icon-retry.svg';
-import iconBranch from '!../../../lib/tw-recolor/build!./icon-branch.svg';
-import iconDiffText from '!../../../lib/tw-recolor/build!./icon-diff-text.svg';
-import iconDiffBlocks from '!../../../lib/tw-recolor/build!./icon-diff-blocks.svg';
-import iconExchange from '!../../../lib/tw-recolor/build!./icon-exchange.svg';
+import icon from './icon.svg?recolor';
+import iconSidebar from './icon-sidebar.svg?recolor';
+import iconBottom from './icon-bottom.svg?recolor';
+import iconSetting from './icon-setting.svg?recolor';
+import iconList from './icon-list.svg?recolor';
+import iconBack from './icon-back.svg?recolor';
+import iconPlus from './icon-plus.svg?recolor';
+import iconRename from './icon-rename.svg?recolor';
+import iconTrash from './icon-trash.svg?recolor';
+import iconBuild from './icon-build.svg?recolor';
+import iconPlan from './icon-plan.svg?recolor';
+import iconUndo from './icon-undo.svg?recolor';
+import iconRetry from './icon-retry.svg?recolor';
+import iconBranch from './icon-branch.svg?recolor';
+import iconDiffText from './icon-diff-text.svg?recolor';
+import iconDiffBlocks from './icon-diff-blocks.svg?recolor';
+import iconExchange from './icon-exchange.svg?recolor';
 import SideBar from '../../ui/side-bar/side-bar.js';
 import BottomPanel from '../../ui/bottom-panel/bottom-panel.js';
 import { callChatCompletion } from './agent/client.js';
@@ -519,9 +519,8 @@ export default async ({ addon, msg }) => {
   const readCacheUsage = (usage) => {
     if (!usage || typeof usage !== 'object') return null;
     const number = (value) => (Number.isFinite(Number(value)) ? Number(value) : null);
-    const details = usage.prompt_tokens_details && typeof usage.prompt_tokens_details === 'object'
-      ? usage.prompt_tokens_details
-      : {};
+    const details =
+      usage.prompt_tokens_details && typeof usage.prompt_tokens_details === 'object' ? usage.prompt_tokens_details : {};
     const hit = number(usage.prompt_cache_hit_tokens) ?? number(details.cached_tokens);
     if (hit === null) return null;
     const prompt = number(usage.prompt_tokens);
@@ -746,8 +745,7 @@ export default async ({ addon, msg }) => {
    * @param {object} conversation Conversation.
    * @returns {string} Display title.
    */
-  const getConversationTitle = (conversation) =>
-    getStoredConversationTitle(conversation, msg('conversation-untitled'));
+  const getConversationTitle = (conversation) => getStoredConversationTitle(conversation, msg('conversation-untitled'));
 
   /**
    * Show the active conversation title in the panel header.
@@ -2534,7 +2532,6 @@ export default async ({ addon, msg }) => {
     chatContainer.appendChild(settingsPanel);
   };
 
-
   // --- Editor write bridge -------------------------------------------------
 
   /** Cached scratch-blocks namespace. */
@@ -3627,7 +3624,6 @@ export default async ({ addon, msg }) => {
     updateToggleButtonPlacement();
     if (isVSCodeLayoutEnabled()) watchTabBar().catch(() => {});
   };
-
 
   addon.self.addEventListener('disabled', handleDisabled);
   addon.self.addEventListener('reenabled', handleReenabled);

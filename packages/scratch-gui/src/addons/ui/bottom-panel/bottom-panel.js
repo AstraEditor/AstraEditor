@@ -249,7 +249,7 @@ class BottomPanelInternal {
           // 如果背包容器不存在，添加到末尾
           editorWrapper.appendChild(this.buttonBar);
         }
-        console.log('BottomPanel button bar inserted');
+        console.debug('BottomPanel button bar inserted');
       }
 
       // 确保主面板被插入到背包容器之前
@@ -260,11 +260,11 @@ class BottomPanelInternal {
           // 如果背包容器不存在，添加到末尾
           editorWrapper.appendChild(this.element);
         }
-        console.log('BottomPanel main panel inserted');
+        console.debug('BottomPanel main panel inserted');
       }
     } else {
       // 如果editor-wrapper不存在，延迟重试
-      console.log('editor-wrapper not found, retrying...');
+      console.debug('editor-wrapper not found, retrying...');
       setTimeout(() => this.insertToDOM(), 100);
     }
   }

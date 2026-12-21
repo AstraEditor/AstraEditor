@@ -1725,7 +1725,8 @@ export const TOOL_DEFINITIONS = [
           },
           maxChars: {
             type: 'number',
-            description: 'Character budget for the document (default 40000). The reply is marked [truncated] when exceeded.'
+            description:
+              'Character budget for the document (default 40000). The reply is marked [truncated] when exceeded.'
           }
         },
         additionalProperties: false

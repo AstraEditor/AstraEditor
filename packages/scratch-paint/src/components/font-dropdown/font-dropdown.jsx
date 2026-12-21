@@ -8,7 +8,7 @@ import Dropdown from '../dropdown/dropdown.jsx';
 import InputGroup from '../input-group/input-group.jsx';
 import Fonts from '../../lib/fonts';
 import CustomFontButton from './custom-font-button.jsx';
-import styles from './font-dropdown.css';
+import styles from './font-dropdown.module.css';
 
 const DisplayFont = ({ font, getFontName }) => (
   <span

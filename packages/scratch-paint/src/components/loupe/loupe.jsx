@@ -6,7 +6,7 @@ import Box from '../box/box.jsx';
 
 import { LOUPE_RADIUS, ZOOM_SCALE } from '../../helper/tools/eye-dropper';
 
-import styles from './loupe.css';
+import styles from './loupe.module.css';
 
 class LoupeComponent extends React.Component {
   constructor(props) {

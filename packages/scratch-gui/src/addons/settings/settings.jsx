@@ -34,11 +34,11 @@ import expandImageBlack from './icons/expand.svg';
 import infoImage from './icons/info.svg';
 import alertImage from './icons/alert.svg';
 import TWFancyCheckbox from '../../components/tw-fancy-checkbox/checkbox.jsx';
-import styles from './settings.css';
+import styles from './settings.module.css';
 import { detectTheme } from '../../lib/themes/themePersistance.js';
 import { applyGuiColors } from '../../lib/themes/guiHelpers.js';
-import { APP_NAME } from '../../lib/brand.js';
-import '../../lib/normalize.css';
+import { APP_NAME } from '../../lib/brand.mjs';
+import '../../lib/normalize.module.css';
 
 /* eslint-disable no-alert */
 /* eslint-disable no-console */

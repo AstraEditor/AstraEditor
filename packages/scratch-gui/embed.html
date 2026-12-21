@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="google" value="notranslate">
-    <title><%= htmlWebpackPlugin.options.title %></title>
-    <link rel="icon" href="<%= htmlWebpackPlugin.options.root %>favicon.ico">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="google" value="notranslate" />
+    <title>vite.env.APP_TITLE</title>
+    <link rel="icon" href="vite.env.ROOTfavicon.ico" />
     <style>
       .splash-screen {
         position: absolute;
@@ -20,13 +20,13 @@
         align-items: center;
         justify-content: center;
         text-align: center;
-        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
       }
       .splash-screen[hidden] {
         display: none;
       }
       .splash-spinner:after {
-        content: " ";
+        content: ' ';
         display: block;
         width: 64px;
         height: 64px;
@@ -36,8 +36,12 @@
         animation: splash-spinner 1.2s linear infinite;
       }
       @keyframes splash-spinner {
-        0% { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
       }
     </style>
   </head>
@@ -53,7 +57,7 @@
     </div>
 
     <script>
-      (function() {
+      (function () {
         'use strict';
 
         var splash = document.getElementById('splash-need-js');
@@ -62,9 +66,10 @@
         window.SplashEnd = () => {
           splash.hidden = true;
         };
-      }());
+      })();
     </script>
 
     <div id="app"></div>
+    <script type="module" src="/src/playground/embed.jsx"></script>
   </body>
 </html>

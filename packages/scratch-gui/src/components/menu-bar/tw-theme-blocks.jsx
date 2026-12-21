@@ -11,7 +11,7 @@ import { BLOCKS_CUSTOM, BLOCKS_DARK, BLOCKS_HIGH_CONTRAST, BLOCKS_THREE, Theme }
 import { openBlocksThemeMenu, blocksThemeMenuOpen, closeSettingsMenu } from '../../reducers/menus.js';
 import { setTheme } from '../../reducers/theme.js';
 import { persistTheme } from '../../lib/themes/themePersistance.js';
-import styles from './settings-menu.css';
+import styles from './settings-menu.module.css';
 import threeIcon from './tw-blocks-three.svg';
 import highContrastIcon from './tw-blocks-high-contrast.svg';
 import darkIcon from './tw-blocks-dark.svg';

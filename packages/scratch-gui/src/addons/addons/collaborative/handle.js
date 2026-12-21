@@ -1,4 +1,4 @@
-import { APP_NAME } from '../../../lib/brand';
+import { APP_NAME } from '../../../lib/brand.mjs';
 import ReduxStore from '../../redux.js';
 import { openLoadingProject, closeLoadingProject } from '../../../reducers/modals';
 import { requestProjectUpload, onLoadedProject } from '../../../reducers/project-state';
@@ -974,7 +974,7 @@ function applyCostumeAdd(target, op) {
     const assetType = fmt === 'svg' ? storage.AssetType.ImageVector : storage.AssetType.ImageBitmap;
     const asset = storage.createAsset(assetType, op.dataFormat, bytes, null, true);
     const md5ext = `${asset.assetId}.${op.dataFormat}`;
-    console.log(
+    console.debug(
       `[协作-造型] ADD target=${target.id} index=${op.index} name=${op.name} assetId=${asset.assetId} fmt=${fmt} size=${bytes.byteLength}`
     );
     const costumeObj = {
@@ -1030,7 +1030,7 @@ function applyCostumeUpdate(target, op, rtc) {
     console.warn(`[协作-造型] UPDATE 跳过: index=${op.index} costume为null`);
     return;
   }
-  console.log(
+  console.debug(
     `[协作-造型] UPDATE target=${target.id} index=${op.index} name=${op.name} oldAssetId=${costume.assetId} newAssetId=${op.assetId} fmt=${op.dataFormat} oldSkinId=${costume.skinId}`
   );
   try {
@@ -1119,7 +1119,7 @@ function applyCostumeDelete(target, op) {
   if (op.index !== undefined && op.index >= 0) {
     const costumes = target.sprite?.costumes || [];
     if (op.index < costumes.length) {
-      console.log(`[协作-造型] DELETE target=${target.id} index=${op.index} name=${costumes[op.index].name}`);
+      console.debug(`[协作-造型] DELETE target=${target.id} index=${op.index} name=${costumes[op.index].name}`);
       target.deleteCostume(op.index);
     }
   }
@@ -1142,7 +1142,7 @@ function applySoundAdd(target, op) {
     const bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     const asset = storage.createAsset(storage.AssetType.Sound, op.dataFormat, bytes, null, true);
-    console.log(
+    console.debug(
       `[协作-音频] ADD target=${target.id} index=${op.index} name=${op.name} assetId=${asset.assetId} fmt=${op.dataFormat} size=${bytes.byteLength}`
     );
     const soundObj = {
@@ -1194,7 +1194,7 @@ function applySoundUpdate(target, op) {
     console.warn(`[协作-音频] UPDATE 跳过: index=${op.index} sound为null`);
     return;
   }
-  console.log(
+  console.debug(
     `[协作-音频] UPDATE target=${target.id} index=${op.index} name=${op.name} oldAssetId=${sound.assetId} newAssetId=${op.assetId} fmt=${op.dataFormat}`
   );
   try {
@@ -1220,7 +1220,7 @@ function applySoundDelete(target, op) {
   if (op.index !== undefined && op.index >= 0) {
     const sounds = target.sprite?.sounds || [];
     if (op.index < sounds.length) {
-      console.log(`[协作-音频] DELETE target=${target.id} index=${op.index} name=${sounds[op.index].name}`);
+      console.debug(`[协作-音频] DELETE target=${target.id} index=${op.index} name=${sounds[op.index].name}`);
       target.deleteSound(op.index);
     }
   }
@@ -1859,7 +1859,7 @@ export function createHandler({ addon, console, sendToPeer, rtc, Blockly }) {
             : rtc._vm.extensionManager.loadExtensionIdSync(data.id);
           Promise.resolve(loadPromise)
             .then(() => {
-              console.log(`[协作] extension loaded: ${data.id}`);
+              console.debug(`[协作] extension loaded: ${data.id}`);
             })
             .catch((e) => {
               console.error('[协作] 加载扩展失败:', e);

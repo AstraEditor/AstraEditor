@@ -33,6 +33,7 @@
 ---
 
 ## 阶段一：Diff 对比与审查界面 (Agent Diff Review UI) [已完成]
+
 > 用户在 Agent 执行积木修改前，可以在对话流中直观审查红绿文本对比，确认无误后再执行。
 
 - [x] **1.1 轻量行级 Diff 核心 (`agent/scrathon/diff.js`)**
@@ -88,10 +89,10 @@
   - [x] 按安全边距（右侧 +80px，向下 +60px）落位在空白区域，绝不重叠覆盖已有堆叠。
   - [ ] 升级：考虑 C 形块的嵌套宽度，按真实包围盒而非顶层块宽度计算。
 
-
 ---
 
 ## 阶段三：动态 Schema 驱动与扩展兼容 (Schema-Driven Registry)
+
 > 摆脱硬编码映射表，任何官方或第三方扩展一加载即可无缝支持。
 
 - [x] **3.1 动态 `SchemaRegistry` 架构（主体已完成）**
@@ -106,7 +107,7 @@
   - [x] 不再回传 `reasoning_content`（DeepSeek 不收，且白吃 token）。
   - [x] 历史不再按条数硬切 24 条，改为超预算才按「整轮 + user 边界」裁剪，保留前缀缓存。
   - [x] 当前角色提示从 system prompt 移到最新一条 user 消息，system 前缀保持字节一致。
-  - [x] 跨轮工具调用摘要： 生成  一行，持久化在 assistant 消息的  字段，构建请求时追加；不超过 8 项，标注 denied/failed。
+  - [x] 跨轮工具调用摘要： 生成 一行，持久化在 assistant 消息的 字段，构建请求时追加；不超过 8 项，标注 denied/failed。
   - [x] 缓存命中读数： 归一 DeepSeek / OpenAI 两种 usage 口径，圆盘弹层显示命中率。
   - [ ] MAX_TOKENS 错误文案本地化 + 设置页引导。
 - [ ] **3.2 逃逸通用调用语法 (`ext(...)`)**
@@ -116,6 +117,7 @@
 ---
 
 ## 阶段四：源码映射与工作区双向联动 (Sourcemap & Bidirectional Highlight)
+
 > 实现文本代码与图形积木的交互式焦点同步。
 
 - [ ] **4.1 AST 源码映射表 (Sourcemap)**

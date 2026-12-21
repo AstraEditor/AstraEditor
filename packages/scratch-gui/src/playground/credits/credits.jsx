@@ -1,9 +1,10 @@
+import '../import-first';
 import React from 'react';
 import PropTypes from 'prop-types';
 import render from '../app-target';
-import styles from './credits.css';
+import styles from './credits.module.css';
 
-import { APP_NAME } from '../../lib/brand';
+import { APP_NAME } from '../../lib/brand.mjs';
 import { applyGuiColors } from '../../lib/themes/guiHelpers';
 import { detectTheme } from '../../lib/themes/themePersistance';
 import UserData from './users';

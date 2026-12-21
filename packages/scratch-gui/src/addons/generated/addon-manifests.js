@@ -189,6 +189,6 @@ export default {
   'astras-copilot': _astras_copilot,
   'sprite-folders': _sprite_folders,
   background: _background,
-  todo: _todo,
+  todo: _todo
   // 'collaborative-editing': _collaborative_editing
 };

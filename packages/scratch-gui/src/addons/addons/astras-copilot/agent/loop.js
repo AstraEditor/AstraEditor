@@ -186,9 +186,7 @@ export const buildApiMessages = ({ messages, writeEnabled = false, currentTarget
       .map((message) => ({
         role: message.role,
         content:
-          message.role === 'assistant' && message.digest
-            ? `${message.content}\n\n${message.digest}`
-            : message.content
+          message.role === 'assistant' && message.digest ? `${message.content}\n\n${message.digest}` : message.content
       })),
     { contextWindow }
   );
@@ -202,7 +200,10 @@ export const buildApiMessages = ({ messages, writeEnabled = false, currentTarget
     ? '[editor] The user is currently looking at the stage.'
     : `[editor] The user is currently looking at sprite "${currentTarget.name}".`;
   if (history.length === 0) {
-    return [{ role: 'system', content: system }, { role: 'user', content: hint }];
+    return [
+      { role: 'system', content: system },
+      { role: 'user', content: hint }
+    ];
   }
   const last = history[history.length - 1];
   return [

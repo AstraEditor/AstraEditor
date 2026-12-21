@@ -42,9 +42,9 @@ import AddonChannels from '../addons/channels';
 import { loadServiceWorker } from './load-service-worker';
 import runAddons from '../addons/entry';
 import InvalidEmbed from '../components/tw-invalid-embed/invalid-embed.jsx';
-import { APP_NAME } from '../lib/brand.js';
+import { APP_NAME } from '../lib/brand.mjs';
 
-import styles from './interface.css';
+import styles from './interface.module.css';
 
 const isInvalidEmbed = window.parent !== window;
 

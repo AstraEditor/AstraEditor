@@ -5,7 +5,7 @@ import Monitor from '../../containers/monitor.jsx';
 import PropTypes from 'prop-types';
 import { stageSizeToTransform } from '../../lib/screen-utils';
 
-import styles from './monitor-list.css';
+import styles from './monitor-list.module.css';
 
 const MonitorList = (props) => (
   <Box

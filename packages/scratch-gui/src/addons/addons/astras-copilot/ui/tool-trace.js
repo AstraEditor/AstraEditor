@@ -436,7 +436,8 @@ export const createTraceRenderer = ({
    */
   const isCodeWriteTool = (entry) =>
     Boolean(
-      entry && (entry.name === 'apply_scripts' || entry.name === 'apply_scrathon_edits' || entry.name === 'delete_scripts')
+      entry &&
+      (entry.name === 'apply_scripts' || entry.name === 'apply_scrathon_edits' || entry.name === 'delete_scripts')
     );
 
   /**

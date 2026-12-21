@@ -8,9 +8,9 @@ import {
   isNewFunctionSupported,
   findIncompatibleUserscripts
 } from '../../lib/tw-environment-support-prober.js';
-import { APP_NAME } from '../../lib/brand.js';
+import { APP_NAME } from '../../lib/brand.mjs';
 
-import styles from './browser-modal.css';
+import styles from './browser-modal.module.css';
 import unhappyBrowser from './unsupported-browser.svg';
 
 const messages = defineMessages({

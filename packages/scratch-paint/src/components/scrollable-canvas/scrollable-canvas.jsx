@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import styles from './scrollable-canvas.css';
+import styles from './scrollable-canvas.module.css';
 
 const ScrollableCanvasComponent = (props) => (
   <div className={props.style}>

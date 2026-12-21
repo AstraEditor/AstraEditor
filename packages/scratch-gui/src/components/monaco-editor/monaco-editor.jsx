@@ -9,7 +9,8 @@ import { manuallyTrustExtension } from '../../containers/tw-security-manager.jsx
 import Modal from '../../containers/modal.jsx';
 import Box from '../box/box.jsx';
 import classNames from 'classnames';
-import styles from './monaco-editor.css';
+import styles from './monaco-editor.module.css';
+import './monaco-workers';
 
 let monaco = null;
 

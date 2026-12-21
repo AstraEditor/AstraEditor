@@ -4,9 +4,9 @@ import React from 'react';
 import Box from '../box/box.jsx';
 import Modal from '../../containers/modal.jsx';
 import FileInput from './file-input.jsx';
-import styles from './custom-extension-modal.css';
+import styles from './custom-extension-modal.module.css';
 import FancyCheckbox from '../tw-fancy-checkbox/checkbox.jsx';
-import { APP_NAME } from '../../lib/brand';
+import { APP_NAME } from '../../lib/brand.mjs';
 
 const messages = defineMessages({
   title: {

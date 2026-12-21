@@ -1,12 +1,7 @@
 import React from 'react';
+import * as ScratchPaint from 'scratch-paint';
 
-let realScratchPaint;
-const getRealScratchPaint = () => {
-  if (!realScratchPaint) {
-    realScratchPaint = require('scratch-paint');
-  }
-  return realScratchPaint;
-};
+const getRealScratchPaint = () => ScratchPaint;
 
 const PaintEditor = (props) => React.createElement(getRealScratchPaint().default, props);
 

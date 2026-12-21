@@ -4,7 +4,7 @@ import bindAll from 'lodash.bindall';
 import Input from '../forms/input.jsx';
 import BufferedInputHOC from '../forms/buffered-input-hoc.jsx';
 
-import styles from './tw-color-readout.css';
+import styles from './tw-color-readout.module.css';
 
 const BufferedInput = BufferedInputHOC(Input);
 

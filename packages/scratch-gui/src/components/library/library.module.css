@@ -82,5 +82,5 @@
   background: var(--looks-transparent);
   border-radius: 0 0 5px 5px;
   position: absolute;
-  z-index: 999
+  z-index: 999;
 }

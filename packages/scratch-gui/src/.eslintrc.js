@@ -1,6 +1,18 @@
 const path = require('path');
 
 module.exports = {
+  parser: '@babel/eslint-parser',
+  parserOptions: {
+    requireConfigFile: false,
+    ecmaVersion: 2020,
+    sourceType: 'module',
+    ecmaFeatures: { jsx: true },
+    babelOptions: {
+      parserOpts: {
+        plugins: ['jsx']
+      }
+    }
+  },
   extends: ['scratch', 'scratch/es6', 'scratch/react', 'plugin:import/errors', 'plugin:prettier/recommended'],
   env: {
     browser: true,
@@ -53,7 +65,8 @@ module.exports = {
     'no-unused-expressions': 'off',
     'no-confusing-arrow': ['error', { allowParens: true }],
     'import/no-commonjs': 'off',
-    'import/no-mutable-exports': 'off'
+    'import/no-mutable-exports': 'off',
+    'import/no-unresolved': ['error', { ignore: ['\\?(url|raw|inline|worker|recolor)$'] }]
   },
   overrides: [
     {
@@ -65,7 +78,34 @@ module.exports = {
   settings: {
     react: { version: '16.2' },
     'import/resolver': {
-      webpack: { config: path.resolve(__dirname, '../webpack.config.js') }
+      vite: {
+        viteConfig: {
+          root: path.resolve(__dirname, '..'),
+          resolve: {
+            alias: {
+              '@turbowarp/scratch-l10n/locales/editor-msgs': path.resolve(
+                __dirname,
+                '../../scratch-l10n/locales/editor-msgs.js'
+              ),
+              'monaco-editor': path.resolve(__dirname, '../node_modules/monaco-editor/'),
+              '@turbowarp/scratch-l10n': path.resolve(__dirname, '../../scratch-l10n/src/index.js'),
+              'scratch-audio': path.resolve(__dirname, '../../scratch-audio/src/index.js'),
+              'scratch-vm': path.resolve(__dirname, '../../scratch-vm/src/index.js'),
+              'scratch-render': path.resolve(__dirname, '../../scratch-render/src/index.js'),
+              'scratch-blocks': path.resolve(__dirname, '../../scratch-blocks/shim/esm/vertical.js'),
+              'scratch-paint': path.resolve(__dirname, '../../scratch-paint/src/index.js'),
+              'monaco-editor': path.resolve(__dirname, '../node_modules/monaco-editor/esm/vs/editor/editor.main.js'),
+              'text-encoding': path.resolve(__dirname, 'lib/tw-text-encoder.js'),
+              'scratch-render-fonts': path.resolve(__dirname, 'lib/tw-scratch-render-fonts/index.js'),
+              react: path.resolve(__dirname, '../node_modules/react'),
+              'react-dom': path.resolve(__dirname, '../node_modules/react-dom'),
+              path: path.resolve(__dirname, '../node_modules/path-browserify'),
+              process: path.resolve(__dirname, '../node_modules/process/browser'),
+              buffer: path.resolve(__dirname, '../node_modules/buffer/')
+            }
+          }
+        }
+      }
     }
   }
 };

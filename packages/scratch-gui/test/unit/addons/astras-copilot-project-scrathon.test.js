@@ -192,7 +192,10 @@ describe('incremental script edits', () => {
   test('surfaces compile errors instead of applying', async () => {
     const vm = makeVm();
     await expect(
-      applyScrathonEdits(vm, { target: 'Sprite1', edits: [{ scriptId: 's1', code: '@when_flag_clicked\nthis_is_not_a_block()' }] })
+      applyScrathonEdits(vm, {
+        target: 'Sprite1',
+        edits: [{ scriptId: 's1', code: '@when_flag_clicked\nthis_is_not_a_block()' }]
+      })
     ).rejects.toThrow();
     expect(captured).toBeNull();
   });

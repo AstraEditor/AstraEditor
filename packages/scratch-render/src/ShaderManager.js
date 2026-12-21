@@ -1,4 +1,6 @@
 const twgl = require('twgl.js');
+const spriteVert = require('./shaders/sprite.vert.js');
+const spriteFrag = require('./shaders/sprite.frag.js');
 
 class ShaderManager {
   /**
@@ -60,10 +62,8 @@ class ShaderManager {
 
     const definesText = `${defines.join('\n')}\n`;
 
-    /* eslint-disable global-require */
-    const vsFullText = definesText + require('./shaders/sprite.vert');
-    const fsFullText = definesText + require('./shaders/sprite.frag');
-    /* eslint-enable global-require */
+    const vsFullText = definesText + spriteVert;
+    const fsFullText = definesText + spriteFrag;
 
     let errorMessage = null;
     const onError = (newError) => {

@@ -3,7 +3,11 @@
  */
 /* eslint-env jest */
 import { callChatCompletion, isRetryableError } from '../../../src/addons/addons/astras-copilot/agent/client';
-import { buildApiMessages, buildTraceDigest, trimConversation } from '../../../src/addons/addons/astras-copilot/agent/loop';
+import {
+  buildApiMessages,
+  buildTraceDigest,
+  trimConversation
+} from '../../../src/addons/addons/astras-copilot/agent/loop';
 
 const baseConfig = {
   apiUrl: 'https://api.example.com/v1/chat/completions',
@@ -86,9 +90,7 @@ describe('empty and truncated replies', () => {
   });
 
   test('an empty stop reply is not retried either', async () => {
-    fetchMock.mockResolvedValue(
-      fakeStream([sse({ choices: [{ delta: {}, finish_reason: 'stop' }] })])
-    );
+    fetchMock.mockResolvedValue(fakeStream([sse({ choices: [{ delta: {}, finish_reason: 'stop' }] })]));
 
     const error = await callChatCompletion({
       config: baseConfig,

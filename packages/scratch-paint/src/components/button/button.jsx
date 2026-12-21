@@ -9,7 +9,7 @@ import classNames from 'classnames';
 import PropTypes from 'prop-types';
 import React from 'react';
 
-import styles from './button.css';
+import styles from './button.module.css';
 
 const ButtonComponent = ({ className, highlighted, onClick, children, ...props }) => {
   const disabled = props.disabled || false;

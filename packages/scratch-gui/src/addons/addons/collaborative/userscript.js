@@ -1,6 +1,6 @@
 import addToBar from '../../tools/AddToBar';
 import { getSetting, getThemeMode } from '../../tools/AEsettings';
-import icon from '!../../../lib/tw-recolor/build!./icon.svg';
+import icon from './icon.svg?recolor';
 import copyImg from './copy.svg';
 import { join } from 'path-browserify';
 import SideBar from '../../ui/side-bar/side-bar.js';

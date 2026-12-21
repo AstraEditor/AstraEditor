@@ -92,7 +92,7 @@ import { setFileHandle } from '../../reducers/tw.js';
 import collectMetadata from '../../lib/collect-metadata';
 import { exportAllImagesAsPNG } from '../../lib/export-images.js';
 
-import styles from './menu-bar.css';
+import styles from './menu-bar.module.css';
 
 import helpIcon from '../../lib/assets/icon--tutorials.svg';
 import mystuffIcon from './icon--mystuff.png';
@@ -117,7 +117,7 @@ import sharedMessages from '../../lib/shared-messages';
 
 import SeeInsideButton from './tw-see-inside.jsx';
 import { notScratchDesktop } from '../../lib/isScratchDesktop.js';
-import { APP_NAME } from '../../lib/brand.js';
+import { APP_NAME } from '../../lib/brand.mjs';
 
 const ariaMessages = defineMessages({
   tutorials: {

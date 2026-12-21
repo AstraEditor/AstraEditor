@@ -7,7 +7,7 @@ import classNames from 'classnames';
 import fullLogo from './fulllogo.png';
 import version from '../../lib/ae-version.js';
 
-import styles from './ae-features-modal.css';
+import styles from './ae-features-modal.module.css';
 import backIcon from './arrow_button.svg';
 import dorpdownIcon from './dropdown-caret.svg';
 

@@ -335,7 +335,14 @@ describe('prefix cache readout', () => {
   });
 
   test('shows the hit rate when the provider reports cache counters', () => {
-    dial.update({ tokens: 50, contextWindow: 100, system: 50, tools: 0, messages: 0, cache: { hit: 800, total: 1000 } });
+    dial.update({
+      tokens: 50,
+      contextWindow: 100,
+      system: 50,
+      tools: 0,
+      messages: 0,
+      cache: { hit: 800, total: 1000 }
+    });
     const note = dial.element.querySelector('.sa-agent-dial-cache');
     expect(note.hidden).toBe(false);
     expect(note.textContent).toBe('Cache 80% (1k / 1k)');

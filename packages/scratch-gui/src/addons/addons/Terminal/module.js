@@ -351,7 +351,8 @@ export const singleStep = () => {
 
     // End of VM step, emulate one frame of time passing.
     if (vm.runtime.ioDevices?.clock?._paused) {
-      vm.runtime.ioDevices.clock._pausedTime = (vm.runtime.ioDevices.clock._pausedTime || 0) + vm.runtime.currentStepTime;
+      vm.runtime.ioDevices.clock._pausedTime =
+        (vm.runtime.ioDevices.clock._pausedTime || 0) + vm.runtime.currentStepTime;
     }
 
     try {

@@ -4,7 +4,7 @@ import bindAll from 'lodash.bindall';
 import classNames from 'classnames';
 import { getEventXY } from '../../lib/touch-utils';
 
-import styles from './slider.css';
+import styles from './slider.module.css';
 
 const CONTAINER_WIDTH = 150;
 const HANDLE_WIDTH = 26;

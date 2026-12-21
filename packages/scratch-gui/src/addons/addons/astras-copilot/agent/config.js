@@ -141,25 +141,16 @@ export const normalizeConfig = (stored) => {
     apiKey: typeof source.apiKey === 'string' ? source.apiKey : DEFAULT_CONFIG.apiKey,
     model: typeof source.model === 'string' && source.model ? source.model : DEFAULT_CONFIG.model,
     models: typeof source.models === 'string' && source.models ? source.models : DEFAULT_CONFIG.models,
-    headers: source.headers && typeof source.headers === 'object' && !Array.isArray(source.headers) ? source.headers : {},
+    headers:
+      source.headers && typeof source.headers === 'object' && !Array.isArray(source.headers) ? source.headers : {},
     stream: source.stream !== false,
     temperature: clampNumber(source.temperature, 0, 2, DEFAULT_CONFIG.temperature),
     maxTokens: clampNumber(source.maxTokens, 1, 32000, DEFAULT_CONFIG.maxTokens),
     retries: clampNumber(source.retries, 0, 5, DEFAULT_CONFIG.retries),
     maxSteps: clampNumber(source.maxSteps, 1, MAX_ALLOWED_STEPS, DEFAULT_CONFIG.maxSteps),
-    contextWindow: clampNumber(
-      source.contextWindow,
-      1000,
-      MAX_ALLOWED_CONTEXT_WINDOW,
-      DEFAULT_CONFIG.contextWindow
-    ),
+    contextWindow: clampNumber(source.contextWindow, 1000, MAX_ALLOWED_CONTEXT_WINDOW, DEFAULT_CONFIG.contextWindow),
     reasoningEffort: REASONING_EFFORTS.includes(source.reasoningEffort) ? source.reasoningEffort : 'default',
-    streamIdleTimeoutMs: clampNumber(
-      source.streamIdleTimeoutMs,
-      0,
-      10 * 60 * 1000,
-      DEFAULT_CONFIG.streamIdleTimeoutMs
-    )
+    streamIdleTimeoutMs: clampNumber(source.streamIdleTimeoutMs, 0, 10 * 60 * 1000, DEFAULT_CONFIG.streamIdleTimeoutMs)
   };
 };
 

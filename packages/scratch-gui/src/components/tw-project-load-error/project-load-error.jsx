@@ -5,7 +5,7 @@ import { FormattedMessage } from 'react-intl';
 import Box from '../box/box.jsx';
 import { ProjectUnavailableLegalReasons, ProjectUnsharedError } from '../../lib/tw-load-project-error';
 
-import styles from './project-load-error.css';
+import styles from './project-load-error.module.css';
 
 const UNSHARED_DOCS = 'https://docs.turbowarp.org/unshared-projects';
 

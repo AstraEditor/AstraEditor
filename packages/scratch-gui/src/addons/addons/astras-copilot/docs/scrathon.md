@@ -7,6 +7,7 @@
 ---
 
 ## 目录
+
 1. 语言概述与设计哲学
 2. 词法与排版规约
 3. 严格类型标签系统（`${t:v}`）
@@ -40,17 +41,20 @@ Scrathon 是一门以 Python 语法形态为载体、直接面向 Scratch 运行
 ## 2. 词法与排版规约
 
 ### 2.1 缩进与换行
+
 - 必须严格采用 **4 个空格** 进行代码缩进，禁止使用制表符（Tab）。
 - 缩进深度增加代表进入 C 形控制积木内部分支（`SUBSTACK` 或 `SUBSTACK2`）。
 - 缩进深度回退代表闭合当前积木分支，接续外层的下一个积木（`next` 关系）。
 - 语句以换行符分隔，单行只允许一条积木指令。
 
 ### 2.2 注释
+
 - 使用 `#` 进行注释，支持整行独立注释与语句行尾注释。
 - 引号内的 `#` 不会被当作注释起点。
 - **当前实现**：注释在词法阶段被剥离，不参与编译，也不会写回 Blockly；注释仅用于给人阅读。若需要积木附着注释，需在 Blockly 中手动添加。
 
 ### 2.3 标识符与命名
+
 - 变量名、列表名、广播名允许中英文字符、数字与下划线。
 - 建议函数名遵循 `snake_case` 命名风格。
 
@@ -62,21 +66,22 @@ Scratch 底层的插槽具备严格的物理形态区分（圆角数值插槽、
 
 ### 3.1 类型标签一览表
 
-| 标签 | 类型全称 | Scratch 底层对应 | 阴影生成规则 | 语法示例 |
-| :---: | :--- | :--- | :--- | :--- |
-| **`n`** | **Number** (数值) | `math_number` / `math_integer` | 生成数值型阴影积木 | `${n:10}`, `${n:-3.14}`, `${n:hp + 5}` |
-| **`s`** | **String** (字符串) / **Broadcast** (广播名) | `text` 阴影 / `event_broadcast_menu` 阴影 | 生成文本阴影；广播插槽自动映射到广播消息 ID | `${s:"Game Over"}`, `${s:"game_start"}` |
-| **`b`** | **Boolean** (布尔) | 六角菱形插槽 | 无阴影，插槽必须填入布尔求值积木 | `${b:True}`, `${b:hp > 0}`, `${b:touching(${m:"edge"})}` |
-| **`c`** | **Color** (颜色) | `colour_picker` 拾色块 | 生成十六进制色块阴影 | `${c:"#FF5722"}`, `${c:"#00FF00"}` |
-| **`m`** | **Menu** (下拉菜单) | 字段专属下拉项 | 生成目标积木绑定的 Field / Menu | `${m:"mouse-pointer"}`, `${m:"mysound"}` |
-| **`v`** | **Variable** (变量名) | 变量引用字段 | 自动映射到变量 ID；无前缀=全局，`local:`=角色私有 | `${v:"score"}` / `${variable:"score"}`, `${v:local:"hp"}` |
-| **`l`** | **List** (列表名) | 列表引用字段 | 自动映射到列表 ID；无前缀=全局，`local:`=角色私有 | `${l:"inventory"}` / `${list:"inventory"}`, `${l:local:"backpack"}` |
+|  标签   | 类型全称                                     | Scratch 底层对应                          | 阴影生成规则                                      | 语法示例                                                            |
+| :-----: | :------------------------------------------- | :---------------------------------------- | :------------------------------------------------ | :------------------------------------------------------------------ |
+| **`n`** | **Number** (数值)                            | `math_number` / `math_integer`            | 生成数值型阴影积木                                | `${n:10}`, `${n:-3.14}`, `${n:hp + 5}`                              |
+| **`s`** | **String** (字符串) / **Broadcast** (广播名) | `text` 阴影 / `event_broadcast_menu` 阴影 | 生成文本阴影；广播插槽自动映射到广播消息 ID       | `${s:"Game Over"}`, `${s:"game_start"}`                             |
+| **`b`** | **Boolean** (布尔)                           | 六角菱形插槽                              | 无阴影，插槽必须填入布尔求值积木                  | `${b:True}`, `${b:hp > 0}`, `${b:touching(${m:"edge"})}`            |
+| **`c`** | **Color** (颜色)                             | `colour_picker` 拾色块                    | 生成十六进制色块阴影                              | `${c:"#FF5722"}`, `${c:"#00FF00"}`                                  |
+| **`m`** | **Menu** (下拉菜单)                          | 字段专属下拉项                            | 生成目标积木绑定的 Field / Menu                   | `${m:"mouse-pointer"}`, `${m:"mysound"}`                            |
+| **`v`** | **Variable** (变量名)                        | 变量引用字段                              | 自动映射到变量 ID；无前缀=全局，`local:`=角色私有 | `${v:"score"}` / `${variable:"score"}`, `${v:local:"hp"}`           |
+| **`l`** | **List** (列表名)                            | 列表引用字段                              | 自动映射到列表 ID；无前缀=全局，`local:`=角色私有 | `${l:"inventory"}` / `${list:"inventory"}`, `${l:local:"backpack"}` |
 
 > 变量与列表必须显式区分：`${v:"..."}` / `${variable:"..."}` 是变量，`${l:"..."}` / `${list:"..."}` 是列表。`${n:...}` 始终是数值标签，不能用于名字；`${n:list"..."}` 会直接报错并提示正确写法。
 
 > 广播名统一使用 `${s:"..."}`；编译器会根据目标插槽自动生成 `event_broadcast_menu` 阴影并绑定广播 ID。旧的 `${msg:"..."}` 写法仍然兼容，但反编译输出始终为 `${s}`。
 
 ### 3.2 强校验规则
+
 - **数值槽与文本槽的宽松是单向的**：
   - `${n:...}`（数值槽）接受**数字和布尔**，不接受字符串。布尔按 1/0 处理，所以 `move(${n:touching(${m:"_mouse_"})})` 合法；但字符串进数字槽会在运行时静默变成 0，因此编译期直接报错，`move(${s:"far"})` 是错误写法。
   - `${s:...}`（文本槽）接受**文本、数字和布尔**，因为 Scratch 会把任何值渲染成文本：`say(${s:42})`、`say(${s:touching(${m:"_mouse_"})})` 都合法。
@@ -107,6 +112,7 @@ Scratch 底层的插槽具备严格的物理形态区分（圆角数值插槽、
 Scrathon 脚本首部允许声明目标角色作用域与所需加载的外置扩展。
 
 ### 4.1 角色目标声明（`target`）
+
 ```python
 # 声明当前脚本将注入到角色 "Player" 的独立工作区中
 target "Player"
@@ -114,15 +120,18 @@ target "Player"
 # 若针对舞台编写背景与全局逻辑，则指向舞台
 target "Stage"
 ```
-*注：若脚本省略 `target` 声明，编译器默认作用于当前编辑器处于焦点状态的角色。*
+
+_注：若脚本省略 `target` 声明，编译器默认作用于当前编辑器处于焦点状态的角色。_
 
 ### 4.2 扩展模块导入声明（`import`）
+
 ```python
 import pen
 import music
 import text2speech
 ```
-*注：编译器在静态解析到 `import <ext>` 时，会自动校验当前 VM 运行时中是否已加载对应扩展；若未加载，将自动触发底层 `vm.extensionManager.loadExtensionIdSync` 完成静默加载。*
+
+_注：编译器在静态解析到 `import <ext>` 时，会自动校验当前 VM 运行时中是否已加载对应扩展；若未加载，将自动触发底层 `vm.extensionManager.loadExtensionIdSync` 完成静默加载。_
 
 ---
 
@@ -171,6 +180,7 @@ def on_timeout():
 Scratch 中的自定义积木（My Blocks）在底层由定义帽子积木（`procedures_definition`）、原型阴影（`procedures_prototype`）、形参读取（`argument_reporter_*`）和过程调用（`procedures_call`）复合构成。
 
 ### 6.1 函数定义规范
+
 - 必须使用 `@custom_block` 装饰器修饰。
 - 装饰器支持关键字参数 `warp=True|False`（是否勾选“运行时不刷新屏幕”）。
 - 装饰器首个参数可传入**多段标签模板字符串**，其中使用 `${类型:形参名}` 对应形参。
@@ -192,12 +202,16 @@ def custom_dash(${n:distance}, ${b:invincible}):
 ```
 
 ### 6.2 形参在函数体内的读取
+
 函数体内读取外部传入的形参时，编译器自动映射到专用的形参读取块：
+
 - `${n:distance}` 或 `${s:distance}` ➔ 编译为 `argument_reporter_string_number`
 - `${b:invincible}` ➔ 编译为 `argument_reporter_boolean`
 
 ### 6.3 过程调用（Invocation）
+
 调用函数时必须与定义阶段声明的实参类型完全吻合：
+
 ```python
 # 正确调用
 custom_dash(${n:50}, ${b:True})
@@ -281,6 +295,7 @@ Scrathon 提供对 Scratch 全局/局部变量与列表的精确操作。
 > 注意：不带前缀现在明确表示**全局变量**。若要引用当前角色已有的同名私有变量，必须写 `${v:local:"..."}`。
 
 ### 8.2 变量操作
+
 ```python
 # 全局变量设值 (data_setvariableto)
 set_var(${v:"score"}, ${n:0})
@@ -301,6 +316,7 @@ hide_variable(${v:"score"})
 ```
 
 ### 8.3 列表操作
+
 ```python
 # 添加项到全局列表末尾 (data_addtolist)
 list_add(${l:"inventory"}, ${s:"Iron Sword"})
@@ -329,6 +345,7 @@ say(list_item(${l:"inventory"}, ${n:1}))
 复杂的表达式直接嵌套在 `${n:...}`、`${s:...}` 或 `${b:...}` 内部，由编译器递归构建对应的嵌套 Reporter 节点。
 
 ### 9.1 数值运算符（嵌入在 `${n:...}` 中）
+
 - 基础四则运算：`+`, `-`, `*`, `/` ➔ 分别编译为 `operator_add`, `operator_subtract`, `operator_multiply`, `operator_divide`
 - 取余：`%` ➔ 编译为 `operator_mod`
 - 四舍五入：`round(expr)` ➔ 编译为 `operator_round`
@@ -336,6 +353,7 @@ say(list_item(${l:"inventory"}, ${n:1}))
 - 数学函数：`math(${m:func}, ${n:val})` ➔ 编译为 `operator_mathop`（支持 `sqrt`, `sin`, `cos`, `abs` 等）
 
 ### 9.2 布尔关系运算符（嵌入在 `${b:...}` 中）
+
 - 大于、小于、等于：`>`, `<`, `==` ➔ 编译为 `operator_gt`, `operator_lt`, `operator_equals`
 - 逻辑与：`and` ➔ 编译为 `operator_and`
 - 逻辑或：`or` ➔ 编译为 `operator_or`
@@ -343,6 +361,7 @@ say(list_item(${l:"inventory"}, ${n:1}))
 - 字符串包含：`contains(${s:str1}, ${s:str2})` ➔ 编译为 `operator_contains`
 
 ### 9.3 字符串拼接（嵌入在 `${s:...}` 中）
+
 - 字符串合并：`join(${s:str1}, ${s:str2})` ➔ 编译为 `operator_join`
 - 提取第 N 个字符：`letter_of(${n:pos}, ${s:str})` ➔ 编译为 `operator_letter_of`
 - 字符串长度：`length_of(${s:str})` ➔ 编译为 `operator_length`
@@ -354,6 +373,7 @@ say(list_item(${l:"inventory"}, ${n:1}))
 以下指令名称为系统标准保留字，与 Scratch 核心积木实现严格 1:1 物理映射：
 
 ### 10.1 运动分类 (Motion)
+
 - `move(${n:steps})` ➔ `motion_movesteps`
 - `turn_right(${n:degrees})` ➔ `motion_turnright`
 - `turn_left(${n:degrees})` ➔ `motion_turnleft`
@@ -368,6 +388,7 @@ say(list_item(${l:"inventory"}, ${n:1}))
 - `set_rotation_style(${m:style})` ➔ `motion_setrotationstyle`
 
 ### 10.2 外观分类 (Looks)
+
 - `say_for_secs(${s:text}, ${n:secs})` ➔ `looks_sayforsecs`
 - `say(${s:text})` ➔ `looks_say`
 - `think_for_secs(${s:text}, ${n:secs})` ➔ `looks_thinkforsecs`
@@ -386,6 +407,7 @@ say(list_item(${l:"inventory"}, ${n:1}))
 - `go_to_layer(${m:"front" | "back"})` ➔ `looks_gotofrontback`
 
 ### 10.3 声音分类 (Sound)
+
 - `play_sound_until_done(${m:sound})` ➔ `sound_playuntildone`
 - `start_sound(${m:sound})` ➔ `sound_play`
 - `stop_all_sounds()` ➔ `sound_stopallsounds`
@@ -393,6 +415,7 @@ say(list_item(${l:"inventory"}, ${n:1}))
 - `set_volume_to(${n:volume})` ➔ `sound_setvolumeto`
 
 ### 10.4 侦测分类 (Sensing)
+
 - `touching(${m:target})` ➔ `sensing_touchingobject`（布尔值）
 - `touching_color(${c:color})` ➔ `sensing_touchingcolor`（布尔值）
 - `distance_to(${m:target})` ➔ `sensing_distanceto`（数值）
@@ -409,6 +432,7 @@ say(list_item(${l:"inventory"}, ${n:1}))
 调用格式为：`模块名.Opcode(${类型:值}, ...)`
 
 ### 11.1 画笔扩展 (`pen`) 示例
+
 ```python
 import pen
 
@@ -430,6 +454,7 @@ pen.setPenSizeTo(${n:4})
 ```
 
 ### 11.2 音乐扩展 (`music`) 示例
+
 ```python
 import music
 
@@ -447,6 +472,7 @@ music.setInstrument(${m:1})
 ```
 
 ### 11.3 文字朗读扩展 (`text2speech`) 示例
+
 ```python
 import text2speech
 
@@ -462,6 +488,7 @@ text2speech.setLanguage(${m:"zh-cn"})
 在严格匹配原则下，编译器会在词法、语法与符号分析阶段实行就地拦截，输出确定性诊断信息。
 
 ### 12.1 诊断错误分类
+
 1. **`SyntaxError` (语法结构错误)**：缺少冒号 `:`、缩进未对齐 4 的倍数、大括号定界符 `${` 未闭合。
 2. **`UnknownInstructionError` (未知积木错误)**：调用了不存在的积木指令或拼写错误的 Opcode。
 3. **`TypeMismatchError` (插槽类型冲突错误)**：实参标签与积木插槽的定义冲突（例如向 `${c:...}` 插槽传入了 `${n:50}`）。
@@ -469,6 +496,7 @@ text2speech.setLanguage(${m:"zh-cn"})
 5. **`UnimportedModuleError` (模块未导入错误)**：调用扩展方法时未在文件前部声明 `import <ext>`。
 
 ### 12.2 错误输出格式规范
+
 编译器必须明确输出发生错误的行号、错误片段及修复建议，例如：
 
 ```text
@@ -518,26 +546,26 @@ def main():
     clear_graphic_effects()
     set_size_to(${n:100})
     go_to_xy(${n:0}, ${n:0})
-    
+
     # 画布初始化
     pen.clear()
     pen.setPenSizeTo(${n:3})
-    
+
     # 调用自定义函数绘制一个天蓝色六边形
     draw_polygon(${n:6}, ${n:60}, ${c:"#00E5FF"})
-    
+
     say_for_secs(${s:"图形绘制完毕！按空格键跳跃。"}, ${n:2})
-    
+
     # 核心常驻循环
     forever:
         move(${n:4})
         bounce_on_edge()
-        
+
         # 碰撞与拾取逻辑
         if ${b:touching(${m:"_mouse_"})}:
             change_var(${v:"score"}, ${n:1})
             start_sound(${m:"pop"})
-            
+
         wait(${n:0.02})
 
 # -------------------------------------------------------------
@@ -550,7 +578,7 @@ def on_jump():
         change_y(${n:10})
     repeat(${n:8}):
         change_y(${n:-10})
-        
+
     # 分数过关校验
     if ${b:${v:"score"} >= 10}:
         broadcast(${s:"stage_clear"})

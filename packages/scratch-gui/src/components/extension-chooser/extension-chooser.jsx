@@ -15,7 +15,7 @@ import FileIcon from './file.svg';
 import WebsiteIcon from './website.svg';
 import BuiltInIcon from './builtin.svg';
 
-import styles from './extension-chooser.css';
+import styles from './extension-chooser.module.css';
 
 import { openPreviewExt } from '../../reducers/modals';
 import { setPreviewExtData } from '../../reducers/ae-preview-ext-data';
@@ -111,7 +111,10 @@ const ExtensionChooser = (props) => {
   const [galleryData, setGalleryData] = useState({});
   const [backgroundLoaded, setBackgroundLoaded] = useState({});
   const [search, setSearch] = useState('');
-  const [extensionsURLs, setExtensionsURLs] = useState({urls: vm.extensionManager.workerURLs, exts: vm.extensionManager._loadedExtensions });
+  const [extensionsURLs, setExtensionsURLs] = useState({
+    urls: vm.extensionManager.workerURLs,
+    exts: vm.extensionManager._loadedExtensions
+  });
   /*
    * a-b : debugger扩展
    */
@@ -536,7 +539,6 @@ const ExtensionChooser = (props) => {
         console.warn("Can't spawn blocks");
       }
     });
-    console.log(blocksSVG);
     return blocksSVG;
   };
   return (
@@ -592,7 +594,10 @@ const ExtensionChooser = (props) => {
               </span>
             )}
             {extensions.map((item, index) => {
-              const isInternetExt = extensionsURLs.urls[Array.from(extensionsURLs.exts.keys()).findIndex(e => e === item.id)]?.startsWith('http');
+              const isInternetExt =
+                extensionsURLs.urls[Array.from(extensionsURLs.exts.keys()).findIndex((e) => e === item.id)]?.startsWith(
+                  'http'
+                );
               return (
                 !TurboWarp_Exts.includes(item.id) && (
                   <div
@@ -656,8 +661,22 @@ const ExtensionChooser = (props) => {
                           >
                             {item.name}
                           </span>
-                          <img className={styles.extensionTypeIcon} src={TurboWarp_IncludeExts.includes(item.id) ? BuiltInIcon : isInternetExt ? WebsiteIcon : FileIcon}
-                            title={intl.formatMessage(TurboWarp_IncludeExts.includes(item.id) ?  messages.byBuiltIn : isInternetExt ? messages.byInternet : messages.byLocal)}
+                          <img
+                            className={styles.extensionTypeIcon}
+                            src={
+                              TurboWarp_IncludeExts.includes(item.id)
+                                ? BuiltInIcon
+                                : isInternetExt
+                                  ? WebsiteIcon
+                                  : FileIcon
+                            }
+                            title={intl.formatMessage(
+                              TurboWarp_IncludeExts.includes(item.id)
+                                ? messages.byBuiltIn
+                                : isInternetExt
+                                  ? messages.byInternet
+                                  : messages.byLocal
+                            )}
                           />
                           <br />
                           <span
@@ -721,7 +740,14 @@ const ExtensionChooser = (props) => {
                               color: item.color2 == undefined ? item.color1 : item.color2
                             }}
                             onClick={() => {
-                              dispatch(setPreviewExtData({data: vm.extensionManager.getExtensionURLs()[item.id] ?? `data:text/plain;base64,VEFUIFRoaXMgRXh0ZW5zaW9uIGlzIGJ1aWx0SW4gb3IgY2FuJ3QgYmUgbG9hZC4=`, svgs: getSVGfromOpcodes(getOpcodefromExt(item))}));
+                              dispatch(
+                                setPreviewExtData({
+                                  data:
+                                    vm.extensionManager.getExtensionURLs()[item.id] ??
+                                    `data:text/plain;base64,VEFUIFRoaXMgRXh0ZW5zaW9uIGlzIGJ1aWx0SW4gb3IgY2FuJ3QgYmUgbG9hZC4=`,
+                                  svgs: getSVGfromOpcodes(getOpcodefromExt(item))
+                                })
+                              );
                               dispatch(openPreviewExt());
                             }}
                           >

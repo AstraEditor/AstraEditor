@@ -1,7 +1,7 @@
 import BlockItem from './blockly/BlockItem.js';
 import BlockInstance from './blockly/BlockInstance.js';
 import Utils from './blockly/Utils.js';
-import icon from '!../../../lib/tw-recolor/build!./icon.svg';
+import icon from './icon.svg?recolor';
 import AddToBar from '../../tools/AddToBar/index.js';
 import SideBar from '../../ui/side-bar/side-bar.js';
 import { getSetting } from '../../tools/AEsettings/index.js';

@@ -2,7 +2,7 @@ import { defineMessages, FormattedMessage, intlShape, injectIntl } from 'react-i
 import PropTypes from 'prop-types';
 import React from 'react';
 import Modal from '../../containers/modal.jsx';
-import styles from './invalid-project-modal.css';
+import styles from './invalid-project-modal.module.css';
 
 const messages = defineMessages({
   title: {

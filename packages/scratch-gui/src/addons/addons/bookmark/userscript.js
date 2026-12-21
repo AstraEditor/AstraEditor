@@ -1,4 +1,4 @@
-import icon from '!../../../lib/tw-recolor/build!./bookmark.svg';
+import icon from './bookmark.svg?recolor';
 import AddToBar from '../../tools/AddToBar/index.js';
 
 export default async ({ addon, msg, console }) => {
@@ -260,12 +260,6 @@ export default async ({ addon, msg, console }) => {
     });
     container.classList.add('sa-bookmark-modal');
     content.classList.add('sa-bookmark-modal-content');
-
-    // Check theme after a small delay to ensure DOM is ready
-    setTimeout(() => {
-      // The theme is handled by CSS variables, no need for JavaScript detection
-      console.log('Bookmark plugin - Modal opened');
-    }, 10);
 
     // Create bookmark list
     const bookmarkList = document.createElement('div');

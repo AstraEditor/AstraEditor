@@ -65,7 +65,6 @@ const fetchLibrary = async () => {
   });
 
   const results = await Promise.all(getExtLists);
-  console.log(results);
 
   const extensionsData = {
     extensions: []
@@ -207,25 +206,30 @@ class ExtensionLibrary extends React.PureComponent {
     if (!item.disabled) {
       if (this.props.vm.extensionManager.isExtensionLoaded(extensionId)) {
         this.props.onCategorySelected(extensionId);
-      } else {
+      } else if (get('loadExtensionToDataURL') && item.extensionURL) {
         // 内置扩展不是URL不做处理
-        if (get('loadExtensionToDataURL') && item.extensionURL) {
-          fetch(url).then((data) => {
-            data.text().then((content) => {
-              const dataURL = `data:application/javascript,${encodeURIComponent(content)}`;
-              manuallyTrustExtension(dataURL);
-              this.props.vm.extensionManager.loadExtensionURL(dataURL);
-            }).catch((err) => {
-              log.error(err);
-              // eslint-disable-next-line no-alert
-              alert(err);
-            });
-          }).catch((err) => {
+        fetch(url)
+          .then((data) => {
+            data
+              .text()
+              .then((content) => {
+                const dataURL = `data:application/javascript,${encodeURIComponent(content)}`;
+                manuallyTrustExtension(dataURL);
+                this.props.vm.extensionManager.loadExtensionURL(dataURL);
+              })
+              .catch((err) => {
+                log.error(err);
+                // eslint-disable-next-line no-alert
+                alert(err);
+              });
+          })
+          .catch((err) => {
             log.error(err);
             // eslint-disable-next-line no-alert
             alert(err);
-          })
-        } else this.props.vm.extensionManager
+          });
+      } else
+        this.props.vm.extensionManager
           .loadExtensionURL(url)
           .then(() => {
             this.props.onCategorySelected(extensionId);
@@ -235,7 +239,6 @@ class ExtensionLibrary extends React.PureComponent {
             // eslint-disable-next-line no-alert
             alert(err);
           });
-      }
     }
   }
   render() {

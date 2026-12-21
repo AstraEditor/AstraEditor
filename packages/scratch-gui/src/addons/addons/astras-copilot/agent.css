@@ -2696,7 +2696,9 @@ button:hover .sa-agent-scrathon-icon {
   color: var(--text-primary);
   background: transparent;
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .sa-agent-dial-trigger:hover,
@@ -2717,7 +2719,9 @@ button:hover .sa-agent-scrathon-icon {
 }
 
 .sa-agent-dial-value {
-  transition: stroke-dashoffset 0.35s ease, stroke 0.2s ease;
+  transition:
+    stroke-dashoffset 0.35s ease,
+    stroke 0.2s ease;
 }
 
 .sa-agent-dial-is-ok .sa-agent-dial-value {
@@ -3016,7 +3020,9 @@ button:hover .sa-agent-scrathon-icon {
 
 .sa-agent-dial-tick {
   opacity: 0.55;
-  transition: color 0.2s ease, opacity 0.2s ease;
+  transition:
+    color 0.2s ease,
+    opacity 0.2s ease;
 }
 
 .sa-agent-dial-tick-active {

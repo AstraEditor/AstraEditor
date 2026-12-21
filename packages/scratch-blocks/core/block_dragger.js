@@ -294,26 +294,51 @@ Blockly.BlockDragger.prototype.reportPerf_ = function () {
   }
   window.cancelAnimationFrame(probe.raf);
   var wall = performance.now() - probe.start;
-  var gaps = probe.gaps.slice().sort(function (a, b) { return a - b; });
+  var gaps = probe.gaps.slice().sort(function (a, b) {
+    return a - b;
+  });
   var median = gaps.length ? gaps[Math.floor(gaps.length / 2)] : 0;
   var worstFrame = gaps.length ? gaps[gaps.length - 1] : 0;
   var avgScript = probe.calls ? probe.scriptMs / probe.calls : 0;
   console.log(
-    '[drag] blocks=' + probe.blocks +
-    ' stackHeight=' + probe.height +
-    ' wall=' + wall.toFixed(0) + 'ms' +
-    ' frames=' + gaps.length +
-    ' medianFrame=' + median.toFixed(1) + 'ms' +
-    ' worstFrame=' + worstFrame.toFixed(0) + 'ms' +
-    ' | moveCalls=' + probe.calls +
-    ' avgScript=' + avgScript.toFixed(2) + 'ms' +
-    ' worstScript=' + probe.worstScriptMs.toFixed(1) + 'ms' +
-    ' scriptTotal=' + probe.scriptMs.toFixed(0) + 'ms' +
-    ' (' + (wall > 0 ? (100 * probe.scriptMs / wall).toFixed(1) : '0') + '% of wall)' +
-    ' | moveDuringDrag=' + (probe.calls ? (probe.moveMs / probe.calls).toFixed(2) : '0') + 'ms avg');
+    '[drag] blocks=' +
+      probe.blocks +
+      ' stackHeight=' +
+      probe.height +
+      ' wall=' +
+      wall.toFixed(0) +
+      'ms' +
+      ' frames=' +
+      gaps.length +
+      ' medianFrame=' +
+      median.toFixed(1) +
+      'ms' +
+      ' worstFrame=' +
+      worstFrame.toFixed(0) +
+      'ms' +
+      ' | moveCalls=' +
+      probe.calls +
+      ' avgScript=' +
+      avgScript.toFixed(2) +
+      'ms' +
+      ' worstScript=' +
+      probe.worstScriptMs.toFixed(1) +
+      'ms' +
+      ' scriptTotal=' +
+      probe.scriptMs.toFixed(0) +
+      'ms' +
+      ' (' +
+      (wall > 0 ? ((100 * probe.scriptMs) / wall).toFixed(1) : '0') +
+      '% of wall)' +
+      ' | moveDuringDrag=' +
+      (probe.calls ? (probe.moveMs / probe.calls).toFixed(2) : '0') +
+      'ms avg'
+  );
   if (wall > 0 && median > 20 && avgScript < 4) {
-    console.log('[drag] script time is small but frames are long: the cost is in ' +
-        'style / layout / paint, not in the drag logic.');
+    console.log(
+      '[drag] script time is small but frames are long: the cost is in ' +
+        'style / layout / paint, not in the drag logic.'
+    );
   }
 };
 

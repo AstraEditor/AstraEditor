@@ -291,9 +291,7 @@ describe('in-place script patching', () => {
   test('removes only the trailing blocks', () => {
     const env = makeFakeBlockly();
     const root = env.buildScript(
-      compileToXml(
-        ['@when_flag_clicked', 'def main():', '    move(${n:10})', '    turn_right(${n:15})'].join('\n')
-      ),
+      compileToXml(['@when_flag_clicked', 'def main():', '    move(${n:10})', '    turn_right(${n:15})'].join('\n')),
       'script-1'
     );
     const move = root.getNextBlock();
@@ -331,7 +329,9 @@ describe('in-place script patching', () => {
       workspace: env.workspace,
       scriptId: 'script-1',
       xml: compileToXml(
-        ['@when_flag_clicked', 'def main():', '    move(${n:10})', '    say(${s:"b"})', '    turn_right(${n:15})'].join('\n')
+        ['@when_flag_clicked', 'def main():', '    move(${n:10})', '    say(${s:"b"})', '    turn_right(${n:15})'].join(
+          '\n'
+        )
       )
     });
 
