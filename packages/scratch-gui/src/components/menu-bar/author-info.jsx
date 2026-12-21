@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import { FormattedMessage } from 'react-intl';
 import UserAvatar from './user-avatar.jsx';
 
-import styles from './author-info.css';
+import styles from './author-info.module.css';
 
 const ActualAuthorInfo = ({
   className,
@@ -42,14 +42,15 @@ ActualAuthorInfo.propTypes = {
   username: PropTypes.oneOfType([PropTypes.string, PropTypes.bool])
 };
 
-const AuthorInfo = ({ projectId, ...props }) =>
-  projectId ? (
+const AuthorInfo = ({ projectId, ...props }) => {
+  return projectId ? (
     <a className={styles.link} href={`https://scratch.mit.edu/projects/${projectId}`} target="_blank" rel="noreferrer">
       <ActualAuthorInfo {...props} />
     </a>
   ) : (
     <ActualAuthorInfo {...props} />
   );
+};
 AuthorInfo.propTypes = {
   projectId: PropTypes.string
 };

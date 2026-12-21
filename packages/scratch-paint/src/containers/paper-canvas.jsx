@@ -30,7 +30,7 @@ import { updateViewBounds } from '../reducers/view-bounds';
 import { saveZoomLevel, setZoomLevelId } from '../reducers/zoom-levels';
 import { setImportingImage } from '../lib/tw-is-importing-image';
 
-import styles from './paper-canvas.css';
+import styles from './paper-canvas.module.css';
 
 class PaperCanvas extends React.Component {
   constructor(props) {

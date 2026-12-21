@@ -20,8 +20,7 @@
  */
 
 /** Element children of a node. */
-const childElements = (node) =>
-  node ? Array.from(node.childNodes || []).filter((child) => child.nodeType === 1) : [];
+const childElements = (node) => (node ? Array.from(node.childNodes || []).filter((child) => child.nodeType === 1) : []);
 
 /**
  * Find a direct child element by tag name.
@@ -29,8 +28,7 @@ const childElements = (node) =>
  * @param {string} tag Lowercase tag name.
  * @returns {?Element} Child element.
  */
-const directChild = (node, tag) =>
-  childElements(node).find((child) => child.nodeName.toLowerCase() === tag) || null;
+const directChild = (node, tag) => childElements(node).find((child) => child.nodeName.toLowerCase() === tag) || null;
 
 /**
  * Top-level `<block>` roots of a parsed XML document.

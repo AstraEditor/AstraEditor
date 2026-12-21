@@ -25,22 +25,22 @@ import Modes from '../../lib/modes';
 import Formats, { isBitmap, isVector } from '../../lib/format';
 import { hideLabel } from '../../lib/hide-label';
 import layout from '../../lib/layout-constants';
-import styles from './mode-tools.css';
+import styles from './mode-tools.module.css';
 
-import copyIcon from '!../../tw-recolor/build!./icons/copy.svg';
-import pasteIcon from '!../../tw-recolor/build!./icons/paste.svg';
-import deleteIcon from '!../../tw-recolor/build!./icons/delete.svg';
+import copyIcon from './icons/copy.svg?recolor';
+import pasteIcon from './icons/paste.svg?recolor';
+import deleteIcon from './icons/delete.svg?recolor';
 
 import bitBrushIcon from '../bit-brush-mode/brush.svg';
 import bitEraserIcon from '../bit-eraser-mode/eraser.svg';
 import bitLineIcon from '../bit-line-mode/line.svg';
 import brushIcon from '../brush-mode/brush.svg';
-import curvedPointIcon from '!../../tw-recolor/build!./icons/curved-point.svg';
+import curvedPointIcon from './icons/curved-point.svg?recolor';
 import eraserIcon from '../eraser-mode/eraser.svg';
-import flipHorizontalIcon from '!../../tw-recolor/build!./icons/flip-horizontal.svg';
-import flipVerticalIcon from '!../../tw-recolor/build!./icons/flip-vertical.svg';
+import flipHorizontalIcon from './icons/flip-horizontal.svg?recolor';
+import flipVerticalIcon from './icons/flip-vertical.svg?recolor';
 import rotateIcon from './icons/rotate.svg';
-import straightPointIcon from '!../../tw-recolor/build!./icons/straight-point.svg';
+import straightPointIcon from './icons/straight-point.svg?recolor';
 import bitOvalIcon from '../bit-oval-mode/oval.svg';
 import bitRectIcon from '../bit-rect-mode/rectangle.svg';
 import bitOvalOutlinedIcon from '../bit-oval-mode/oval-outlined.svg';
@@ -48,11 +48,11 @@ import bitRectOutlinedIcon from '../bit-rect-mode/rectangle-outlined.svg';
 
 import roundIcon from '../rounded-rect-mode/rounded-rectangle-size.svg';
 
-import uniteIcon from '!../../tw-recolor/build!./icons/unite.svg';
-import intersectIcon from '!../../tw-recolor/build!./icons/intersect.svg';
-import subtractIcon from '!../../tw-recolor/build!./icons/subtract.svg';
-import splitIcon from '!../../tw-recolor/build!./icons/split.svg';
-import proportionalIcon from '!../../tw-recolor/build!./icons/proportional.svg';
+import uniteIcon from './icons/unite.svg?recolor';
+import intersectIcon from './icons/intersect.svg?recolor';
+import subtractIcon from './icons/subtract.svg?recolor';
+import splitIcon from './icons/split.svg?recolor';
+import proportionalIcon from './icons/proportional.svg?recolor';
 
 import TWRenderRecoloredImage from '../../tw-recolor/render.jsx';
 

@@ -17,6 +17,7 @@ module.exports = {
     'react/sort-comp': 'off',
     'react/jsx-no-bind': 'off',
     'react/jsx-filename-extension': 'off',
-    'no-confusing-arrow': 'off'
+    'no-confusing-arrow': 'off',
+    'require-jsdoc': 'off'
   }
 };

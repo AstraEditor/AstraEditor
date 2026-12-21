@@ -4,7 +4,7 @@ import { injectIntl, intlShape, defineMessages, FormattedMessage } from 'react-i
 import bindAll from 'lodash.bindall';
 import { formatBytes } from '../../lib/tw-bytes-utils';
 import downloadBlob from '../../lib/download-blob';
-import styles from './fonts-modal.css';
+import styles from './fonts-modal.module.css';
 import deleteIcon from './delete.svg';
 import exportIcon from './export.svg';
 

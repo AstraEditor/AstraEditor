@@ -91,7 +91,7 @@ class SignalingServer {
         connectedAt: Date.now()
       });
 
-      console.log(`客户端 ${userName}(${clientId}) 连接到了 ${roomId} 房间`);
+      console.debug(`客户端 ${userName}(${clientId}) 连接到了 ${roomId} 房间`);
 
       let hostCid = null;
       let earliestConnect = Infinity;
@@ -147,7 +147,7 @@ class SignalingServer {
         const client = this.clients.get(clientId);
         if (!client) return;
         try {
-          console.log(`客户端 ${userName}(${clientId}) 断开了 ${client.roomId} 房间的连接`);
+          console.debug(`客户端 ${userName}(${clientId}) 断开了 ${client.roomId} 房间的连接`);
 
           // 重新计算当前在线成员（含房主标识）
           const currentPeers = [];
@@ -193,8 +193,8 @@ class SignalingServer {
     });
 
     this.server.listen(this.port, () => {
-      console.log(`服务器运行在 ws://localhost:${this.port}`);
-      console.log(`服务器统计信息: http://localhost:${this.port}/stats`);
+      console.debug(`服务器运行在 ws://localhost:${this.port}`);
+      console.debug(`服务器统计信息: http://localhost:${this.port}/stats`);
     });
   }
 
@@ -241,7 +241,7 @@ class SignalingServer {
             if (target) {
               this.sendToClient(target.ws, { type: 'kicked', reason: data.reason || '' });
               target.ws.close(4001, '被房主踢出');
-              console.log(`房主 ${client.userName} 踢出了 ${target.userName}(${data.targetId})`);
+              console.debug(`房主 ${client.userName} 踢出了 ${target.userName}(${data.targetId})`);
             }
           }
         }
@@ -291,7 +291,7 @@ class SignalingServer {
     this.clients.forEach((room, clientID) => {
       if (roomId === room.roomId) result = false;
     });
-    console.log(`${roomId} 房间正 ${result ? '闲置' : '存在'}`);
+    console.debug(`${roomId} 房间正 ${result ? '闲置' : '存在'}`);
     return result;
   }
 
@@ -309,7 +309,7 @@ class SignalingServer {
     if (this.server) {
       this.server.close();
     }
-    console.log('Signaling server stopped');
+    console.debug('Signaling server stopped');
   }
 }
 

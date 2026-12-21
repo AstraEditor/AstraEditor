@@ -9,9 +9,9 @@ import FancyCheckbox from '../tw-fancy-checkbox/checkbox.jsx';
 import Input from '../forms/input.jsx';
 import BufferedInputHOC from '../forms/buffered-input-hoc.jsx';
 import DocumentationLink from '../tw-documentation-link/documentation-link.jsx';
-import styles from './settings-modal.css';
+import styles from './settings-modal.module.css';
 import helpIcon from './help-icon.svg';
-import { APP_NAME } from '../../lib/brand.js';
+import { APP_NAME } from '../../lib/brand.mjs';
 import { get, set } from '../../lib/settings.js';
 
 /* eslint-disable react/no-multi-comp */
@@ -514,20 +514,20 @@ const LoadExtensionToDataURL = (props) => (
           id="tw.settingsModal.loadExtensionToDataURLHelp"
         />
         <WarningTip>
-            <FormattedMessage
-              defaultMessage="This will significantly increase the size of the .sb3 file."
-              id="tw.settingsModal.LoadExtensionToDataURLWarn"
-            />
+          <FormattedMessage
+            defaultMessage="This will significantly increase the size of the .sb3 file."
+            id="tw.settingsModal.LoadExtensionToDataURLWarn"
+          />
         </WarningTip>
       </>
     }
   />
-)
+);
 const WarningTip = (props) => {
   return <div className={styles.warning}>{props.children}</div>;
 };
 const SettingsModalComponent = (props) => {
-  const tabState = useState(props.where)
+  const tabState = useState(props.where);
   /** @type {'ae' | 'settings'} */
   const settingsTab = tabState[0];
   /** @type {(where: 'ae' | 'settings') => void} */
@@ -649,7 +649,7 @@ const SettingsModalComponent = (props) => {
               onChange={(e) => {
                 set('loadExtensionToDataURL', e.target.checked);
                 update();
-              }} 
+              }}
             />
             <Header>
               <FormattedMessage

@@ -53,23 +53,15 @@ pnpm install
 
 ### 构建
 
-包必须按依赖顺序构建：
+GUI 使用 Vite 构建，直接读取各 workspace 包的浏览器源码入口，因此不再需要旧的 webpack 依赖构建顺序。
 
 ```bash
-pnpm build:l10n      # @turbowarp/scratch-l10n（本地化）
-pnpm build:audio     # scratch-audio（音频引擎）
-pnpm build:blocks    # scratch-blocks（积木编辑器）
-pnpm build:render    # scratch-render（WebGL 渲染）
-pnpm build:vm        # scratch-vm（虚拟机）
-pnpm build:paint     # scratch-paint（绘图编辑器）
-pnpm build:gui       # scratch-gui（主界面）
+pnpm install
+pnpm run fetch         # 首次使用：下载 micro:bit 固件并生成 URL 模块
+pnpm build             # 等价于 pnpm --filter scratch-gui build
 ```
 
-或一次性全部构建：
-
-```bash
-pnpm build
-```
+可部署的静态网站输出到 `packages/scratch-gui/build`。可选的库构建（`pnpm --filter scratch-gui build:lib`）输出到 `packages/scratch-gui/dist`。
 
 ### 启动开发服务器
 
@@ -77,13 +69,7 @@ pnpm build
 pnpm start
 ```
 
-打开浏览器访问 `http://localhost:9001`。
-
-当你修改了某个依赖包（如 `scratch-vm`），只需重新构建该包然后刷新页面：
-
-```bash
-pnpm build:vm
-```
+打开浏览器访问 `http://localhost:8601`。
 
 ### 代码格式化
 

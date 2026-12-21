@@ -288,7 +288,7 @@ export class RTCServer {
       await this._ensureSTUNList();
       // 若 login 被 exit 打断（_loginSession 变化），中止
       if (this._loginSession !== loginSession) {
-        this._console.log('[协作] login 被 abort，中止');
+        this._console.debug('[协作] login 被 abort，中止');
         return;
       }
       if (!window.RTCPeerConnection) {
@@ -299,7 +299,7 @@ export class RTCServer {
       const spawnedRoomID = await this._spawnRoomID(mode, roomId, serverUrl);
       // 若 login 被 exit 打断，中止
       if (this._loginSession !== loginSession) {
-        this._console.log('[协作] login 被 abort，中止');
+        this._console.debug('[协作] login 被 abort，中止');
         return;
       }
       if (mode === 'join') {
@@ -385,7 +385,7 @@ export class RTCServer {
         const origLoadProject = this._vm.loadProject.bind(this._vm);
         this._vm.loadProject = async (...args) => {
           if (this.state.clientId && !this.shouldIgnoreUpdate()) {
-            this._console.log('[协作] 检测到项目替换操作，退出联机');
+            this._console.debug('[协作] 检测到项目替换操作，退出联机');
             // 用 try/catch 包裹 exit()，确保即使 exit 抛异常也不阻断 origLoadProject
             try {
               this.exit();
@@ -443,7 +443,7 @@ export class RTCServer {
   // Host 广播完整成员列表给所有人
   _broadcastMembersSync() {
     if (!this._isHost) return;
-    this._console.log('[协作] 广播成员列表:', JSON.stringify(this.members));
+    this._console.debug('[协作] 广播成员列表:', JSON.stringify(this.members));
     this.broadcastToPeers(
       JSON.stringify({
         type: SERVER_OPCODE.MEMBERS_SYNC,
@@ -480,7 +480,7 @@ export class RTCServer {
     const loadedExtIds = new Set(this._vm.extensionManager._loadedExtensions.keys());
     for (const id of loadedExtIds) {
       if (!this._extensionCache.has(id)) {
-        this._console.log(`[协作] extension ADD: ${id}`);
+        this._console.debug(`[协作] extension ADD: ${id}`);
         // For builtins, send just the id; for custom, send the URL too
         const urls = this._vm.extensionManager.getExtensionURLs ? this._vm.extensionManager.getExtensionURLs() : {};
         waitForBroadcast.push({
@@ -492,7 +492,7 @@ export class RTCServer {
     }
     for (const id of this._extensionCache) {
       if (!loadedExtIds.has(id)) {
-        this._console.log(`[协作] extension REMOVE: ${id}`);
+        this._console.debug(`[协作] extension REMOVE: ${id}`);
         waitForBroadcast.push({ type: SERVER_OPCODE.EXTENSION_REMOVE, id });
       }
     }
@@ -662,14 +662,14 @@ export class RTCServer {
       }));
       if (!this._costumeCache.has(targetId)) {
         this._costumeCache.set(targetId, costumeSnapshot);
-        this._console.log(
+        this._console.debug(
           `[协作-造型] 初始化缓存 target=${targetId} count=${costumes.length} assetIds=[${costumes.map((c) => c.assetId).join(',')}]`
         );
       }
       const cachedCostumes = this._costumeCache.get(targetId);
       // 基于索引位置逐位比较
       if (JSON.stringify(costumeSnapshot) !== JSON.stringify(cachedCostumes)) {
-        this._console.log(
+        this._console.debug(
           `[协作-造型] 检测到变更 target=${targetId} live=${costumes.length} cached=${cachedCostumes.length}`
         );
         const maxLen = Math.max(costumes.length, cachedCostumes.length);
@@ -677,7 +677,7 @@ export class RTCServer {
           const live = costumes[i];
           const cached = cachedCostumes[i];
           if (!live && cached) {
-            this._console.log(`[协作-造型] DELETE index=${i} name=${cached.name}`);
+            this._console.debug(`[协作-造型] DELETE index=${i} name=${cached.name}`);
             waitForBroadcast.push({ type: SERVER_OPCODE.COSTUME_DELETE, targetIndex, index: i });
           } else if (live && !cached) {
             const data = live.asset?.data;
@@ -697,7 +697,7 @@ export class RTCServer {
                 rotationCenterY: live.rotationCenterY,
                 data: btoa(binary)
               });
-              this._console.log(
+              this._console.debug(
                 `[协作-造型] ADD index=${i} name=${live.name} assetId=${live.assetId} fmt=${live.dataFormat} size=${bytes.byteLength}`
               );
             } else {
@@ -741,7 +741,7 @@ export class RTCServer {
                   rotationCenterY: live.rotationCenterY,
                   data: btoa(binary)
                 });
-                this._console.log(
+                this._console.debug(
                   `[协作-造型] UPDATE index=${i} name=${live.name} oldAssetId=${cached.assetId} newAssetId=${live.assetId} fmt=${live.dataFormat} size=${bytes.byteLength}`
                 );
               } else {
@@ -766,13 +766,13 @@ export class RTCServer {
       }));
       if (!this._soundCache.has(targetId)) {
         this._soundCache.set(targetId, soundSnapshot);
-        this._console.log(
+        this._console.debug(
           `[协作-音频] 初始化缓存 target=${targetId} count=${sounds.length} assetIds=[${sounds.map((s) => s.assetId).join(',')}]`
         );
       }
       const cachedSounds = this._soundCache.get(targetId);
       if (JSON.stringify(soundSnapshot) !== JSON.stringify(cachedSounds)) {
-        this._console.log(
+        this._console.debug(
           `[协作-音频] 检测到变更 target=${targetId} live=${sounds.length} cached=${cachedSounds.length}`
         );
         const maxLen = Math.max(sounds.length, cachedSounds.length);
@@ -780,7 +780,7 @@ export class RTCServer {
           const live = sounds[i];
           const cached = cachedSounds[i];
           if (!live && cached) {
-            this._console.log(`[协作-音频] DELETE index=${i} name=${cached.name}`);
+            this._console.debug(`[协作-音频] DELETE index=${i} name=${cached.name}`);
             waitForBroadcast.push({ type: SERVER_OPCODE.SOUND_DELETE, targetIndex, index: i });
           } else if (live && !cached) {
             const data = live.asset?.data;
@@ -799,7 +799,7 @@ export class RTCServer {
                 sampleCount: live.sampleCount,
                 data: btoa(binary)
               });
-              this._console.log(
+              this._console.debug(
                 `[协作-音频] ADD index=${i} name=${live.name} assetId=${live.assetId} fmt=${live.dataFormat} size=${bytes.byteLength}`
               );
             } else {
@@ -839,7 +839,7 @@ export class RTCServer {
                   sampleCount: live.sampleCount,
                   data: btoa(binary)
                 });
-                this._console.log(
+                this._console.debug(
                   `[协作-音频] UPDATE index=${i} name=${live.name} oldAssetId=${cached.assetId} newAssetId=${live.assetId} fmt=${live.dataFormat} size=${bytes.byteLength}`
                 );
               } else {
@@ -879,7 +879,7 @@ export class RTCServer {
             type: varObj.type, // '' (scalar) or 'list'
             isCloud: varObj.isCloud || false
           });
-          this._console.log(`[协作-变量] ADD: ${varObj.name} (${varObj.type || 'scalar'})`);
+          this._console.debug(`[协作-变量] ADD: ${varObj.name} (${varObj.type || 'scalar'})`);
         }
       }
 
@@ -892,7 +892,7 @@ export class RTCServer {
             targetIndex,
             varId
           });
-          this._console.log(`[协作-变量] DELETE: ${cachedVar?.name || varId}`);
+          this._console.debug(`[协作-变量] DELETE: ${cachedVar?.name || varId}`);
         }
       }
 
@@ -909,7 +909,7 @@ export class RTCServer {
               newName: liveVar.name,
               newType: liveVar.type
             });
-            this._console.log(`[协作-变量] RENAME: ${cachedVar.name} → ${liveVar.name}`);
+            this._console.debug(`[协作-变量] RENAME: ${cachedVar.name} → ${liveVar.name}`);
           }
         }
       }
@@ -997,7 +997,7 @@ export class RTCServer {
           return `${m.type}:${m.rootId || m.id || '?'}`;
         })
         .join(', ');
-      this._console.log(`[协作] broadcasting ${finalMessages.length} msgs: ${msgSummary}`);
+      this._console.debug(`[协作] broadcasting ${finalMessages.length} msgs: ${msgSummary}`);
       for (const item of finalMessages) {
         if (item.type === SERVER_OPCODE.SPRITE_ADD) {
           try {
@@ -1761,7 +1761,7 @@ export class RTCServer {
     this._reconnectAttempts++;
     // 指数退避：1s, 2s, 4s, 8s, 16s，上限 30s
     const delay = Math.min(1000 * Math.pow(2, this._reconnectAttempts - 1), 30000);
-    this._console.log(`[协作] 将在 ${delay}ms 后尝试第 ${this._reconnectAttempts} 次重连`);
+    this._console.debug(`[协作] 将在 ${delay}ms 后尝试第 ${this._reconnectAttempts} 次重连`);
     this._updateTipText(this._msg('reconnecting') || `重连中... (${this._reconnectAttempts})`);
     this._reconnectTimer = setTimeout(() => {
       this._reconnectTimer = null;
@@ -1978,7 +1978,7 @@ export class RTCServer {
       this._sendDrainTimers.delete(peerId);
     }
     if (this._onPeerLeft) this._onPeerLeft(peerId);
-    this._console.log('[协作] 已关闭与 ' + peerId + ' 的P2P连接');
+    this._console.debug('[协作] 已关闭与 ' + peerId + ' 的P2P连接');
   }
 
   _closeAllPeerConnections() {

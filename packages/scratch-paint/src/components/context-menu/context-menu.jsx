@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
-import styles from './context-menu.css';
+import styles from './context-menu.module.css';
 
 const ContextMenu = ({ x, y, items, onClose }) => {
   const menuRef = useRef(null);

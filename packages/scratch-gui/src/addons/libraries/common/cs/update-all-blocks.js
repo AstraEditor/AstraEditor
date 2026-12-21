@@ -1,4 +1,4 @@
-import EventTarget from "../../../event-target.js"; /* inserted by pull.js */
+import EventTarget from '../../../event-target.js'; /* inserted by pull.js */
 
 // Event emitter for updateAllBlocks
 const updateAllBlocksEvents = new EventTarget();
@@ -23,8 +23,8 @@ export async function updateAllBlocks(
       if (blockly.registry) {
         // new Blockly: use Scratch's modified implementation instead of the one from Blockly
         clearWorkspaceAndLoadFromXml = blockly.clearWorkspaceAndLoadFromXml;
-        if (!xml.querySelector("variables")) {
-          xml.appendChild(blockly.utils.xml.createElement("variables"));
+        if (!xml.querySelector('variables')) {
+          xml.appendChild(blockly.utils.xml.createElement('variables'));
         }
       } else {
         clearWorkspaceAndLoadFromXml = blockly.Xml.clearWorkspaceAndLoadFromXml;
@@ -69,12 +69,12 @@ export async function updateAllBlocks(
 
   // Emit event to notify that blocks have been updated
   updateAllBlocksEvents.dispatchEvent(
-    new CustomEvent("blocksUpdated", {
+    new CustomEvent('blocksUpdated', {
       detail: {
         updateMainWorkspace,
         updateFlyout,
-        updateCategories,
-      },
+        updateCategories
+      }
     })
   );
 }

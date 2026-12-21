@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import Modal from '../../containers/modal.jsx';
 import PropTypes from 'prop-types';
 import Box from '../box/box.jsx';
-import styles from './ae-readme.css';
+import styles from './ae-readme.module.css';
 import ReactMarkdown from 'react-markdown/with-html';
 import { get } from '../../lib/settings.js';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
@@ -180,6 +180,7 @@ const renderReadmeContent = (markdown, escapeHtml) => {
     return renderMarkdownBlock(markdown, escapeHtml, 'markdown');
   }
 
+  // eslint-disable-next-line no-confusing-arrow
   return segments.map((segment, index) =>
     segment.type === 'alert'
       ? renderAlertBlock(segment, escapeHtml, `alert-${index}`)
@@ -272,7 +273,6 @@ const CustomModalComponent = (props) => {
       </Modal>
     );
   } catch (e) {
-    console.log(e);
     return <>Hey!There is an ERROR from README Modal. Check the Error in the console and report it on Github</>;
   }
 };

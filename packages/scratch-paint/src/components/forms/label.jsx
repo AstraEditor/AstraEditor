@@ -5,7 +5,7 @@ See https://github.com/LLK/scratch-paint/issues/13 */
 import PropTypes from 'prop-types';
 import React from 'react';
 
-import styles from './label.css';
+import styles from './label.module.css';
 
 const Label = (props) => (
   <label className={styles.inputGroup}>

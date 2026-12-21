@@ -128,7 +128,7 @@ const language = getLocale();
 
 const getTranslations = async () => {
   if (Object.prototype.hasOwnProperty.call(l10nEntries, language)) {
-    const localeMessages = await l10nEntries[language]();
+    const localeMessages = (await l10nEntries[language]()).default;
     Object.assign(addonMessages, localeMessages);
   }
 };
@@ -694,9 +694,12 @@ class Tab extends EventTargetShim {
         return `data:image/svg+xml;,${encodeURIComponent(svg)}`;
       },
       set: (newSrc) => {
-        // we assume it is a base64-encoded data: URI that is supported by atob()
-        const base64 = newSrc.split(';base64,')[1];
-        svg = atob(base64);
+        // Vite inlines SVG assets as URL-encoded data URIs, whereas webpack's
+        // url-loader produced base64 data URIs. Accept both shapes here.
+        const commaIndex = newSrc.indexOf(',');
+        const metadata = commaIndex === -1 ? '' : newSrc.slice(0, commaIndex);
+        const payload = commaIndex === -1 ? newSrc : newSrc.slice(commaIndex + 1);
+        svg = metadata.includes(';base64') ? atob(payload) : decodeURIComponent(payload);
         updateRealSrc();
       }
     });
@@ -930,7 +933,12 @@ class AddonRunner {
         const userstyleCondition = () =>
           !this.publicAPI.addon.self.disabled && SettingsStore.evaluateCondition(this.id, userstyle.if);
 
-        for (const [moduleId, cssText] of this.resources[userstyle.url]) {
+        // Vite imports addon CSS as a string (`?inline`) instead of webpack's
+        // css-loader module list. Normalise both shapes here.
+        const styleResource = this.resources[userstyle.url];
+        const styleEntries =
+          typeof styleResource === 'string' ? [[`${this.id}/${userstyle.url}`, styleResource]] : styleResource;
+        for (const [moduleId, cssText] of styleEntries) {
           const sheet = conditionalStyles.create(moduleId, cssText);
           sheet.addDependent(this.id, userstylePrecedence, userstyleCondition);
         }

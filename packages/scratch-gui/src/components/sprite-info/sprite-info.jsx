@@ -13,12 +13,12 @@ import { injectIntl, intlShape, defineMessages, FormattedMessage } from 'react-i
 import { STAGE_DISPLAY_SIZES } from '../../lib/layout-constants.js';
 import { isWideLocale } from '../../lib/locale-utils.js';
 
-import styles from './sprite-info.css';
+import styles from './sprite-info.module.css';
 
 import xIcon from './icon--x.svg';
 import yIcon from './icon--y.svg';
-import showIcon from '!../../lib/tw-recolor/build!./icon--show.svg';
-import hideIcon from '!../../lib/tw-recolor/build!./icon--hide.svg';
+import showIcon from './icon--show.svg?recolor';
+import hideIcon from './icon--hide.svg?recolor';
 import ToggleButtons from '../toggle-buttons/toggle-buttons.jsx';
 
 const BufferedInput = BufferedInputHOC(Input);

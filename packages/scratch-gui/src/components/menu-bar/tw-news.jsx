@@ -2,7 +2,7 @@ import React from 'react';
 import { isScratchDesktop } from '../../lib/isScratchDesktop';
 import { hasChromium157FilePickerBug } from '../../lib/tw-file-system-access';
 import CloseButton from '../close-button/close-button.jsx';
-import styles from './tw-news.css';
+import styles from './tw-news.module.css';
 
 const LOCAL_STORAGE_KEY = 'tw:closedNews';
 const NEWS_ID = 'chromium-file-pickers-2';

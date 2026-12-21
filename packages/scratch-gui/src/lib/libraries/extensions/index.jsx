@@ -56,7 +56,7 @@ import customExtensionIcon from './custom/custom.svg';
 import returnIcon from './custom/return.svg';
 import galleryIcon from './gallery/twgallery.svg';
 import aeGalleryIcon from './gallery/aegallery.png';
-import { APP_NAME } from '../../brand';
+import { APP_NAME } from '../../brand.mjs';
 
 export default [
   {

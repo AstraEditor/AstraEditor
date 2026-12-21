@@ -29,7 +29,7 @@ Chart.register(
   Legend,
   Tooltip
 );
-import icon from '!../../../lib/tw-recolor/build!./SPA.svg';
+import icon from './SPA.svg?recolor';
 import AddToBar from '../../tools/AddToBar/index.js';
 import ReduxStore from '../../redux.js';
 

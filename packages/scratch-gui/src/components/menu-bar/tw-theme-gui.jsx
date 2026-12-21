@@ -12,7 +12,7 @@ import { setTheme } from '../../reducers/theme.js';
 import { persistTheme } from '../../lib/themes/themePersistance.js';
 import lightModeIcon from './tw-sun.svg';
 import darkModeIcon from './tw-moon.svg';
-import styles from './settings-menu.css';
+import styles from './settings-menu.module.css';
 import dropdownCaret from './dropdown-caret.svg';
 
 const ThemeOption = ({ color, theme, onChangeTheme, children }) => {

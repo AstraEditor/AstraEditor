@@ -2,7 +2,7 @@ import classNames from 'classnames';
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import styles from './button-group.css';
+import styles from './button-group.module.css';
 
 const ButtonGroup = (props) => <div className={classNames(props.className, styles.buttonGroup)}>{props.children}</div>;
 

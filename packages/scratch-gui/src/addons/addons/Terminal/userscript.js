@@ -1,13 +1,13 @@
 import BottomPanel from '../../ui/bottom-panel/bottom-panel.js';
 import SideBar from '../../ui/side-bar/side-bar.js';
-import icon from '!../../../lib/tw-recolor/build!./logo.svg';
-import iconSidebar from '!../../../lib/tw-recolor/build!./icon-sidebar.svg';
-import iconBottom from '!../../../lib/tw-recolor/build!./icon-bottom.svg';
-import iconWindow from '!../../../lib/tw-recolor/build!./icon-window.svg';
-import iconContinue from '!../../../lib/tw-recolor/build!./icon-continue.svg';
-import iconStep from '!../../../lib/tw-recolor/build!./icon-step.svg';
-import iconExport from '!../../../lib/tw-recolor/build!./icon-export.svg';
-import iconSetting from '!../../../lib/tw-recolor/build!./icon-setting.svg';
+import icon from './logo.svg?recolor';
+import iconSidebar from './icon-sidebar.svg?recolor';
+import iconBottom from './icon-bottom.svg?recolor';
+import iconWindow from './icon-window.svg?recolor';
+import iconContinue from './icon-continue.svg?recolor';
+import iconStep from './icon-step.svg?recolor';
+import iconExport from './icon-export.svg?recolor';
+import iconSetting from './icon-setting.svg?recolor';
 import {
   setup as setupDebugger,
   setPaused as setPausedDebugger,
@@ -3303,9 +3303,7 @@ export default async function ({ addon, console, msg }) {
         }
         const active = toggleCui();
         if (active) {
-          return (
-            msg('top-started') || 'CUI 性能监控条已在输入框上方开启。输入 "top" 或点击 ✕ 可关闭。'
-          );
+          return msg('top-started') || 'CUI 性能监控条已在输入框上方开启。输入 "top" 或点击 ✕ 可关闭。';
         }
         return msg('top-closed') || 'CUI 性能监控条已关闭。';
       }
@@ -3646,8 +3644,7 @@ export default async function ({ addon, console, msg }) {
         } else if (opt === 'off' || opt === 'disable' || opt === '0' || opt === 'false') {
           vm.setCompilerOptions({ enabled: false });
           return (
-            msg('compiler-off') ||
-            'TurboWarp 编译器已关闭。项目现在处于解释器模式，支持最精准的积木单步调试与高亮！'
+            msg('compiler-off') || 'TurboWarp 编译器已关闭。项目现在处于解释器模式，支持最精准的积木单步调试与高亮！'
           );
         }
         return '未知参数。用法: compiler on 或 compiler off';
@@ -3690,8 +3687,7 @@ export default async function ({ addon, console, msg }) {
       return;
     }
 
-    const isHelpArg =
-      args.length > 0 && ['help', '-h', '--help', '-?', '?'].includes(args[0].toLowerCase());
+    const isHelpArg = args.length > 0 && ['help', '-h', '--help', '-?', '?'].includes(args[0].toLowerCase());
 
     if (cmdName === 'clear') {
       if (isHelpArg) {
@@ -3723,9 +3719,7 @@ export default async function ({ addon, console, msg }) {
       }
     } else if (userCommands[cmdName]) {
       if (isHelpArg) {
-        renderOutputLines(
-          `【自定义指令】${cmdName}\n  说明：${userCommands[cmdName]}\n  用法：${cmdName} [参数...]`
-        );
+        renderOutputLines(`【自定义指令】${cmdName}\n  说明：${userCommands[cmdName]}\n  用法：${cmdName} [参数...]`);
         return;
       }
     } else {
@@ -3943,15 +3937,15 @@ export default async function ({ addon, console, msg }) {
   while (true) {
     const buttonBar = BottomPanel.getButtonBar();
     if (buttonBar) {
-      console.log('Button bar found, adding terminal button');
+      console.debug('Button bar found, adding terminal button');
       // 使用 updateToggleButtonPosition 来正确设置按钮样式
       updateToggleButtonPosition();
-      console.log('Terminal button added to button bar');
+      console.debug('Terminal button added to button bar');
       BottomPanel.updateButtonBarVisibility();
       window.dispatchEvent(new Event('resize'));
       break;
     }
-    console.log('Button bar not found yet, waiting...');
+    console.debug('Button bar not found yet, waiting...');
     await new Promise((resolve) => setTimeout(resolve, 100));
   }
 

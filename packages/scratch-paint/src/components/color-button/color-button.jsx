@@ -6,7 +6,7 @@ import { MIXED } from '../../helper/style-path';
 
 import noFillIcon from './no-fill.svg';
 import mixedFillIcon from './mixed-fill.svg';
-import styles from './color-button.css';
+import styles from './color-button.module.css';
 import GradientTypes from '../../lib/gradient-types';
 import log from '../../log/log';
 

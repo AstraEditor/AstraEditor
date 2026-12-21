@@ -1,16 +1,16 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><%= htmlWebpackPlugin.options.title %></title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>vite.env.APP_TITLE</title>
     <style>
-      body[data-splash-theme="dark"] {
+      body[data-splash-theme='dark'] {
         background: #111;
       }
 
       noscript {
-        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
       }
     </style>
   </head>
@@ -20,7 +20,7 @@
     </noscript>
 
     <script>
-      (function() {
+      (function () {
         var theme = '';
 
         try {
@@ -35,19 +35,19 @@
         } else if (themeSetting) {
           try {
             var parsed = JSON.parse(themeSetting);
-            switch(parsed.gui){
+            switch (parsed.gui) {
               case 'dark':
               case 'light':
                 theme = parsed.gui;
-                break
+                break;
               case 'modern_white':
-                theme = 'light'
-                break
+                theme = 'light';
+                break;
               case 'deep_dark':
-                theme = 'dark'
-                break
+                theme = 'dark';
+                break;
               default:
-                theme = 'light'
+                theme = 'light';
             }
           } catch (e) {
             // ignore
@@ -63,5 +63,6 @@
     </script>
 
     <div id="app"></div>
+    <script type="module" src="/src/playground/credits/credits.jsx"></script>
   </body>
 </html>

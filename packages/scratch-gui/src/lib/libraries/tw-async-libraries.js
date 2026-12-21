@@ -6,11 +6,7 @@ const asyncLibrary = (callback) => {
   };
 };
 
-export const getBackdropLibrary = asyncLibrary(
-  () => import(/* webpackChunkName: "library-backdrops" */ './backdrops.json')
-);
-export const getCostumeLibrary = asyncLibrary(
-  () => import(/* webpackChunkName: "library-costumes" */ './costumes.json')
-);
-export const getSoundLibrary = asyncLibrary(() => import(/* webpackChunkName: "library-sounds" */ './sounds.json'));
-export const getSpriteLibrary = asyncLibrary(() => import(/* webpackChunkName: "library-sprites" */ './sprites.json'));
+export const getBackdropLibrary = asyncLibrary(() => import('./backdrops.json'));
+export const getCostumeLibrary = asyncLibrary(() => import('./costumes.json'));
+export const getSoundLibrary = asyncLibrary(() => import('./sounds.json'));
+export const getSpriteLibrary = asyncLibrary(() => import('./sprites.json'));

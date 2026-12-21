@@ -1,6 +1,6 @@
 import { Theme } from '.';
 import AddonHooks from '../../addons/hooks';
-import './global-styles.css';
+import './global-styles.module.css';
 
 const BLOCK_COLOR_NAMES = [
   // Corresponds to the name of the object in blockColors

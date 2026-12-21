@@ -6,12 +6,12 @@
 
 ## 1. 入口与生命周期
 
-| 文件 | 作用 |
-| --- | --- |
-| `_manifest_entry.js` | 插件清单：`editorOnly`、标签、`dynamicDisable` |
-| `_runtime_entry.js` | 运行时挂载点 |
-| `userscript.js`（约 3380 行） | UI 装配、会话状态、Agent 桥、写入执行 |
-| `agent.css` | 全部样式，前缀 `sa-agent-` |
+| 文件                          | 作用                                           |
+| ----------------------------- | ---------------------------------------------- |
+| `_manifest_entry.js`          | 插件清单：`editorOnly`、标签、`dynamicDisable` |
+| `_runtime_entry.js`           | 运行时挂载点                                   |
+| `userscript.js`（约 3380 行） | UI 装配、会话状态、Agent 桥、写入执行          |
+| `agent.css`                   | 全部样式，前缀 `sa-agent-`                     |
 
 生命周期：
 
@@ -28,51 +28,51 @@
 
 ### 配置与状态
 
-| 模块 | 职责 |
-| --- | --- |
-| `agent/config.js` | 默认值、`normalizeConfig`、`clampNumber`、端点拼装、旧键迁移后清除 |
-| `agent/conversations.js` | 按项目分组的会话存储、v1/v0 迁移、跨项目汇总 |
+| 模块                     | 职责                                                               |
+| ------------------------ | ------------------------------------------------------------------ |
+| `agent/config.js`        | 默认值、`normalizeConfig`、`clampNumber`、端点拼装、旧键迁移后清除 |
+| `agent/conversations.js` | 按项目分组的会话存储、v1/v0 迁移、跨项目汇总                       |
 
 ### Agent 内核
 
-| 模块 | 职责 |
-| --- | --- |
+| 模块              | 职责                                                              |
+| ----------------- | ----------------------------------------------------------------- |
 | `agent/client.js` | OpenAI 兼容客户端：流式解析、重试、工具调用规范化、自定义 headers |
-| `agent/loop.js` | 主循环：上下文裁剪、工具分发、审批拦截、步数上限 |
-| `agent/prompt.js` | 系统提示词（Plan / Build 两套，按 `writeEnabled` 切换） |
-| `agent/tools.js` | 17 个工具的定义与 handler |
-| `agent/trace.js` | 工具结果摘要（用于对话流展示） |
+| `agent/loop.js`   | 主循环：上下文裁剪、工具分发、审批拦截、步数上限                  |
+| `agent/prompt.js` | 系统提示词（Plan / Build 两套，按 `writeEnabled` 切换）           |
+| `agent/tools.js`  | 17 个工具的定义与 handler                                         |
+| `agent/trace.js`  | 工具结果摘要（用于对话流展示）                                    |
 
 ### 读写桥
 
-| 模块 | 职责 |
-| --- | --- |
-| `agent/block-xml.js` | Scrathon 编译产物 → Blockly XML，变量/列表/广播声明收集 |
-| `agent/script-patcher.js` | **块级原位修补**：旧块树与新 XML 对齐，命中即复用 |
-| `agent/layout.js` | 新增脚本的落位：把刚插入的顶层块排到已有脚本右侧的空白列，避免叠在原点 |
-| `agent/writer.js` | `setApplier` / `applyXml` 桥接（把写入请求交给 userscript） |
-| `agent/project-scrathon.js` | 整项目反编译为单个 Scrathon 文档（带 scriptId 分节、字符预算） |
+| 模块                        | 职责                                                                   |
+| --------------------------- | ---------------------------------------------------------------------- |
+| `agent/block-xml.js`        | Scrathon 编译产物 → Blockly XML，变量/列表/广播声明收集                |
+| `agent/script-patcher.js`   | **块级原位修补**：旧块树与新 XML 对齐，命中即复用                      |
+| `agent/layout.js`           | 新增脚本的落位：把刚插入的顶层块排到已有脚本右侧的空白列，避免叠在原点 |
+| `agent/writer.js`           | `setApplier` / `applyXml` 桥接（把写入请求交给 userscript）            |
+| `agent/project-scrathon.js` | 整项目反编译为单个 Scrathon 文档（带 scriptId 分节、字符预算）         |
 
 ### Scrathon DSL
 
-| 模块 | 职责 |
-| --- | --- |
-| `agent/scrathon/lexer.js` | 词法（含 `#` 注释） |
-| `agent/scrathon/parser.js` | 语法 → AST |
-| `agent/scrathon/compiler.js` | AST → Blockly XML / 声明 |
-| `agent/scrathon/decompiler.js` | 块 → Scrathon 源码 |
-| `agent/scrathon/mappings.js` | Opcode ↔ 语法映射、catalog 生成 |
-| `agent/scrathon/diff.js` | 逐脚本 LCS 行级 diff |
-| `agent/scrathon/window.js` | 独立 Scrathon 转换窗口 |
-| `agent/scrathon/error.js` / `catalog.js` / `example.js` | 诊断、积木目录、示例 |
+| 模块                                                    | 职责                            |
+| ------------------------------------------------------- | ------------------------------- |
+| `agent/scrathon/lexer.js`                               | 词法（含 `#` 注释）             |
+| `agent/scrathon/parser.js`                              | 语法 → AST                      |
+| `agent/scrathon/compiler.js`                            | AST → Blockly XML / 声明        |
+| `agent/scrathon/decompiler.js`                          | 块 → Scrathon 源码              |
+| `agent/scrathon/mappings.js`                            | Opcode ↔ 语法映射、catalog 生成 |
+| `agent/scrathon/diff.js`                                | 逐脚本 LCS 行级 diff            |
+| `agent/scrathon/window.js`                              | 独立 Scrathon 转换窗口          |
+| `agent/scrathon/error.js` / `catalog.js` / `example.js` | 诊断、积木目录、示例            |
 
 ### UI
 
-| 模块 | 职责 |
-| --- | --- |
-| `ui/diff-card.js` | Diff 卡片、文本/积木视图切换、ScratchBlocks 预览（工厂函数，依赖注入） |
-| `ui/tool-trace.js` | 工具行、折叠栈、EDIT 卡片、审批按钮 |
-| `ui/context-dial.js` | 对话框下方的上下文圆盘、用量弹层、思考力度滑块 |
+| 模块                 | 职责                                                                   |
+| -------------------- | ---------------------------------------------------------------------- |
+| `ui/diff-card.js`    | Diff 卡片、文本/积木视图切换、ScratchBlocks 预览（工厂函数，依赖注入） |
+| `ui/tool-trace.js`   | 工具行、折叠栈、EDIT 卡片、审批按钮                                    |
+| `ui/context-dial.js` | 对话框下方的上下文圆盘、用量弹层、思考力度滑块                         |
 
 `agent/markdown.js` 是自研安全渲染器，全程不触碰 `innerHTML`。
 `agent/block-preview.js` 负责把 XML 渲染成只读积木预览。
@@ -105,35 +105,35 @@
 
 读工具（Plan/Build 均可用）：
 
-| 工具 | 用途 |
-| --- | --- |
-| `get_project_summary` | 舞台/角色、变量、脚本数量概览 |
-| `list_targets` | 角色列表 |
-| `get_target` | 单角色详情（造型、音效、局部变量） |
-| `list_scripts` | 脚本与帽子块列表 |
-| `get_script` | 单脚本 Scrathon 源码 |
-| `get_project_scrathon` | **整项目** Scrathon 文档，按 `### <scriptId> · <hat>` 分节 |
-| `search_blocks` | 按名称/opcode 搜索积木 |
-| `get_extension_source` | 扩展源码（用于理解第三方积木） |
-| `get_runtime_state` | 运行状态（是否运行、当前编辑目标） |
-| `block_catalog` | 积木目录 |
-| `list_costumes` | 造型列表：索引、名称、assetId、格式、旋转中心、像素尺寸、当前造型 |
-| `Scrathon_doc` | 语言规范全文 |
-| `scrathon_example` | 示例工程 |
+| 工具                   | 用途                                                              |
+| ---------------------- | ----------------------------------------------------------------- |
+| `get_project_summary`  | 舞台/角色、变量、脚本数量概览                                     |
+| `list_targets`         | 角色列表                                                          |
+| `get_target`           | 单角色详情（造型、音效、局部变量）                                |
+| `list_scripts`         | 脚本与帽子块列表                                                  |
+| `get_script`           | 单脚本 Scrathon 源码                                              |
+| `get_project_scrathon` | **整项目** Scrathon 文档，按 `### <scriptId> · <hat>` 分节        |
+| `search_blocks`        | 按名称/opcode 搜索积木                                            |
+| `get_extension_source` | 扩展源码（用于理解第三方积木）                                    |
+| `get_runtime_state`    | 运行状态（是否运行、当前编辑目标）                                |
+| `block_catalog`        | 积木目录                                                          |
+| `list_costumes`        | 造型列表：索引、名称、assetId、格式、旋转中心、像素尺寸、当前造型 |
+| `Scrathon_doc`         | 语言规范全文                                                      |
+| `scrathon_example`     | 示例工程                                                          |
 
 写工具（仅 Build 模式，默认逐个审批）：
 
-| 工具 | 用途 |
-| --- | --- |
-| `apply_scripts` | 追加新脚本（不碰已有脚本） |
+| 工具                   | 用途                                         |
+| ---------------------- | -------------------------------------------- |
+| `apply_scripts`        | 追加新脚本（不碰已有脚本）                   |
 | `apply_scrathon_edits` | **按 scriptId 原位替换脚本内容**，块级 patch |
-| `delete_scripts` | 删除顶层脚本 |
-| `create_variable` | 新建变量/列表/广播（全局或局部） |
-| `rename_target` | 重命名角色 |
-| `update_costume` | 造型重命名 / 切换为当前造型 |
-| `delete_costume` | 删除造型（至少保留一个） |
-| `create_sprite` | 复制已有角色来创建新角色 |
-| `delete_sprite` | 删除角色（舞台不可删） |
+| `delete_scripts`       | 删除顶层脚本                                 |
+| `create_variable`      | 新建变量/列表/广播（全局或局部）             |
+| `rename_target`        | 重命名角色                                   |
+| `update_costume`       | 造型重命名 / 切换为当前造型                  |
+| `delete_costume`       | 删除造型（至少保留一个）                     |
+| `create_sprite`        | 复制已有角色来创建新角色                     |
+| `delete_sprite`        | 删除角色（舞台不可删）                       |
 
 `WRITE_TOOL_NAMES` 是唯一写入白名单来源，Plan 模式下这些定义根本不发给模型。
 
@@ -151,16 +151,16 @@
 
    ```js
    {
-     projectId,              // 准备时刻的项目 id
-     targetId,               // 目标角色
-     declarations,           // 变量/列表/广播
-     replaceScripts,         // [{ scriptId, xml }]  ← 原位 patch
-     deleteScriptIds,        // 仅 delete_scripts 使用
-     renameTarget,
-     updateCostume,          // { index, newName, setCurrent }
-     deleteCostume,          // { index }
-     createSprite,           // { fromTargetId, name }
-     deleteSprite            // { targetId }
+     (projectId, // 准备时刻的项目 id
+       targetId, // 目标角色
+       declarations, // 变量/列表/广播
+       replaceScripts, // [{ scriptId, xml }]  ← 原位 patch
+       deleteScriptIds, // 仅 delete_scripts 使用
+       renameTarget,
+       updateCostume, // { index, newName, setCurrent }
+       deleteCostume, // { index }
+       createSprite, // { fromTargetId, name }
+       deleteSprite); // { targetId }
    }
    ```
 
@@ -194,13 +194,13 @@
 
 ## 5. 存储布局
 
-| 键 | 内容 | 迁移说明 |
-| --- | --- | --- |
-| `astras-agent-config-v2` | 模型配置（含 API key 明文）、`maxSteps`、`contextWindow`、`reasoningEffort` | 从 `astras_apiUrl/apiKey/model` 迁移后**删除旧键** |
-| `astras-agent-conversations-v2` | `{ activeByProject, projects }` | 从 v1 平铺列表、v0 单历史数组迁入当前项目 |
-| `astras-agent-write-enabled-v1` | 每个会话的 Build 模式开关 | 不持久化审批决策 |
-| `AEAstrasCopilotPosition` | 停靠位置（侧栏/底部） | — |
-| `astras-agent-diff-view-v1` | Diff 视图偏好（文本/积木） | — |
+| 键                              | 内容                                                                        | 迁移说明                                           |
+| ------------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------- |
+| `astras-agent-config-v2`        | 模型配置（含 API key 明文）、`maxSteps`、`contextWindow`、`reasoningEffort` | 从 `astras_apiUrl/apiKey/model` 迁移后**删除旧键** |
+| `astras-agent-conversations-v2` | `{ activeByProject, projects }`                                             | 从 v1 平铺列表、v0 单历史数组迁入当前项目          |
+| `astras-agent-write-enabled-v1` | 每个会话的 Build 模式开关                                                   | 不持久化审批决策                                   |
+| `AEAstrasCopilotPosition`       | 停靠位置（侧栏/底部）                                                       | —                                                  |
+| `astras-agent-diff-view-v1`     | Diff 视图偏好（文本/积木）                                                  | —                                                  |
 
 项目 id 来自 `vm.runtime.getProjectId()`，保存在 sb3 顶层 `projectID`。没有该元数据的老项目首次加载会生成新 UUID，**保存一次后**会话归属才稳定。
 

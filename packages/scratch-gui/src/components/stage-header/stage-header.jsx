@@ -14,12 +14,12 @@ import { STAGE_DISPLAY_SIZES, STAGE_SIZE_MODES } from '../../lib/layout-constant
 
 import fullScreenIcon from './icon--fullscreen.svg';
 import unFullScreenIcon from './icon--unfullscreen.svg';
-import largeStageIcon from '!../../lib/tw-recolor/build!./icon--large-stage.svg';
-import smallStageIcon from '!../../lib/tw-recolor/build!./icon--small-stage.svg';
-import fullStageIcon from '!../../lib/tw-recolor/build!./icon--full-stage.svg';
+import largeStageIcon from './icon--large-stage.svg?recolor';
+import smallStageIcon from './icon--small-stage.svg?recolor';
+import fullStageIcon from './icon--full-stage.svg?recolor';
 import settingsIcon from './icon--settings.svg';
 
-import styles from './stage-header.css';
+import styles from './stage-header.module.css';
 
 import FullscreenAPI from '../../lib/tw-fullscreen-api';
 import { get } from '../../lib/settings.js';

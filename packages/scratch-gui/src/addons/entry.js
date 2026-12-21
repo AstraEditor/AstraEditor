@@ -1,5 +1,5 @@
 const runAddons = () => {
-  import(/* webpackChunkName: "addons" */ './api');
+  import('./api');
 };
 
 export default runAddons;

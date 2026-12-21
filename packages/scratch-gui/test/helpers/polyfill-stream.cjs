@@ -20,6 +20,3 @@ if (typeof globalThis.MessagePort === 'undefined') {
 if (typeof globalThis.DOMException === 'undefined') {
   globalThis.DOMException = global.DOMException || class DOMException extends Error {};
 }
-
-
-

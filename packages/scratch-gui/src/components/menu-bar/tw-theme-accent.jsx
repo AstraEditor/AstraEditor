@@ -25,7 +25,7 @@ import { setTheme } from '../../reducers/theme.js';
 import { persistTheme } from '../../lib/themes/themePersistance.js';
 import rainbowIcon from './tw-accent-rainbow.svg';
 import customIcon from './tw-accent-custom.svg';
-import styles from './settings-menu.css';
+import styles from './settings-menu.module.css';
 
 import { openCustomTheme } from '../../reducers/modals';
 
@@ -82,8 +82,8 @@ const options = defineMessages({
 const icons = {
   [ACCENT_RAINBOW]: rainbowIcon
 };
-const ColorIcon = (props) =>
-  icons[props.id] ? (
+const ColorIcon = (props) => {
+  return icons[props.id] ? (
     <img
       className={styles.accentIconOuter}
       src={icons[props.id]}
@@ -103,6 +103,7 @@ const ColorIcon = (props) =>
   ) : (
     <img className={styles.accentIconOuter} src={customIcon} draggable={false} alt="" />
   );
+};
 
 ColorIcon.propTypes = {
   id: PropTypes.string

@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 
 import TWRenderRecoloredImage from '../../lib/tw-recolor/render.jsx';
-import styles from './toggle-buttons.css';
+import styles from './toggle-buttons.module.css';
 
 const ToggleButtons = ({ buttons, className, disabled }) => (
   <div

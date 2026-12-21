@@ -2,7 +2,7 @@ import { defineMessages, FormattedMessage, intlShape, injectIntl } from 'react-i
 import PropTypes from 'prop-types';
 import React, { useRef, useState } from 'react';
 import Modal from '../../containers/modal.jsx';
-import styles from './ae-preview-ext.css';
+import styles from './ae-preview-ext.module.css';
 
 // 定义翻译消息
 const messages = defineMessages({
@@ -21,22 +21,22 @@ const PreviewExtComponent = (props) => {
   const extContent = props.svgList.data;
   const textareaRef = useRef(null);
   const decode = () => {
-    if(extContent.startsWith('http')) {
-      void (async function(){
+    if (extContent.startsWith('http')) {
+      void (async function () {
         const extText = await fetch(extContent);
-        if(extText.ok && textareaRef.current) textareaRef.current.value = await extText.text();
-        else textareaRef.current.value = 'Cannot display extension preview.';
-      })()
+        const text = extText.ok ? await extText.text() : 'Cannot display extension preview.';
+        if (textareaRef.current) textareaRef.current.value = text;
+      })();
       return 'Loading...';
     }
-    return decodeDataURL(extContent).text
-  }
+    return decodeDataURL(extContent).text;
+  };
   function decodeDataURL(dataURL) {
     const comma = dataURL.indexOf(',');
     if (comma === -1) throw new Error('Invalid Data URL');
 
     const meta = dataURL.slice(5, comma);
-    let data = dataURL.slice(comma + 1);
+    const data = dataURL.slice(comma + 1);
     const isBase64 = /;base64/i.test(meta);
     const mime = meta.split(';')[0] || 'text/plain';
 
@@ -59,52 +59,54 @@ const PreviewExtComponent = (props) => {
     >
       {/* Modal 内容 */}
       <div className={styles.body}>
-            <div
-              className={styles.Modaltab}
-              style={{
-                margin: '0'
-              }}
-            >
-              <button
-                className={nowPage === 'svg' ? styles.tabButtonEnable : styles.tabButtonUnable}
-                style={{
-                  display: 'inline-block',
-                  width: `50%`,
-                  height: '100%'
-                }}
-                onClick={() => setPage('svg')}
-              >
-                SVG
-              </button>
-              <button
-                className={nowPage === 'raw' ? styles.tabButtonEnable : styles.tabButtonUnable}
-                style={{
-                  display: 'inline-block',
-                  width: `50%`,
-                  height: '100%'
-                }}
-                onClick={() => setPage('raw')}
-              >
-                JavaScript
-              </button>
-            </div>
-        {nowPage === 'raw' ? <textarea ref={textareaRef} className={styles.textarea} value={decode()} readOnly /> :  
-          props.svgList.svgs && props.svgList.svgs.length > 0 ? (
-            <div className={styles.svgList}>
-              {props.svgList.svgs.map((svg, index) => (
-                <div
-                  key={index}
-                  className={styles.svgItem}
-                  dangerouslySetInnerHTML={{ __html: `<svg className=svgBlock>${svg}</svg>` }}
-                />
-              ))}
-            </div>
-          ) : (
-            <FormattedMessage defaultMessage="No blocks to preview" id="tw.previewextension.noblocks" />
-          )}
+        <div
+          className={styles.Modaltab}
+          style={{
+            margin: '0'
+          }}
+        >
+          <button
+            className={nowPage === 'svg' ? styles.tabButtonEnable : styles.tabButtonUnable}
+            style={{
+              display: 'inline-block',
+              width: `50%`,
+              height: '100%'
+            }}
+            onClick={() => setPage('svg')}
+          >
+            SVG
+          </button>
+          <button
+            className={nowPage === 'raw' ? styles.tabButtonEnable : styles.tabButtonUnable}
+            style={{
+              display: 'inline-block',
+              width: `50%`,
+              height: '100%'
+            }}
+            onClick={() => setPage('raw')}
+          >
+            JavaScript
+          </button>
+        </div>
+        {nowPage === 'raw' ? (
+          <textarea ref={textareaRef} className={styles.textarea} value={decode()} readOnly />
+        ) : props.svgList.svgs && props.svgList.svgs.length > 0 ? (
+          <div className={styles.svgList}>
+            {props.svgList.svgs.map((svg, index) => (
+              <div
+                key={index}
+                className={styles.svgItem}
+                dangerouslySetInnerHTML={{ __html: `<svg className=svgBlock>${svg}</svg>` }}
+              />
+            ))}
+          </div>
+        ) : (
+          <FormattedMessage defaultMessage="No blocks to preview" id="tw.previewextension.noblocks" />
+        )}
       </div>
     </Modal>
-)};
+  );
+};
 
 PreviewExtComponent.propTypes = {
   intl: intlShape,

@@ -110,4 +110,3 @@ Blockly.IntersectionObserver.prototype.checkForIntersections = function () {
     block.setIntersects(visible);
   }
 };
-

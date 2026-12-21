@@ -129,7 +129,7 @@ export default async function ({ addon, console }) {
         }
       });
 
-      console.log('Processed comment element:', commentEl);
+      console.debug('Processed comment element:', commentEl);
     });
   };
 
@@ -224,14 +224,14 @@ export default async function ({ addon, console }) {
       }
     });
 
-    console.log('Markdown comment editor addon disabled');
+    console.debug('Markdown comment editor addon disabled');
   });
 
   // 插件启用时重新处理
   addon.self.addEventListener('enabled', () => {
     setTimeout(processCommentElements, 500);
-    console.log('Markdown comment editor addon enabled');
+    console.debug('Markdown comment editor addon enabled');
   });
 
-  console.log('Markdown comment editor addon loaded');
+  console.debug('Markdown comment editor addon loaded');
 }

@@ -1,3 +1,4 @@
+import './import-first';
 /**
  * Copyright (C) 2021 Thomas Weber
  *

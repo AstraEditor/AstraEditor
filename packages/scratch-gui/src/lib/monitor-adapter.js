@@ -1,4 +1,4 @@
-import OpcodeLabels from './opcode-labels.js';
+import OpcodeLabels from './opcode-labels.jsx';
 import { safeStringify } from './tw-safe-stringify.js';
 
 const isUndefined = (a) => typeof a === 'undefined';

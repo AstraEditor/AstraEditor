@@ -2,7 +2,7 @@ import classNames from 'classnames';
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import styles from './input-group.css';
+import styles from './input-group.module.css';
 
 const InputGroup = (props) => (
   <div

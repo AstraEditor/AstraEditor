@@ -388,9 +388,7 @@ class ExtensionManager {
       if (sandboxMode === 'worker') {
         ExtensionWorker = require('./extension-worker');
       } else if (sandboxMode === 'iframe') {
-        ExtensionWorker = (
-          await import(/* webpackChunkName: "iframe-extension-worker" */ './tw-iframe-extension-worker')
-        ).default;
+        ExtensionWorker = (await import('./tw-iframe-extension-worker')).default;
       } else {
         throw new Error(`Invalid sandbox mode: ${sandboxMode}`);
       }

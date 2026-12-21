@@ -484,7 +484,7 @@ class GamepadLib extends EventTarget {
     this.connectCallbacks = [];
     const gamepad = e.gamepad;
     const id = getGamepadId(gamepad);
-    console.log('connected', gamepad);
+    console.debug('connected', gamepad);
     const gamepadData = new GamepadData(gamepad, this);
     this.gamepads.set(id, gamepadData);
     if (this.animationFrame === null) {
@@ -496,7 +496,7 @@ class GamepadLib extends EventTarget {
   handleDisconnect(e) {
     const gamepad = e.gamepad;
     const id = getGamepadId(gamepad);
-    console.log('disconnected', gamepad);
+    console.debug('disconnected', gamepad);
     const gamepadData = this.gamepads.get(id);
     this.gamepads.delete(id);
     this.dispatchEvent(new CustomEvent('gamepaddisconnected', { detail: gamepadData }));

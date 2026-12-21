@@ -11,8 +11,8 @@ import TWGuiThemeMenu from './tw-theme-gui.jsx';
 import TWBlocksThemeMenu from './tw-theme-blocks.jsx';
 import TWDesktopSettings from './tw-desktop-settings.jsx';
 
-import menuBarStyles from './menu-bar.css';
-import styles from './settings-menu.css';
+import menuBarStyles from './menu-bar.module.css';
+import styles from './settings-menu.module.css';
 
 import dropdownCaret from './dropdown-caret.svg';
 import settingsIcon from './icon--settings.svg';

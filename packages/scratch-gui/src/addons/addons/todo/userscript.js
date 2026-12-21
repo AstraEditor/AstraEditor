@@ -1,4 +1,4 @@
-import logo from '!../../../lib/tw-recolor/build!./logo.svg';
+import logo from './logo.svg?recolor';
 import dropdown from './dropdown-arrow.svg';
 import done from './done.svg';
 import undone from './undone.svg';

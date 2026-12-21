@@ -3,10 +3,10 @@ import omit from 'lodash.omit';
 import PropTypes from 'prop-types';
 import React, { useLayoutEffect, useState, useEffect, useRef } from 'react';
 import { defineMessages, FormattedMessage, injectIntl, intlShape } from 'react-intl';
-import { connect, dispatch } from 'react-redux';
+import { connect } from 'react-redux';
 import MediaQuery from 'react-responsive';
 import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
-import tabStyles from 'react-tabs/style/react-tabs.css';
+import tabStyles from './react-tabs.module.css';
 import VM from 'scratch-vm';
 
 import Blocks from '../../containers/blocks.jsx';
@@ -57,13 +57,13 @@ import { MONACO_EDITOR_TAB_INDEX } from '../../reducers/editor-tab';
 
 import { isRendererSupported, isBrowserSupported } from '../../lib/tw-environment-support-prober';
 
-import styles from './gui.css';
+import styles from './gui.module.css';
 import addExtensionIcon from './icon--extensions.svg';
-import codeIcon from '!../../lib/tw-recolor/build!./icon--code.svg';
-import costumesIcon from '!../../lib/tw-recolor/build!./icon--costumes.svg';
-import soundsIcon from '!../../lib/tw-recolor/build!./icon--sounds.svg';
-import monacoIcon from '!../../lib/tw-recolor/build!./icon--monaco.svg';
-import readmeIcon from '!../../lib/tw-recolor/build!./readme.svg';
+import codeIcon from './icon--code.svg?recolor';
+import costumesIcon from './icon--costumes.svg?recolor';
+import soundsIcon from './icon--sounds.svg?recolor';
+import monacoIcon from './icon--monaco.svg?recolor';
+import readmeIcon from './readme.svg?recolor';
 import { openReadme } from '../../reducers/modals.js';
 
 import { get, reset, STORAGE_KEY } from '../../lib/settings.js';

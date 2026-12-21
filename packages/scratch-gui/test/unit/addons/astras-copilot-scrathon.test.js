@@ -1444,16 +1444,12 @@ describe('value slot leniency', () => {
   });
 
   test('strings are rejected in numeric slots', () => {
-    const error = compileError(
-      ['@when_flag_clicked', 'def main():', '    move(${s:"far"})'].join('\n')
-    );
+    const error = compileError(['@when_flag_clicked', 'def main():', '    move(${s:"far"})'].join('\n'));
     expect(error.type).toBe('TypeMismatchError');
   });
 
   test('booleans are still rejected in colour slots', () => {
-    const error = compileError(
-      ['@when_flag_clicked', 'def main():', '    touching_color(${b:True})'].join('\n')
-    );
+    const error = compileError(['@when_flag_clicked', 'def main():', '    touching_color(${b:True})'].join('\n'));
     expect(error.type).toBe('TypeMismatchError');
   });
 });
@@ -1496,13 +1492,9 @@ describe('custom block parameter round trip', () => {
 
 describe('input shadow types match scratch-blocks', () => {
   test('repeat uses a whole-number shadow and wait a positive-number shadow', () => {
-    const source = [
-      '@when_flag_clicked',
-      'def main():',
-      '    repeat(${n:3}):',
-      '        wait(${n:1.5})',
-      ''
-    ].join('\n');
+    const source = ['@when_flag_clicked', 'def main():', '    repeat(${n:3}):', '        wait(${n:1.5})', ''].join(
+      '\n'
+    );
     const { xml } = buildScriptsXml(compile(source), makeCtx());
 
     expect(xml).toContain('type="control_repeat"');
@@ -1572,7 +1564,9 @@ describe('custom block call-site leniency', () => {
 
   test('a boolean reporter can fill a numeric parameter slot', () => {
     const scripts = compile(
-      [definition, '', '@when_flag_clicked', 'def main():', '    go(${b:touching(${m:"_mouse_"})}, ${b:True})'].join('\n')
+      [definition, '', '@when_flag_clicked', 'def main():', '    go(${b:touching(${m:"_mouse_"})}, ${b:True})'].join(
+        '\n'
+      )
     );
     const call = JSON.stringify(scripts);
     expect(call).toContain('procedures_call');
@@ -1586,5 +1580,3 @@ describe('custom block call-site leniency', () => {
     expect(error.type).toBe('TypeMismatchError');
   });
 });
-
-

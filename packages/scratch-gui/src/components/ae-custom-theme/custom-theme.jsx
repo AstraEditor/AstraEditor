@@ -1,7 +1,7 @@
 // 主要结构是我做的，不过后期的一些奇怪的API互动，Redux管理还是交给了AI，我不擅长直接过于抽象化的东西...
 
-import { defineMessages, FormattedMessage, intlShape, injectIntl, useRef } from 'react-intl';
-import React from 'react';
+import { defineMessages, FormattedMessage, intlShape, injectIntl } from 'react-intl';
+import React, { useRef } from 'react';
 import Modal from '../../containers/modal.jsx';
 import PropTypes from 'prop-types';
 import Box from '../box/box.jsx';
@@ -9,7 +9,7 @@ import { setTheme } from '../../reducers/theme.js';
 import { Theme } from '../../lib/themes/index.js';
 import { persistTheme } from '../../lib/themes/themePersistance.js';
 import { connect } from 'react-redux';
-import styles from './custom-theme.css';
+import styles from './custom-theme.module.css';
 import classNames from 'classnames';
 import {
   customGUITheme,

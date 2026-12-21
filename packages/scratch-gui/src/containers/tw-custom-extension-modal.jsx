@@ -217,7 +217,6 @@ class CustomExtensionModal extends React.Component {
         }
 
         for (const extInfo of newExtensions) {
-          console.log(extInfo);
           const color = extInfo.color1;
           for (const blockInfo of extInfo.blocks) {
             let fullOpcode = '';

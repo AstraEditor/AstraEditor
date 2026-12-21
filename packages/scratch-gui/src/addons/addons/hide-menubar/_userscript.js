@@ -1,3 +1,4 @@
+import buttonImg from './button.svg';
 export default async function ({ addon, msg, Window }) {
   const cleanupKey = '__aeHideMenubarCleanup';
   if (typeof window[cleanupKey] === 'function') {
@@ -274,7 +275,6 @@ export default async function ({ addon, msg, Window }) {
     else clearAutoHideTimer();
   };
 
-  const buttonImg = require('./button.svg');
   text.src = buttonImg;
   button.appendChild(text);
   gui.appendChild(button);

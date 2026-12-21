@@ -53,23 +53,15 @@ pnpm install
 
 ### Build
 
-Packages must be built in dependency order:
+The GUI is bundled with Vite. It consumes the workspace packages' browser source entries directly, so the old webpack dependency build order is no longer required.
 
 ```bash
-pnpm build:l10n      # @turbowarp/scratch-l10n
-pnpm build:audio     # scratch-audio
-pnpm build:blocks    # scratch-blocks
-pnpm build:render    # scratch-render
-pnpm build:vm        # scratch-vm
-pnpm build:paint     # scratch-paint
-pnpm build:gui       # scratch-gui
+pnpm install
+pnpm run fetch         # once: fetch the micro:bit firmware and generate its URL module
+pnpm build             # alias for pnpm --filter scratch-gui build
 ```
 
-Or build everything at once:
-
-```bash
-pnpm build
-```
+The deployable site is written to `packages/scratch-gui/build`. The optional library build (`pnpm --filter scratch-gui build:lib`) is written to `packages/scratch-gui/dist`.
 
 ### Development
 
@@ -78,13 +70,7 @@ pnpm build
 pnpm start
 ```
 
-Visit `http://localhost:9001` in your browser.
-
-When you modify a dependency package (e.g. `scratch-vm`), rebuild just that package and refresh:
-
-```bash
-pnpm build:vm
-```
+Visit `http://localhost:8601` in your browser.
 
 ### Format
 

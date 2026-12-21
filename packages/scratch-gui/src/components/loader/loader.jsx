@@ -4,7 +4,7 @@ import { connect } from 'react-redux';
 import classNames from 'classnames';
 import PropTypes from 'prop-types';
 import bindAll from 'lodash.bindall';
-import styles from './loader.css';
+import styles from './loader.module.css';
 import { getIsLoadingWithId } from '../../reducers/project-state';
 import Tips from '../../lib/default-project/titles.json';
 const returnRandomText = () => {
