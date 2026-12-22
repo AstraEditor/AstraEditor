@@ -1,128 +1,133 @@
-# Scrathon 进阶演进与工程落地任务清单 (TODO)
+# Astra Copilot 路线图与任务清单
 
-> **当前状态**：v1.1 已完成（双向编译/反编译、强类型 `${t:v}`、Diff 审查 UI、**块级原位修补**、按项目分组的会话、整项目 Scrathon 读取与增量编辑、17 个工具、单元测试）。  
-> **演进方向**：工业级体验（稳定 ID 精确匹配、智能布局、动态扩展 Schema、双向源码映射）。  
-> **实现说明**：模块划分、工具目录、写入流水线见 [`ARCHITECTURE.md`](./ARCHITECTURE.md)。
-
----
-
-## 已完成（v1.1 工程整理）
-
-- [x] 重试策略修正：408/425/429/5xx 退避重试，其余 4xx 与 status 0 不重试。
-- [x] 删除死代码：`agent/web.js`、`search_web`/`fetch_url` 标签与 l10n、`get_write_status`。
-- [x] 配置抽离 `agent/config.js`：`clampNumber` 修复空输入变 0，旧 API key 迁移后清除。
-- [x] 会话按项目分组 `agent/conversations.js`：v1/v0 迁移，侧栏只列当前项目，设置面板可看全部。
-- [x] 写入前校验 `projectId` 与 `targetId` 仍存在，防止切项目后误写。
-- [x] 整项目 Scrathon 读取 `get_project_scrathon` + 增量编辑 `apply_scrathon_edits`。
-- [x] 块级原位修补 `agent/script-patcher.js`（见阶段二 2.3）。
-- [x] `maxSteps` 可配置（默认 24，上限 200），token 估算按实际模式与工具集计算。
-- [x] UI 拆分 `ui/diff-card.js`、`ui/tool-trace.js`；全局监听走 `listen()` 注册表，禁用时解绑。
-- [x] 发送按钮左侧新增上下文圆盘 `ui/context-dial.js`：纯圆环无文字，点开弹层显示用量分段图与思考力度滑块（Default/Low/High/Max）。
-- [x] 设置面板按「连接 / 模型 / 请求 / 对话 / 调试」分组，请求 JSON 预览收进折叠区；思考力度从设置中移除。
-- [x] 新增 `contextWindow` 配置（默认 128000，上限 2000000），作为圆盘百分比分母；`suggestContextWindow(model)` 按模型族给建议值并在切换模型时自动跟随（手改过的值不覆盖）。
-- [x] 系统提示词注入当前编辑角色，`buildSystemPrompt({ currentTarget })`，请求预览与 token 估算共用同一快照。
-- [x] 新增造型/角色工具：`list_costumes`、`update_costume`、`delete_costume`、`create_sprite`、`delete_sprite`（造型改名、切换、删除；角色复制创建与删除）。
-- [x] 修正输入影子块类型：`control_wait` 的 DURATION 用 `math_positive_number`（原先误用 `math_number`，会让影子脱离输入变成孤儿块）；反编译器遇到孤儿 shadow 直接跳过，不再输出 `# unsupported block`。
-- [ ] 【搁置】影子块类型目前是手写映射（`INPUT_SHADOW`），后续可从 block 定义里自动读，避免再出现同类错配。
-- [x] 类型校验改为单向宽松：数值槽接受数字与布尔（拒绝字符串），文本槽接受文本、数字与布尔；自定义积木调用处同表；颜色槽仍拒布尔与数字。
-- [x] 造型/角色操作的审批卡新增变更预览（ → `entry.change`），积木之外的写操作也有一行 before → after。
-- [x] 输入框下方工具栏新增当前角色 chip（`[角色] [圆盘] [停止] [发送]`），由 `targetsUpdate` 驱动。
-- [x] 圆盘弹层关闭行为：切换停靠位置/关闭面板时收起，焦点在弹层内时关闭后交还输入框。
-- [x] 新增 retry / config / conversations / project-scrathon / script-patcher / context-dial 测试套件。
+> 文档索引：[ARCHITECTURE.md](./ARCHITECTURE.md)（模块与工具参考） · [scrathon.md](./scrathon.md)（语言规范；改后运行 `node packages/scratch-gui/scripts/build-scrathon-doc.mjs` 生成 `scrathon-doc.js`，单测会校验两者字节一致）
+>
+> 现状：22 个工具（13 读 / 9 写），17 个测试套件 / 243 个用例。
 
 ---
 
-## 阶段一：Diff 对比与审查界面 (Agent Diff Review UI) [已完成]
+## 待办
 
-> 用户在 Agent 执行积木修改前，可以在对话流中直观审查红绿文本对比，确认无误后再执行。
+### 优先
 
-- [x] **1.1 轻量行级 Diff 核心 (`agent/scrathon/diff.js`)**
-  - [x] 实现零依赖的 LCS（最长公共子序列）行级差异对比算法。
-  - [x] 产出统一结构：`{ type: 'add'|'del'|'same', line, oldLineNo, newLineNo }`。
-  - [x] 编写 Diff 引擎的专用单元测试（验证新增、删除、替换、多段混杂）。
+- [ ] **2.4 新脚本落位（回退重开）**
+  - 现象：Agent 用 `apply_scripts` 生成的新脚本没有落在安全区域，仍可能压住已有积木或落到视口外
+  - 排查方向（先不动代码）：
+    - `Blockly.Xml.domToWorkspace` 是否总返回顶层块 id 数组；不是时调用处的 `Array.isArray(ids)` 会把 `packNewBlocks` 整段跳过
+    - 生成的 XML 自带坐标（`block-xml.js`：`x = 60 + index*40`、`y = 60 + index*360`），需确认与 `packNewBlocks` 读到的坐标是同一参照系
+    - 重新定义「安全区域」：避开积木面板并落在当前视口内，不能只用 `(40,40)` 和最右边界；需要按 `workspace.scrollCenter()` / `getBoundingClientRect()` 换算
+    - 其它新增路径（`create_sprite`、`create_variable`）是否也要落位
+  - 现有 `agent/layout.js` 的纯函数单测不能代表真实工作区，验收必须用真实 Blockly 工作区
 
-- [x] **1.2 局部智能切片对比 (Scope-Aware Diff)**
-  - [x] 避免整角色刷屏：根据修改的脚本（通过 `@id` 或帽子块匹配），只提取受影响的脚本做精准对比。
-  - [x] 支持上下文裁剪与折叠（默认展示变动行及前后 3 行上下文）。
+- [ ] **估算口径对齐**：`estimateContextUsage` 仍向 `buildSystemPrompt` 传 `currentTarget`，而真实请求已改为把 `[editor] ...` 附在最新 user 消息；另外 `prompt.js` 的 `currentTarget` 分支 loop 已不传，决定保留还是删除后，同步单测与文档
 
-- [x] **1.3 拦截 Agent 写入与挂载 Diff 数据**
-  - [x] 在 `apply_scripts` / `apply_scrathon_edits` / `delete_scripts` 执行前，获取目标角色当前被修改脚本的 Scrathon 文本。
-  - [x] 预先计算 Diff 数据，挂载到审批 Payload（`toolCall.pendingApproval`）中。
+- [ ] **清理**：`agent.css` 中已无引用的 `.sa-agent-session-*` 规则；未再使用的 `MAX_CONTEXT_MESSAGES` 导出；废弃 l10n 键（如 `conversation-options`）
 
-- [x] **1.4 对话流 Diff 审查卡片 UI (`userscript.js` + `agent.css`)**（渲染实现已拆至 `ui/diff-card.js` / `ui/tool-trace.js`）
-  - [x] 独立无边框对话元素渲染：针对代码写入调用（`apply_scripts` / `apply_scrathon_edits` / `delete_scripts`），直接在对话流中展示，不折叠入卡片，无气泡边框。
-  - [x] 左右双栏对比布局 (Side-by-Side Split Diff)：`EDIT -> Target` 头部，左栏显示原始行号与代码，中间竖线 `|` 分隔，右栏显示标记（` `、`+`、`~`）、新行号与变更代码。
-  - [x] 集成审批控制（允许、拒绝、始终允许）与状态徽章展示。
-
-- [x] **1.5 作品更改双模式视图切换 (Scrathon 代码 vs ScratchBlocks 积木)**
-  - [x] 在对话流作品更改 / Diff 审查区域顶部提供视图切换按钮（支持「Scrathon 文本」与「ScratchBlocks 图形积木」双模切换）。
-  - [x] **Scrathon 模式**：展示双栏文本 Split Diff，适合快速审查语法、行级增减与代码细节。
-  - [x] **ScratchBlocks 模式**：调用 scratch-blocks 原生 SVG 渲染管线，将修改前/修改后的脚本直接渲染为原生彩色积木形态，并提供直观的图形化变更对比。
-  - [x] 视图状态持久化与用户偏好记忆（`astras-agent-diff-view-v1`，默认积木模式；按钮使用图标）。
-
----
-
-## 阶段二：原位修补 (In-Place Patching) [结构对齐版已完成]
-
-> 目标：避免“全量推倒重建”导致运行时线程被掐死、Ctrl+Z 撤销栈破坏以及工作区严重闪烁。  
-> **v1.1 状态**：结构对齐版已上线（`agent/script-patcher.js`），不依赖导出 ID；帽子块保持原 id、坐标与注释。剩余工作是把匹配从「结构签名」升级为「稳定 ID」。
-
-- [x] **2.3 积木级 In-Place Patch（增量就地修补）**
-  - [x] 根块类型与 mutation 签名一致时：只调用 `setFieldValue` 更新字段，不重建 block。
-  - [x] 沿 `<next>` 与 `<value>`/`<statement>` 递归对齐新旧结构，命中即复用。
-  - [x] 仅在第一处结构差异处重建尾巴并重新 `connect`，其余节点不动。
-  - [x] 恢复 input 的 shadow（`setShadowDom`）后再挂新子块，保证报告类积木正常。
-  - [x] 全程包裹在单次 `Blockly.Events.setGroup` 事务中，保持单步 Ctrl+Z 体验。
-  - [ ] **升级**：改用导出 ID 精确匹配（依赖 2.1/2.2），消除「中间插入导致后续块整体错位」时的重建。
-  - [ ] **限制**：帽子块类型变化或 `procedures_definition` mutation 变化时仍需替换根块（用 `moveBy` 保留坐标）。
+### 阶段二：转换与编辑
 
 - [ ] **2.1 反编译元数据导出**
-  - [ ] 根积木导出位置与 ID 装饰器：`@pos(x, y)`、`@id("block_id")`。
-  - [ ] 普通积木行尾导出稳定 ID 注释：`move(${n:10})  # id:b_xxx`。
+  - 根积木导出 `@pos(x, y)`、`@id("block_id")`
+  - 普通积木行尾导出 `# id:b_xxx`
+- [ ] **2.2 词法/语法解析器支持元数据**
+  - `lexer.js` 保留行尾注释元数据
+  - `parser.js` 把 ID 挂到 AST 节点
+- [ ] **2.3 升级：稳定 ID 匹配**（依赖 2.1 / 2.2）
+  - 目的：中间插入不再重建后续块；当前靠结构签名对齐
+  - 已知限制：hat 类型变化、`procedures_definition` mutation 变化时仍需替换根块（用 `moveBy` 保坐标）
 
-- [ ] **2.2 词法/语法解析器支持元数据 AST 节点**
-  - [ ] 词法分析器 `lexer.js` 支持保留行尾注释元数据 `# id:...`。
-  - [ ] 语法分析器 `parser.js` 将 ID 挂载到 AST 节点的 `id` 属性中。
+### 阶段三：扩展兼容与资产
 
-- [x] **2.4 智能碰撞避让布局 (Smart Packing)**
-  - [x] 针对没有 `@pos` 的新脚本：自动扫描当前角色已有积木的最大包围盒（`agent/layout.js`）。
-  - [x] 按安全边距（右侧 +80px，向下 +60px）落位在空白区域，绝不重叠覆盖已有堆叠。
-  - [ ] 升级：考虑 C 形块的嵌套宽度，按真实包围盒而非顶层块宽度计算。
+- [ ] **3.1 剩余**
+  - 按扩展注册事件增量更新，而不是每次调用现扫 `runtime._blockInfo`
+  - 对没有 `menuInfo` 的扩展做菜单项兜底
+- [ ] **3.2 逃逸通用语法 `ext(...)`**
+  - `ext("ext_opcode", arg1=${t:v}, field2=${m:opt})`
+  - 没有元数据的奇异积木也能双向无损
+- [ ] **影子块类型自动读取**（搁置）
+  - `INPUT_SHADOW` / `OPCODE_INPUT_SHADOW` 是手写映射，`control_wait` 曾因写成 `math_number` 而让影子脱离子块
+  - 改为从 block 定义读取默认 shadow 类型，一次性消灭同类错配
+- [ ] **造型资产编辑**
+  - 旋转中心目前只读：改字段不影响已创建的 renderer skin，必须拿图像数据重建 skin（`createSVGSkin` / `createBitmapSkin`）
+  - 图片导入（角色 / 造型）走同一条 asset 管线，一起做
+- [ ] **MAX_TOKENS 错误文案本地化**，并在设置页给一句提高上限的引导
+
+### 阶段四：源码映射
+
+- [ ] **4.1 AST 源码映射表**：`Map<blockId, { line, col, endLine, endCol }>`
+- [ ] **4.2 双向联动**
+  - 点 Scrathon 某行 → 工作区居中并高亮对应积木
+  - 工作区选中积木 → Scrathon 光标跳转并高亮对应行
+
+### 暂缓决议
+
+- **MCP 接入（暂缓）**
+  - 浏览器环境没有 stdio，只能走 Streamable HTTP / SSE；本仓库也无 Electron 壳
+  - 最大阻碍是 CORS：本地 MCP 服务基本不带 `Access-Control-Allow-Origin`，实际只能远程或自备代理
+  - 工具 schema 会挤占上下文；MCP 工具不可 diff、不可 Ctrl+Z，必须逐次审批
+  - 第一版只做 `tools/list` + `tools/call`，命名空间 `mcp__<server>__<tool>`，server 级「本会话始终允许」，Plan 模式默认不暴露
 
 ---
 
-## 阶段三：动态 Schema 驱动与扩展兼容 (Schema-Driven Registry)
+## 已完成
 
-> 摆脱硬编码映射表，任何官方或第三方扩展一加载即可无缝支持。
+### 转换引擎（Scrathon）
 
-- [x] **3.1 动态 `SchemaRegistry` 架构（主体已完成）**
-  - [x] 运行时读取 `runtime._blockInfo`，把扩展的 `opcode`、`arguments`、`menus` 转成编译用的 schema（`collectExtensionBlocks`），编译与反编译共用同一份。
-  - [ ] 改为按扩展注册事件增量更新，而不是每次调用现扫一遍。
-  - [ ] 菜单项解析对没有 `menuInfo` 的扩展做兜底。
+- [x] 双向编译 / 反编译、`${t:v}` 强类型标签、独立转换窗口、差量对比
+- [x] 类型校验单向宽松：数值槽收数字与布尔（拒字符串）；文本槽收文本、数字、布尔；调用处同表
+- [x] 自定义积木形参照常往返（`argument_reporter_*`），调用处允许布尔进数值/文本形参
+- [x] 输入影子块类型修正（`control_wait` 的 DURATION → `math_positive_number`）；反编译器静默跳过孤儿 shadow
+- [x] 编译器 / 反编译器的 XML→块树→源码→再编译链路有端到端测试
 
-- [x] 成本与稳定性修复（空回复 / 重试 / 缓存）：
-  - [x] 捕获 `finish_reason`；`length` 截断与真空回复不再重试（原来会白跑 2 次、每次全价）。
-  - [x] 流式请求加 `stream_options.include_usage`，能拿到真实用量。
-  - [x] `streamIdleTimeoutMs` 默认 30s → 90s，避免思考型模型首字超时被重试。
-  - [x] 不再回传 `reasoning_content`（DeepSeek 不收，且白吃 token）。
-  - [x] 历史不再按条数硬切 24 条，改为超预算才按「整轮 + user 边界」裁剪，保留前缀缓存。
-  - [x] 当前角色提示从 system prompt 移到最新一条 user 消息，system 前缀保持字节一致。
-  - [x] 跨轮工具调用摘要： 生成 一行，持久化在 assistant 消息的 字段，构建请求时追加；不超过 8 项，标注 denied/failed。
-  - [x] 缓存命中读数： 归一 DeepSeek / OpenAI 两种 usage 口径，圆盘弹层显示命中率。
-  - [ ] MAX_TOKENS 错误文案本地化 + 设置页引导。
-- [ ] **3.2 逃逸通用调用语法 (`ext(...)`)**
-  - [ ] 支持语法：`ext("ext_opcode", arg1=${t:v}, field2=${m:opt})`。
-  - [ ] 保证无论遇到何种未注册的奇异积木，语法都不会崩溃，双向无损。
+### 增量编辑与写入
+
+- [x] 整项目 Scrathon 读取（`get_project_scrathon`，按 `### <scriptId> · <hat>` 分节）
+- [x] `apply_scrathon_edits` 按 scriptId 原位修补（`agent/script-patcher.js`）：hat 与未变积木保留 id、坐标、注释；只有结构分叉点重建尾巴
+- [x] 写入前校验 `projectId` 与 `targetId`；删除数量不符直接拒绝
+- [x] 整批单 undo group；造型 / 角色操作排在 Blockly 操作之后（不在积木撤销栈）
+- [x] 造型与角色工具：`list_costumes`、`update_costume`、`delete_costume`、`create_sprite`、`delete_sprite`
+- [x] 非积木写操作的审批预览（`describePendingChange` → `entry.change`）
+
+### Agent 内核 · 成本与稳定性
+
+- [x] 重试策略：408/425/429/5xx 退避重试；应用错误与用户中止不重试
+- [x] 捕获 `finish_reason`；`length` 截断与空回复不再重试
+- [x] 空闲超时 30s → 90s；回传 `reasoning_content` 已去掉；请求 `stream_options.include_usage`
+- [x] 历史改按预算裁剪（`trimConversation`，超预算才切、切在 user 边界），不再每轮按 24 条滑动，保住前缀缓存
+- [x] 当前角色提示从 system prompt 移到最新 user 消息，system prompt 字节级稳定
+- [x] 跨轮工具摘要（`buildTraceDigest`）持久化在 assistant 消息的 `digest` 字段，随请求追加
+- [x] 圆盘弹层显示前缀缓存命中率（兼容 `prompt_cache_hit_tokens` 与 `prompt_tokens_details.cached_tokens`）
+- [x] 裁剪发生时在消息下方提示「已省略较早的 N 条消息」
+- [x] `maxTokens` 改下拉（不限制 / 1k…64k）；0 表示不限制，请求里不下发该字段
+- [x] `maxSteps` 可配置（默认 24，上限 200）
+
+### UI
+
+- [x] 设置面板按「连接 / 模型 / 请求 / 对话 / 调试」分组；思考力度移到圆盘弹层
+- [x] 工具栏顺序 `[当前角色 chip] [圆盘] [停止] [发送]`；chip 由 `targetsUpdate` 驱动
+- [x] 圆盘：纯圆环、弹层用量分段（分母为窗口）、思考力度四档滑块（胶囊轨道 + 吸附 + 定位点 + 颜色递进）
+- [x] 弹层关闭行为：切停靠位置 / 关面板时收起；焦点在弹层内时交还输入框
+- [x] 压缩上下文入口移入圆盘弹层
+- [x] 删除失效的「对话设置」三点菜单及其状态；自动批准开关移入设置「对话」区
+- [x] 当前编辑角色注入系统提示词
+
+### 状态与存储
+
+- [x] 配置迁移旧键后删除（不留第二份明文 key）
+- [x] 会话按项目 id 分组，兼容 v1 平铺与 v0 单历史
+- [x] 项目热切换校验；`contextWindow` 按模型族给建议值（手改值不覆盖）
+- [x] 插件禁用时解绑 window/document 监听、`vm` 的 `targetsUpdate` 与 `runtime` 的 `PROJECT_LOADED`
+
+### 测试
+
+- [x] 17 个套件 / 243 个用例；`settings.test.js` 的 `CustomEvent` 缺失已用 shim 修好
+- [x] 覆盖：retry / stream / config / conversations / project-scrathon / script-patcher / layouts / context-dial / scrathon / XML 往返 / request
 
 ---
 
-## 阶段四：源码映射与工作区双向联动 (Sourcemap & Bidirectional Highlight)
+## 已知限制
 
-> 实现文本代码与图形积木的交互式焦点同步。
-
-- [ ] **4.1 AST 源码映射表 (Sourcemap)**
-  - [ ] 生成 `Map<blockId, { line, col, endLine, endCol }>` 映射表。
-
-- [ ] **4.2 双向交互联动**
-  - [ ] 点击 Scrathon 窗口中的某一行代码 ➔ Scratch 工作区平滑居中并发光高亮该积木。
-  - [ ] 在 Scratch 工作区选中某块积木 ➔ Scrathon 窗口光标跳转并高亮对应源码行。
+- 原位 patch 只做结构对齐；`procedures_definition` 或 hat 变化时替换根
+- 造型/角色操作不在积木撤销栈，且不能导入图片
+- 老项目若 sb3 里没有 `projectID`，首次加载生成新 UUID，保存一次后会话归属才稳定
+- 跨轮记忆只有一行工具摘要（最近一轮），没有完整工具历史
+- 输出上限依赖服务端；`max_tokens` 不限制时由服务端决定
