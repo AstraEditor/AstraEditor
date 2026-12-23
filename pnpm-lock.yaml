@@ -50,7 +50,7 @@ importers:
         version: 11.0.0
       tap:
         specifier: ^21.8.2
-        version: 21.8.2(@types/node@26.1.1)(react@18.3.1)(supports-color@8.1.1)(typescript@6.0.3)
+        version: 21.8.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@6.0.3)
       web-audio-test-api:
         specifier: 0.5.2
         version: 0.5.2
@@ -248,38 +248,38 @@ importers:
         specifier: ^10.0.1
         version: 10.0.1
       react:
-        specifier: ^19.3.1
-        version: 19.3.1
+        specifier: ^18.3.1
+        version: 18.3.1
       react-contextmenu:
         specifier: 2.14.0
-        version: 2.14.0(prop-types@15.8.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 2.14.0(prop-types@15.8.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react-dom:
-        specifier: ^19.3.1
-        version: 19.3.1(react@19.3.1)
+        specifier: ^18.3.1
+        version: 18.3.1(react@18.3.1)
       react-draggable:
         specifier: ^5.0.0
-        version: 5.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 5.0.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react-ga:
         specifier: 3.3.1
-        version: 3.3.1(prop-types@15.8.1)(react@19.3.1)
+        version: 3.3.1(prop-types@15.8.1)(react@18.3.1)
       react-intl:
         specifier: 12.2.3
-        version: 12.2.3(react@19.3.1)
+        version: 12.2.3(react@18.3.1)
       react-markdown:
         specifier: ^10.1.0
-        version: 10.1.0(react@19.3.1)(supports-color@8.1.1)
+        version: 10.1.0(react@18.3.1)(supports-color@8.1.1)
       react-modal:
         specifier: 3.16.3
-        version: 3.16.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 3.16.3(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react-popover:
         specifier: 0.5.10
         version: 0.5.10(supports-color@8.1.1)
       react-redux:
         specifier: 9.3.1
-        version: 9.3.1(react@19.3.1)(redux@5.0.1)
+        version: 9.3.1(react@18.3.1)(redux@5.0.1)
       react-responsive:
         specifier: 10.0.1
-        version: 10.0.1(react@19.3.1)
+        version: 10.0.1(react@18.3.1)
       react-string-replace:
         specifier: ^2.0.1
         version: 2.0.1
@@ -288,16 +288,16 @@ importers:
         version: 3.2.2
       react-syntax-highlighter:
         specifier: ^16.1.2
-        version: 16.1.2(react@19.3.1)
+        version: 16.1.2(react@18.3.1)
       react-tabs:
         specifier: 6.1.3
-        version: 6.1.3(react@19.3.1)
+        version: 6.1.3(react@18.3.1)
       react-tooltip:
         specifier: 6.0.14
-        version: 6.0.14(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 6.0.14(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react-virtualized:
         specifier: 10.0.2
-        version: 10.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 10.0.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       redux:
         specifier: 5.0.1
         version: 5.0.1
@@ -307,6 +307,9 @@ importers:
       refractor:
         specifier: ^5.0.0
         version: 5.0.0
+      rehype-raw:
+        specifier: ^7.0.0
+        version: 7.0.0
       scratch-audio:
         specifier: workspace:*
         version: link:../scratch-audio
@@ -328,6 +331,9 @@ importers:
       to-style:
         specifier: 1.3.3
         version: 1.3.3
+      url:
+        specifier: ^0.11.4
+        version: 0.11.4
       wav-encoder:
         specifier: 1.3.0
         version: 1.3.0
@@ -376,7 +382,7 @@ importers:
         version: 3.11.0
       enzyme-adapter-react-16:
         specifier: 1.15.8
-        version: 1.15.8(enzyme@3.11.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 1.15.8(enzyme@3.11.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       eslint:
         specifier: 10.17.0
         version: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
@@ -412,7 +418,7 @@ importers:
         version: 3.4.1
       react-test-renderer:
         specifier: 19.3.1
-        version: 19.3.1(react@19.3.1)
+        version: 19.3.1(react@18.3.1)
       redux-mock-store:
         specifier: 1.5.5
         version: 1.5.5(redux@5.0.1)
@@ -820,7 +826,7 @@ importers:
         version: link:../scratch-vm
       tap:
         specifier: 21.8.2
-        version: 21.8.2(@types/node@26.1.1)(react@18.3.1)(supports-color@8.1.1)(typescript@6.0.3)
+        version: 21.8.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@6.0.3)
       terser-webpack-plugin:
         specifier: 5.6.1
         version: 5.6.1(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(uglify-js@3.19.3)(webpack@5.114.0)
@@ -986,7 +992,7 @@ importers:
         version: 0.17.0
       tap:
         specifier: 21.8.2
-        version: 21.8.2(@types/node@26.1.1)(react@18.3.1)(supports-color@8.1.1)(typescript@6.0.3)
+        version: 21.8.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@6.0.3)
       terser-webpack-plugin:
         specifier: 5.6.1
         version: 5.6.1(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(uglify-js@3.19.3)(webpack@5.114.0)
@@ -2982,17 +2988,8 @@ packages:
   '@types/estree@1.0.11':
     resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
 
-  '@types/express-serve-static-core@4.19.9':
-    resolution: {integrity: sha512-QP2ESEe/ImWY0HDwNAnK9PvEffUyhLTnWkk7KXzHfyeWAnlrDe1fN77bXl6ia8KT3wPlmA7t9/VPRpnf4Ex9sg==}
-
-  '@types/express-serve-static-core@5.1.2':
-    resolution: {integrity: sha512-d3KvEXBSo/lOAMc2u6fkyDHBvetBHeqD7wm/AcXfLpSOQwlmG9D/aQ0SFswVjv05p7ullQS7Mjohj6/VdbZuTg==}
-
   '@types/express-serve-static-core@5.1.5':
     resolution: {integrity: sha512-vsgs5l0MlHl43fH/q0GQ4lBU0NigaeQG2ojxaxA4moG/bIUIR4MytMMUCZ+zopYF0DFJFLP1ZaIriUbym0674A==}
-
-  '@types/express@4.17.25':
-    resolution: {integrity: sha512-dVd04UKsfpINUnK0yBoYHDF3xu7xVH4BuDotC/xGuycx4CgbP48X/KF/586bcObxT0HENHXEU8Nqtu6NR+eKhw==}
 
   '@types/express@5.0.6':
     resolution: {integrity: sha512-sKYVuV7Sv9fbPIt/442koC7+IIwK5olP1KWeD88e/idgoJqDm3JV/YUiPwkoKK92ylff2MGxSz1CSjsXelx0YA==}
@@ -3045,9 +3042,6 @@ packages:
   '@types/mdurl@2.0.0':
     resolution: {integrity: sha512-RGdgjQUZba5p6QEFAVx2OGb8rQDL/cPRG7GiedRzMcJ1tYnUANBncjbSB1NRGwbvjcPeikRABz2nshyPk1bhWg==}
 
-  '@types/mime@1.3.5':
-    resolution: {integrity: sha512-/pyBZWSLD2n0dcHE3hq8s8ZvcETHtEuF+3E7XVt0Ig2nvsVQXdghHVcEkIWjy9A0wKfTn97a/PSDYohKIlnP/w==}
-
   '@types/ms@2.1.0':
     resolution: {integrity: sha512-GsCCIZDE/p3i96vtEqx+7dBUGXrc7zeSK3wwPHIaRThS+9OhWIXRqzs4d6k1SVU8g91DrNRWxWUGhp5KXQb2VA==}
 
@@ -3076,17 +3070,11 @@ packages:
     resolution: {integrity: sha512-454hrj5gz/FXcUE20ygfEiN4DxZ1sprUo0V1gqIqkNZ/CzoEzAZEll2uxMsuyz6BYjiQan4Aa65xbTemfzW9hQ==}
     deprecated: This is a stub types definition. schema-utils provides its own type definitions, so you do not need this installed.
 
-  '@types/send@0.17.6':
-    resolution: {integrity: sha512-Uqt8rPBE8SY0RK8JB1EzVOIZ32uqy8HwdxCnoCOsYrvnswqmFZ/k+9Ikidlk/ImhsdvBsloHbAlewb2IEBV/Og==}
-
   '@types/send@1.2.1':
     resolution: {integrity: sha512-arsCikDvlU99zl1g69TcAB3mzZPpxgw0UQnaHeC1Nwb015xp8bknZv5rIfri9xTOcMuaVgvabfIRA7PSZVuZIQ==}
 
   '@types/serve-index@1.9.4':
     resolution: {integrity: sha512-qLpGZ/c2fhSs5gnYsQxtDEq3Oy8SXPClIXkW5ghvAvsNuVSA8k+gCONcUCS/UjLEYvYps+e8uBtfgXgvhwfNug==}
-
-  '@types/serve-static@1.15.10':
-    resolution: {integrity: sha512-tRs1dB+g8Itk72rlSI2ZrW6vZg0YrLI81iQSTkMmOqnqCaNr/8Ek4VwWcN5vZgCYWbg/JJSGBlUaYGAOP73qBw==}
 
   '@types/serve-static@2.2.0':
     resolution: {integrity: sha512-8mam4H1NHLtu7nmtalF7eyBH14QyOASmcxHhSfEoRyr0nP/YdoesEtU+uSRvMe96TW/HPTtkoKqQLl53N7UXMQ==}
@@ -6038,11 +6026,20 @@ packages:
     resolution: {integrity: sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==}
     engines: {node: '>= 0.4'}
 
+  hast-util-from-parse5@8.0.4:
+    resolution: {integrity: sha512-Yq7XlXor0Cpb71sI2E0zpv8QxQ5a6rfhDEETk4bcgrFX2SvJAY2PHocWwFtL6U9qyfiyByW3wZ6sZEfP2kW81g==}
+
   hast-util-parse-selector@4.0.0:
     resolution: {integrity: sha512-wkQCkSYoOGCRKERFWcxMVMOcYE2K1AaNLU8DXS9arxnLOUEWbOXKXiJUNzEpqZ3JOKpnha3jkFrumEjVliDe7A==}
 
+  hast-util-raw@9.2.2:
+    resolution: {integrity: sha512-JAT3l8Hv/HxrKo/6IyR5kz/5HYgrBHgT7NNTqFEQS+zngD8qVprN746bvWw2CdfIArPQBqJzCxMuJ5W7uCNd/g==}
+
   hast-util-to-jsx-runtime@2.3.7:
     resolution: {integrity: sha512-F7DNV2NMcTxA4GqPVHnXzX+mpoPHAIY9rJAVH3CZ1FdBZOcBUEjUuvMkMpHVs/sicEtznh9tMGj5WUR9S4E2rg==}
+
+  hast-util-to-parse5@8.0.2:
+    resolution: {integrity: sha512-1FLe/5E9NkT4V3e3WtdHXaW4QF2M/YlOYw+3+QczSXVfozNo61JOjKW3BcbdF8eQhg+JkolcfyZU5yZ5X1kRDQ==}
 
   hast-util-whitespace@3.0.0:
     resolution: {integrity: sha512-88JUN06ipLwsnv+dVn+OIYOvAuvBMy/Qoi6O7mQHxdPXpjy+Cd6xRkWwux7DKO+4sYILtLBRIKgsdpS2gQc7qw==}
@@ -6098,6 +6095,9 @@ packages:
 
   html-url-attributes@3.0.1:
     resolution: {integrity: sha512-ol6UPyBWqsrO6EJySPz2O7ZSr856WDrEzM5zMqp+FJJLGMW35cLYmmZnl0vztAZxRUoNZJFTCohfjuIJ8I4QBQ==}
+
+  html-void-elements@3.0.0:
+    resolution: {integrity: sha512-bEqo66MRXsUGxWHV5IP0PUiAWwoEjba4VCzg0LjFJBpchPaTfyfCKTG6bc5F8ucKec3q5y6qOdGyYTSBEvhCrg==}
 
   html-webpack-plugin@5.6.8:
     resolution: {integrity: sha512-MZmKQcTnhEh1SPSyMiEytIeDZDUoBZVorNHivQGXMASHf/BSGGOrKa2xQ5bGx3TCe1n109ecCt+cpww7wwWhKA==}
@@ -7882,6 +7882,9 @@ packages:
   parse5@7.3.0:
     resolution: {integrity: sha512-IInvU7fabl34qmi9gY8XOVxhYyMyuH2xUNpb2q8/Y+7552KlejkRvqvD19nMoUW/uQGGbqNpA6Tufu5FL5BZgw==}
 
+  parse5@8.1.1:
+    resolution: {integrity: sha512-EcR/6WDcU7b2N3vQSxKALCk9lXGtUMQxXio008OEMBE0kavu/7JLfBEeFPzi43nMqVDSbEn3QCK+BMCc9zO//w==}
+
   parseurl@1.3.3:
     resolution: {integrity: sha512-CiyeOxFT/JZyN5m0z9PfXw4SCBJ6Sygz1Dpl0wqjlhDEGGBP1GnsUVEL0p63hoG1fcj3fHynXi9NYO4nWOL+qQ==}
     engines: {node: '>= 0.8'}
@@ -8197,6 +8200,9 @@ packages:
     resolution: {integrity: sha512-uxFIHU0YlHYhDQtV4R9J6a52SLx28BCjT+4ieh7IGbgwVJWO+km431c4yRlREUAsAmt/uMjQUyQHNEPf0M39CA==}
     engines: {node: '>=6'}
 
+  punycode@1.4.1:
+    resolution: {integrity: sha512-jmYNElW7yvO7TV33CjSmvSiE2yco3bV2czu/OzDKdMNVZQWfxCblURLhf+47syQRBntjfLdd/H0egrzIG+oaFQ==}
+
   punycode@2.3.1:
     resolution: {integrity: sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==}
     engines: {node: '>=6'}
@@ -8261,6 +8267,11 @@ packages:
       prop-types: ^15.0.0
       react: ^0.14.0 || ^15.0.0 || ^16.0.1
       react-dom: ^0.14.0 || ^15.0.0 || ^16.0.1
+
+  react-dom@18.3.1:
+    resolution: {integrity: sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw==}
+    peerDependencies:
+      react: ^18.3.1
 
   react-dom@19.3.1:
     resolution: {integrity: sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==}
@@ -8496,6 +8507,9 @@ packages:
   regjsparser@1.0.2:
     resolution: {integrity: sha512-OP1rehDc1Ax1syIKcdPhl7ghmqwDIQ3TD8sTgE6ukKG+K1Z2Nj4twtKQmVwNiqjaLrk9rQTNSoK1iMSssxJ9CA==}
     hasBin: true
+
+  rehype-raw@7.0.0:
+    resolution: {integrity: sha512-/aE8hCfKlQeA8LmyeyQvQF3eBiLRGNlfBJEvWH7ivp9sBqs7TNqBL5X3v157rM4IFETqDnIOO+z5M/biZbo9Ww==}
 
   relateurl@0.2.7:
     resolution: {integrity: sha512-G08Dxvm4iDN3MLM0EsP62EDV9IuhXPR6blNz6Utcp7zyV3tr4HVNINt6MpaRWbxoOHT3Q7YN2P+jaHX8vUbgog==}
@@ -9604,6 +9618,10 @@ packages:
     resolution: {integrity: sha512-0kQLIzG4fdk/G5NONku64rSH/x32NOA39LVQqlK8Le6lvTF6GGRJpqaQFGgU+CLwySIqBSMdwYM0sYcW9f6P4A==}
     engines: {node: '>= 4'}
 
+  url@0.11.4:
+    resolution: {integrity: sha512-oCwdVC7mTuWiPyjLUz/COz5TLk6wgp0RCsN+wHZ2Ekneac9w8uuV0njcbbie2ME+Vs+d6duwmYuR3HgQXs1fOg==}
+    engines: {node: '>= 0.4'}
+
   use-sync-external-store@1.7.0:
     resolution: {integrity: sha512-6L+EeigHMQhdaIPNIFUKwfWJSwWFQ8gJbJ2DLOs5sDIegTwR9fRxvnM3uciHKjIZhFz+KAv2emhWMRvDmMcY8A==}
     peerDependencies:
@@ -9653,6 +9671,9 @@ packages:
   verror@1.10.0:
     resolution: {integrity: sha512-ZZKSmDAEFOijERBLkmYfJ+vmk3w+7hOLYDNkRCuRuMJGEmqYNCNLyBBFwWKVMhfwaEF3WOd0Zlw86U/WC/+nYw==}
     engines: {'0': node >=0.6.0}
+
+  vfile-location@5.0.4:
+    resolution: {integrity: sha512-vEvxatYZCIpNvzGk2UD+u4I/sZkSKoOsdRCbkOIsN73QpJbriJ1qvvBAL1PeI0y55Leoqf7pORbaSPpG/smmOg==}
 
   vfile-message@4.0.4:
     resolution: {integrity: sha512-66ycRswIkNmHH9PHku7ADtv5RVwgIrOcuv3J8Svz6h4qgGRrKVa+9/neuKyJZUXyOpYwLTvS+whZ4R2urHHgQg==}
@@ -9726,6 +9747,9 @@ packages:
 
   web-audio-test-api@0.5.2:
     resolution: {integrity: sha512-RevLfVjp+wwe/dBPe361IpmNpeXXW6JVmlp8dk0YIxLwAh7evn6JpEQQalVgX4PH/jA8tpLpjD/8tFNUYTf88w==}
+
+  web-namespaces@2.0.1:
+    resolution: {integrity: sha512-bKr1DkiNa2krS7qxNtdrtHAmzuYGFQLiQ13TsorsdT6ULTkPLKuu5+GsFpDlg6JFjUTwX2DyhMPG2be8uPrqsQ==}
 
   web-streams-polyfill@3.3.3:
     resolution: {integrity: sha512-d2JWLCivmZYTSIoge9MsgFCZrt571BikcWGYkjC1khllbTeDlGqZ2D8vD8E/lJa8WGWbb7Plm8/XJYV7IJHZZw==}
@@ -11949,25 +11973,36 @@ snapshots:
     optionalDependencies:
       eslint: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
 
+  '@tapjs/after-each@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))':
+    dependencies:
+      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      function-loop: 4.0.0
+
   '@tapjs/after-each@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
     dependencies:
       '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       function-loop: 4.0.0
 
-  '@tapjs/after-each@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))':
+  '@tapjs/after@3.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))':
     dependencies:
-      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react@18.3.1)
-      function-loop: 4.0.0
+      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      is-actual-promise: 1.0.2
 
   '@tapjs/after@3.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
     dependencies:
       '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       is-actual-promise: 1.0.2
 
-  '@tapjs/after@3.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))':
+  '@tapjs/asserts@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react@18.3.1)
+      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@tapjs/stack': 4.3.3
       is-actual-promise: 1.0.2
+      tcompare: 9.3.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      trivial-deferred: 2.0.0
+    transitivePeerDependencies:
+      - react
+      - react-dom
 
   '@tapjs/asserts@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -11980,44 +12015,43 @@ snapshots:
       - react
       - react-dom
 
-  '@tapjs/asserts@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))(react@18.3.1)':
+  '@tapjs/before-each@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))':
     dependencies:
-      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react@18.3.1)
-      '@tapjs/stack': 4.3.3
-      is-actual-promise: 1.0.2
-      tcompare: 9.3.2(react-dom@19.3.1(react@19.3.1))(react@18.3.1)
-      trivial-deferred: 2.0.0
-    transitivePeerDependencies:
-      - react
-      - react-dom
+      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      function-loop: 4.0.0
 
   '@tapjs/before-each@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
     dependencies:
       '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       function-loop: 4.0.0
 
-  '@tapjs/before-each@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))':
+  '@tapjs/before@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))':
     dependencies:
-      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react@18.3.1)
-      function-loop: 4.0.0
+      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      is-actual-promise: 1.0.2
 
   '@tapjs/before@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
     dependencies:
       '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       is-actual-promise: 1.0.2
 
-  '@tapjs/before@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))':
+  '@tapjs/chdir@3.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))':
     dependencies:
-      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react@18.3.1)
-      is-actual-promise: 1.0.2
+      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
 
   '@tapjs/chdir@3.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
     dependencies:
       '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
-  '@tapjs/chdir@3.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))':
+  '@tapjs/config@5.6.8(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@tapjs/test@4.4.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))':
     dependencies:
-      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react@18.3.1)
+      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@tapjs/test': 4.4.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      chalk: 5.6.2
+      jackspeak: 4.2.3
+      polite-json: 5.0.0
+      tap-yaml: 4.4.2
+      walk-up-path: 4.0.0
 
   '@tapjs/config@5.6.8(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@tapjs/test@4.4.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
     dependencies:
@@ -12029,15 +12063,26 @@ snapshots:
       tap-yaml: 4.4.2
       walk-up-path: 4.0.0
 
-  '@tapjs/config@5.6.8(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))(@tapjs/test@4.4.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))(@types/node@26.1.1)(react@18.3.1))':
+  '@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react@18.3.1)
-      '@tapjs/test': 4.4.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))(@types/node@26.1.1)(react@18.3.1)
-      chalk: 5.6.2
-      jackspeak: 4.2.3
-      polite-json: 5.0.0
+      '@tapjs/processinfo': 3.1.13
+      '@tapjs/stack': 4.3.3
+      '@tapjs/test': 4.4.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      async-hook-domain: 4.0.1
+      diff: 8.0.4
+      is-actual-promise: 1.0.2
+      minipass: 7.1.3
+      signal-exit: 4.1.0
+      tap-parser: 18.3.4
       tap-yaml: 4.4.2
-      walk-up-path: 4.0.0
+      tcompare: 9.3.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      trivial-deferred: 2.0.0
+    transitivePeerDependencies:
+      - '@swc/core'
+      - '@swc/wasm'
+      - '@types/node'
+      - react
+      - react-dom
 
   '@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -12060,38 +12105,23 @@ snapshots:
       - react
       - react-dom
 
-  '@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1)':
-    dependencies:
-      '@tapjs/processinfo': 3.1.13
-      '@tapjs/stack': 4.3.3
-      '@tapjs/test': 4.4.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))(@types/node@26.1.1)(react@18.3.1)
-      async-hook-domain: 4.0.1
-      diff: 8.0.4
-      is-actual-promise: 1.0.2
-      minipass: 7.1.3
-      signal-exit: 4.1.0
-      tap-parser: 18.3.4
-      tap-yaml: 4.4.2
-      tcompare: 9.3.2(react-dom@19.3.1(react@19.3.1))(react@18.3.1)
-      trivial-deferred: 2.0.0
-    transitivePeerDependencies:
-      - '@swc/core'
-      - '@swc/wasm'
-      - '@types/node'
-      - react
-      - react-dom
-
   '@tapjs/error-serdes@4.3.2':
     dependencies:
       minipass: 7.1.3
+
+  '@tapjs/filter@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))':
+    dependencies:
+      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
 
   '@tapjs/filter@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
     dependencies:
       '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
-  '@tapjs/filter@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))':
+  '@tapjs/fixture@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))':
     dependencies:
-      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react@18.3.1)
+      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      mkdirp: 3.0.1
+      rimraf: 6.1.5
 
   '@tapjs/fixture@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
     dependencies:
@@ -12099,11 +12129,11 @@ snapshots:
       mkdirp: 3.0.1
       rimraf: 6.1.5
 
-  '@tapjs/fixture@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))':
+  '@tapjs/intercept@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))':
     dependencies:
-      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react@18.3.1)
-      mkdirp: 3.0.1
-      rimraf: 6.1.5
+      '@tapjs/after': 3.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@tapjs/stack': 4.3.3
 
   '@tapjs/intercept@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
     dependencies:
@@ -12111,11 +12141,13 @@ snapshots:
       '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tapjs/stack': 4.3.3
 
-  '@tapjs/intercept@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))':
+  '@tapjs/mock@4.4.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))':
     dependencies:
-      '@tapjs/after': 3.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react@18.3.1)
+      '@tapjs/after': 3.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@tapjs/stack': 4.3.3
+      resolve-import: 2.4.2
+      walk-up-path: 4.0.0
 
   '@tapjs/mock@4.4.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
     dependencies:
@@ -12125,24 +12157,16 @@ snapshots:
       resolve-import: 2.4.2
       walk-up-path: 4.0.0
 
-  '@tapjs/mock@4.4.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))':
+  '@tapjs/node-serialize@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))':
     dependencies:
-      '@tapjs/after': 3.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react@18.3.1)
-      '@tapjs/stack': 4.3.3
-      resolve-import: 2.4.2
-      walk-up-path: 4.0.0
-
-  '@tapjs/node-serialize@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
-    dependencies:
-      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@tapjs/error-serdes': 4.3.2
       '@tapjs/stack': 4.3.3
       tap-parser: 18.3.4
 
-  '@tapjs/node-serialize@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))':
+  '@tapjs/node-serialize@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
     dependencies:
-      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react@18.3.1)
+      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tapjs/error-serdes': 4.3.2
       '@tapjs/stack': 4.3.3
       tap-parser: 18.3.4
@@ -12154,6 +12178,30 @@ snapshots:
       process-on-spawn: 1.1.0
       signal-exit: 4.1.0
       uuid: 14.0.3
+
+  '@tapjs/reporter@4.5.2(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@tapjs/test@4.4.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))':
+    dependencies:
+      '@tapjs/config': 5.6.8(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@tapjs/test@4.4.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@tapjs/stack': 4.3.3
+      chalk: 5.6.2
+      ink: 5.2.1(react@18.3.1)
+      minipass: 7.1.3
+      ms: 2.1.3
+      patch-console: 2.0.0
+      prismjs-terminal: 1.2.4
+      react: 18.3.1
+      string-length: 6.0.0
+      tap-parser: 18.3.4
+      tap-yaml: 4.4.2
+      tcompare: 9.3.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+    transitivePeerDependencies:
+      - '@tapjs/test'
+      - '@types/react'
+      - bufferutil
+      - react-devtools-core
+      - react-dom
+      - utf-8-validate
 
   '@tapjs/reporter@4.5.2(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@tapjs/test@4.4.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))':
     dependencies:
@@ -12179,28 +12227,48 @@ snapshots:
       - react-dom
       - utf-8-validate
 
-  '@tapjs/reporter@4.5.2(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))(@tapjs/test@4.4.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))(@types/node@26.1.1)(react@18.3.1))':
+  '@tapjs/run@4.5.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)':
     dependencies:
-      '@tapjs/config': 5.6.8(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))(@tapjs/test@4.4.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react@18.3.1)
-      '@tapjs/stack': 4.3.3
+      '@isaacs/which': 7.0.4
+      '@tapjs/after': 3.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/before': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/config': 5.6.8(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@tapjs/test@4.4.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@tapjs/processinfo': 3.1.13
+      '@tapjs/reporter': 4.5.2(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@tapjs/test@4.4.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))
+      '@tapjs/spawn': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/stdin': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/test': 4.4.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      c8: 12.0.0
       chalk: 5.6.2
-      ink: 5.2.1(react@18.3.1)
+      chokidar: 4.0.3
+      foreground-child: 4.0.3
+      glob: 14.0.6
       minipass: 7.1.3
-      ms: 2.1.3
-      patch-console: 2.0.0
-      prismjs-terminal: 1.2.4
-      react: 18.3.1
-      string-length: 6.0.0
+      mkdirp: 3.0.1
+      node-options-to-argv: 1.0.0
+      opener: 1.5.2
+      pacote: 21.5.3(supports-color@8.1.1)
+      path-scurry: 3.0.3
+      resolve-import: 2.4.2
+      rimraf: 6.1.5
+      semver: 7.8.5
+      signal-exit: 4.1.0
       tap-parser: 18.3.4
       tap-yaml: 4.4.2
-      tcompare: 9.3.2(react-dom@19.3.1(react@19.3.1))(react@18.3.1)
+      tcompare: 9.3.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      trivial-deferred: 2.0.0
     transitivePeerDependencies:
-      - '@tapjs/test'
+      - '@swc/core'
+      - '@swc/wasm'
+      - '@types/node'
       - '@types/react'
       - bufferutil
+      - monocart-coverage-reports
+      - react
       - react-devtools-core
       - react-dom
+      - supports-color
       - utf-8-validate
 
   '@tapjs/run@4.5.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
@@ -12247,49 +12315,15 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@tapjs/run@4.5.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))(@types/node@26.1.1)(react@18.3.1)(supports-color@8.1.1)':
+  '@tapjs/snapshot@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@isaacs/which': 7.0.4
-      '@tapjs/after': 3.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/before': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/config': 5.6.8(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))(@tapjs/test@4.4.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react@18.3.1)
-      '@tapjs/processinfo': 3.1.13
-      '@tapjs/reporter': 4.5.2(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))(@tapjs/test@4.4.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/spawn': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/stdin': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/test': 4.4.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))(@types/node@26.1.1)(react@18.3.1)
-      c8: 12.0.0
-      chalk: 5.6.2
-      chokidar: 4.0.3
-      foreground-child: 4.0.3
-      glob: 14.0.6
-      minipass: 7.1.3
-      mkdirp: 3.0.1
-      node-options-to-argv: 1.0.0
-      opener: 1.5.2
-      pacote: 21.5.3(supports-color@8.1.1)
-      path-scurry: 3.0.3
-      resolve-import: 2.4.2
-      rimraf: 6.1.5
-      semver: 7.8.5
-      signal-exit: 4.1.0
-      tap-parser: 18.3.4
-      tap-yaml: 4.4.2
-      tcompare: 9.3.2(react-dom@19.3.1(react@19.3.1))(react@18.3.1)
+      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      is-actual-promise: 1.0.2
+      tcompare: 9.3.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       trivial-deferred: 2.0.0
     transitivePeerDependencies:
-      - '@swc/core'
-      - '@swc/wasm'
-      - '@types/node'
-      - '@types/react'
-      - bufferutil
-      - monocart-coverage-reports
       - react
-      - react-devtools-core
       - react-dom
-      - supports-color
-      - utf-8-validate
 
   '@tapjs/snapshot@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -12301,33 +12335,61 @@ snapshots:
       - react
       - react-dom
 
-  '@tapjs/snapshot@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))(react@18.3.1)':
+  '@tapjs/spawn@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))':
     dependencies:
-      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react@18.3.1)
-      is-actual-promise: 1.0.2
-      tcompare: 9.3.2(react-dom@19.3.1(react@19.3.1))(react@18.3.1)
-      trivial-deferred: 2.0.0
-    transitivePeerDependencies:
-      - react
-      - react-dom
+      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
 
   '@tapjs/spawn@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
     dependencies:
       '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
-  '@tapjs/spawn@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))':
-    dependencies:
-      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react@18.3.1)
-
   '@tapjs/stack@4.3.3': {}
+
+  '@tapjs/stdin@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))':
+    dependencies:
+      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
 
   '@tapjs/stdin@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
     dependencies:
       '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
-  '@tapjs/stdin@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))':
+  '@tapjs/test@4.4.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react@18.3.1)
+      '@isaacs/ts-node-temp-fork-for-pr-2009': 10.9.7(@types/node@26.1.1)(typescript@5.9.3)
+      '@tapjs/after': 3.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/after-each': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/asserts': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@tapjs/before': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/before-each': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/chdir': 3.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@tapjs/filter': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/fixture': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/intercept': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/mock': 4.4.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/node-serialize': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/snapshot': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@tapjs/spawn': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/stdin': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/typescript': 3.5.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/node@26.1.1)(typescript@5.9.3)
+      '@tapjs/worker': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      glob: 14.0.6
+      jackspeak: 4.2.3
+      mkdirp: 3.0.1
+      package-json-from-dist: 1.0.1
+      resolve-import: 2.4.2
+      rimraf: 6.1.5
+      sync-content: 2.0.5
+      tap-parser: 18.3.4
+      tshy: 4.3.0
+      typescript: 5.9.3
+      walk-up-path: 4.0.0
+    transitivePeerDependencies:
+      - '@swc/core'
+      - '@swc/wasm'
+      - '@types/node'
+      - react
+      - react-dom
 
   '@tapjs/test@4.4.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -12367,43 +12429,25 @@ snapshots:
       - react
       - react-dom
 
-  '@tapjs/test@4.4.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))(@types/node@26.1.1)(react@18.3.1)':
+  '@tapjs/typescript@3.5.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/node@26.1.1)(typescript@5.9.3)':
     dependencies:
       '@isaacs/ts-node-temp-fork-for-pr-2009': 10.9.7(@types/node@26.1.1)(typescript@5.9.3)
-      '@tapjs/after': 3.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/after-each': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/asserts': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))(react@18.3.1)
-      '@tapjs/before': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/before-each': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/chdir': 3.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react@18.3.1)
-      '@tapjs/filter': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/fixture': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/intercept': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/mock': 4.4.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/node-serialize': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/snapshot': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))(react@18.3.1)
-      '@tapjs/spawn': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/stdin': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/typescript': 3.5.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))(@types/node@26.1.1)(typescript@5.9.3)
-      '@tapjs/worker': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      glob: 14.0.6
-      jackspeak: 4.2.3
-      mkdirp: 3.0.1
-      package-json-from-dist: 1.0.1
-      resolve-import: 2.4.2
-      rimraf: 6.1.5
-      sync-content: 2.0.5
-      tap-parser: 18.3.4
-      tshy: 4.3.0
-      typescript: 5.9.3
-      walk-up-path: 4.0.0
+      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
     transitivePeerDependencies:
       - '@swc/core'
       - '@swc/wasm'
       - '@types/node'
-      - react
-      - react-dom
+      - typescript
+
+  '@tapjs/typescript@3.5.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/node@26.1.1)(typescript@6.0.3)':
+    dependencies:
+      '@isaacs/ts-node-temp-fork-for-pr-2009': 10.9.7(@types/node@26.1.1)(typescript@6.0.3)
+      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+    transitivePeerDependencies:
+      - '@swc/core'
+      - '@swc/wasm'
+      - '@types/node'
+      - typescript
 
   '@tapjs/typescript@3.5.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/node@26.1.1)(typescript@5.9.3)':
     dependencies:
@@ -12425,33 +12469,13 @@ snapshots:
       - '@types/node'
       - typescript
 
-  '@tapjs/typescript@3.5.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))(@types/node@26.1.1)(typescript@5.9.3)':
+  '@tapjs/worker@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))':
     dependencies:
-      '@isaacs/ts-node-temp-fork-for-pr-2009': 10.9.7(@types/node@26.1.1)(typescript@5.9.3)
-      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react@18.3.1)
-    transitivePeerDependencies:
-      - '@swc/core'
-      - '@swc/wasm'
-      - '@types/node'
-      - typescript
-
-  '@tapjs/typescript@3.5.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))(@types/node@26.1.1)(typescript@6.0.3)':
-    dependencies:
-      '@isaacs/ts-node-temp-fork-for-pr-2009': 10.9.7(@types/node@26.1.1)(typescript@6.0.3)
-      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react@18.3.1)
-    transitivePeerDependencies:
-      - '@swc/core'
-      - '@swc/wasm'
-      - '@types/node'
-      - typescript
+      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
 
   '@tapjs/worker@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
     dependencies:
       '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-
-  '@tapjs/worker@4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))':
-    dependencies:
-      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react@18.3.1)
 
   '@testim/chrome-version@1.1.4': {}
 
@@ -12562,7 +12586,7 @@ snapshots:
 
   '@types/connect-history-api-fallback@1.5.4':
     dependencies:
-      '@types/express-serve-static-core': 5.1.2
+      '@types/express-serve-static-core': 5.1.5
       '@types/node': 26.1.1
 
   '@types/connect@3.4.38':
@@ -12581,20 +12605,6 @@ snapshots:
 
   '@types/estree@1.0.11': {}
 
-  '@types/express-serve-static-core@4.19.9':
-    dependencies:
-      '@types/node': 26.1.1
-      '@types/qs': 6.15.1
-      '@types/range-parser': 1.2.7
-      '@types/send': 1.2.1
-
-  '@types/express-serve-static-core@5.1.2':
-    dependencies:
-      '@types/node': 26.1.1
-      '@types/qs': 6.15.1
-      '@types/range-parser': 1.2.7
-      '@types/send': 1.2.1
-
   '@types/express-serve-static-core@5.1.5':
     dependencies:
       '@types/node': 26.1.1
@@ -12602,17 +12612,10 @@ snapshots:
       '@types/range-parser': 1.2.7
       '@types/send': 1.2.1
 
-  '@types/express@4.17.25':
-    dependencies:
-      '@types/body-parser': 1.19.6
-      '@types/express-serve-static-core': 4.19.9
-      '@types/qs': 6.15.1
-      '@types/serve-static': 1.15.10
-
   '@types/express@5.0.6':
     dependencies:
       '@types/body-parser': 1.19.6
-      '@types/express-serve-static-core': 5.1.2
+      '@types/express-serve-static-core': 5.1.5
       '@types/serve-static': 2.2.0
 
   '@types/gensync@1.0.5': {}
@@ -12660,8 +12663,6 @@ snapshots:
 
   '@types/mdurl@2.0.0': {}
 
-  '@types/mime@1.3.5': {}
-
   '@types/ms@2.1.0': {}
 
   '@types/node-hid@1.3.4':
@@ -12690,24 +12691,13 @@ snapshots:
     transitivePeerDependencies:
       - webpack
 
-  '@types/send@0.17.6':
-    dependencies:
-      '@types/mime': 1.3.5
-      '@types/node': 26.1.1
-
   '@types/send@1.2.1':
     dependencies:
       '@types/node': 26.1.1
 
   '@types/serve-index@1.9.4':
     dependencies:
-      '@types/express': 4.17.25
-
-  '@types/serve-static@1.15.10':
-    dependencies:
-      '@types/http-errors': 2.0.5
-      '@types/node': 26.1.1
-      '@types/send': 0.17.6
+      '@types/express': 5.0.6
 
   '@types/serve-static@2.2.0':
     dependencies:
@@ -12773,8 +12763,8 @@ snapshots:
 
   '@typescript-eslint/project-service@8.75.0(supports-color@8.1.1)(typescript@6.0.3)':
     dependencies:
-      '@typescript-eslint/tsconfig-utils': 8.75.0(typescript@6.0.3)
-      '@typescript-eslint/types': 8.75.0
+      '@typescript-eslint/tsconfig-utils': 8.76.0(typescript@6.0.3)
+      '@typescript-eslint/types': 8.76.0
       debug: 4.4.3(supports-color@8.1.1)
       typescript: 6.0.3
     transitivePeerDependencies:
@@ -12832,7 +12822,7 @@ snapshots:
       '@typescript-eslint/visitor-keys': 8.75.0
       debug: 4.4.3(supports-color@8.1.1)
       minimatch: 11.0.20
-      semver: 7.8.5
+      semver: 7.8.6
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@6.0.3)
       typescript: 6.0.3
@@ -12847,7 +12837,7 @@ snapshots:
       '@typescript-eslint/visitor-keys': 8.76.0
       debug: 4.4.3(supports-color@8.1.1)
       minimatch: 11.0.20
-      semver: 7.8.5
+      semver: 7.8.6
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@6.0.3)
       typescript: 6.0.3
@@ -12856,7 +12846,7 @@ snapshots:
 
   '@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)':
     dependencies:
-      '@eslint-community/eslint-utils': 4.9.1(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))
+      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))
       '@typescript-eslint/scope-manager': 8.75.0
       '@typescript-eslint/types': 8.75.0
       '@typescript-eslint/typescript-estree': 8.75.0(supports-color@8.1.1)(typescript@6.0.3)
@@ -12868,7 +12858,7 @@ snapshots:
 
   '@typescript-eslint/utils@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)':
     dependencies:
-      '@eslint-community/eslint-utils': 4.9.1(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))
+      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))
       '@typescript-eslint/scope-manager': 8.76.0
       '@typescript-eslint/types': 8.76.0
       '@typescript-eslint/typescript-estree': 8.76.0(supports-color@8.1.1)(typescript@6.0.3)
@@ -13175,6 +13165,19 @@ snapshots:
   agent-base@7.1.4: {}
 
   agent-base@9.0.0: {}
+
+  airbnb-prop-types@2.16.0(react@18.3.1):
+    dependencies:
+      array.prototype.find: 2.2.3
+      function.prototype.name: 1.2.0
+      is-regex: 1.2.1
+      object-is: 1.1.6
+      object.assign: 4.1.7
+      object.entries: 1.1.9
+      prop-types: 15.8.1
+      prop-types-exact: 1.2.7
+      react: 18.3.1
+      react-is: 16.13.1
 
   airbnb-prop-types@2.16.0(react@19.3.1):
     dependencies:
@@ -14930,6 +14933,21 @@ snapshots:
 
   environment@1.1.0: {}
 
+  enzyme-adapter-react-16@1.15.8(enzyme@3.11.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
+    dependencies:
+      enzyme: 3.11.0
+      enzyme-adapter-utils: 1.14.2(react@18.3.1)
+      enzyme-shallow-equal: 1.0.7
+      hasown: 2.0.4
+      object.assign: 4.1.7
+      object.values: 1.2.1
+      prop-types: 15.8.1
+      react: 18.3.1
+      react-dom: 18.3.1(react@18.3.1)
+      react-is: 16.13.1
+      react-test-renderer: 16.14.0(react@18.3.1)
+      semver: 5.7.2
+
   enzyme-adapter-react-16@1.15.8(enzyme@3.11.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       enzyme: 3.11.0
@@ -14944,6 +14962,17 @@ snapshots:
       react-is: 16.13.1
       react-test-renderer: 16.14.0(react@19.3.1)
       semver: 5.7.2
+
+  enzyme-adapter-utils@1.14.2(react@18.3.1):
+    dependencies:
+      airbnb-prop-types: 2.16.0(react@18.3.1)
+      function.prototype.name: 1.2.0
+      hasown: 2.0.4
+      object.assign: 4.1.7
+      object.fromentries: 2.0.8
+      prop-types: 15.8.1
+      react: 18.3.1
+      semver: 6.3.2
 
   enzyme-adapter-utils@1.14.2(react@19.3.1):
     dependencies:
@@ -16289,9 +16318,36 @@ snapshots:
     dependencies:
       function-bind: 1.1.2
 
+  hast-util-from-parse5@8.0.4:
+    dependencies:
+      '@types/hast': 3.0.5
+      '@types/unist': 3.0.3
+      devlop: 1.1.0
+      hastscript: 9.0.1
+      property-information: 7.2.0
+      vfile: 6.0.3
+      vfile-location: 5.0.4
+      web-namespaces: 2.0.1
+
   hast-util-parse-selector@4.0.0:
     dependencies:
       '@types/hast': 3.0.5
+
+  hast-util-raw@9.2.2:
+    dependencies:
+      '@types/hast': 3.0.5
+      '@types/unist': 3.0.3
+      '@ungap/structured-clone': 1.4.0
+      hast-util-from-parse5: 8.0.4
+      hast-util-to-parse5: 8.0.2
+      html-void-elements: 3.0.0
+      mdast-util-to-hast: 13.2.2
+      parse5: 8.1.1
+      unist-util-position: 5.0.0
+      unist-util-visit: 5.2.0
+      vfile: 6.0.3
+      web-namespaces: 2.0.1
+      zwitch: 2.0.4
 
   hast-util-to-jsx-runtime@2.3.7(supports-color@8.1.1):
     dependencies:
@@ -16312,6 +16368,16 @@ snapshots:
       vfile-message: 4.0.4
     transitivePeerDependencies:
       - supports-color
+
+  hast-util-to-parse5@8.0.2:
+    dependencies:
+      '@types/hast': 3.0.5
+      comma-separated-tokens: 2.0.3
+      devlop: 1.1.0
+      property-information: 7.2.0
+      space-separated-tokens: 2.0.2
+      web-namespaces: 2.0.1
+      zwitch: 2.0.4
 
   hast-util-whitespace@3.0.0:
     dependencies:
@@ -16364,9 +16430,11 @@ snapshots:
       he: 1.2.0
       param-case: 3.0.4
       relateurl: 0.2.7
-      terser: 5.49.0
+      terser: 5.51.4
 
   html-url-attributes@3.0.1: {}
+
+  html-void-elements@3.0.0: {}
 
   html-webpack-plugin@5.6.8(webpack@5.114.0):
     dependencies:
@@ -18627,6 +18695,10 @@ snapshots:
     dependencies:
       entities: 6.0.1
 
+  parse5@8.1.1:
+    dependencies:
+      entities: 9.0.0
+
   parseurl@1.3.3: {}
 
   pascal-case@3.1.2:
@@ -18890,6 +18962,8 @@ snapshots:
 
   punycode.js@2.3.1: {}
 
+  punycode@1.4.1: {}
+
   punycode@2.3.1: {}
 
   pure-rand@7.0.1: {}
@@ -18946,23 +19020,37 @@ snapshots:
       schema-utils: 3.3.0
       webpack: 5.114.0(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(uglify-js@3.19.3)(webpack-cli@7.3.3)
 
-  react-contextmenu@2.14.0(prop-types@15.8.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  react-contextmenu@2.14.0(prop-types@15.8.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
     dependencies:
       classnames: 2.5.1
       object-assign: 4.1.1
       prop-types: 15.8.1
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
+      react: 18.3.1
+      react-dom: 18.3.1(react@18.3.1)
+
+  react-dom@18.3.1(react@18.3.1):
+    dependencies:
+      loose-envify: 1.4.0
+      react: 18.3.1
+      scheduler: 0.23.2
 
   react-dom@19.3.1(react@19.3.1):
     dependencies:
       react: 19.3.1
       scheduler: 0.28.0
 
-  react-draggable@5.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  react-draggable@5.0.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
     dependencies:
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
+      react: 18.3.1
+      react-dom: 18.3.1(react@18.3.1)
+
+  react-element-to-jsx-string@15.0.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
+    dependencies:
+      '@base2/pretty-print-object': 1.0.1
+      is-plain-object: 5.0.0
+      react: 18.3.1
+      react-dom: 18.3.1(react@18.3.1)
+      react-is: 18.1.0
 
   react-element-to-jsx-string@15.0.0(react-dom@19.3.1(react@19.3.1))(react@18.3.1):
     dependencies:
@@ -18980,10 +19068,10 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
       react-is: 18.1.0
 
-  react-ga@3.3.1(prop-types@15.8.1)(react@19.3.1):
+  react-ga@3.3.1(prop-types@15.8.1)(react@18.3.1):
     dependencies:
       prop-types: 15.8.1
-      react: 19.3.1
+      react: 18.3.1
 
   react-intl-redux@2.4.1(prop-types@15.8.1)(react-intl@12.2.3(react@19.3.1))(react-redux@9.3.1(react@19.3.1)(redux@5.0.1))(react@19.3.1):
     dependencies:
@@ -18992,6 +19080,13 @@ snapshots:
       react: 19.3.1
       react-intl: 12.2.3(react@19.3.1)
       react-redux: 9.3.1(react@19.3.1)(redux@5.0.1)
+
+  react-intl@12.2.3(react@18.3.1):
+    dependencies:
+      '@formatjs/icu-messageformat-parser': 3.5.23
+      '@formatjs/intl': 6.2.1
+      intl-messageformat: 12.2.1
+      react: 18.3.1
 
   react-intl@12.2.3(react@19.3.1):
     dependencies:
@@ -19010,7 +19105,7 @@ snapshots:
 
   react-lifecycles-compat@3.0.4: {}
 
-  react-markdown@10.1.0(react@19.3.1)(supports-color@8.1.1):
+  react-markdown@10.1.0(react@18.3.1)(supports-color@8.1.1):
     dependencies:
       '@types/hast': 3.0.5
       '@types/mdast': 4.0.4
@@ -19018,7 +19113,7 @@ snapshots:
       hast-util-to-jsx-runtime: 2.3.7(supports-color@8.1.1)
       html-url-attributes: 3.0.1
       mdast-util-to-hast: 13.2.2
-      react: 19.3.1
+      react: 18.3.1
       remark-parse: 11.0.0(supports-color@8.1.1)
       remark-rehype: 11.1.2
       unified: 11.0.5
@@ -19027,12 +19122,12 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  react-modal@3.16.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  react-modal@3.16.3(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
     dependencies:
       exenv: 1.2.2
       prop-types: 15.8.1
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
+      react: 18.3.1
+      react-dom: 18.3.1(react@18.3.1)
       react-lifecycles-compat: 3.0.4
       warning: 4.0.3
 
@@ -19051,6 +19146,14 @@ snapshots:
       react: 18.3.1
       scheduler: 0.23.2
 
+  react-redux@9.3.1(react@18.3.1)(redux@5.0.1):
+    dependencies:
+      '@types/use-sync-external-store': 0.0.6
+      react: 18.3.1
+      use-sync-external-store: 1.7.0(react@18.3.1)
+    optionalDependencies:
+      redux: 5.0.1
+
   react-redux@9.3.1(react@19.3.1)(redux@5.0.1):
     dependencies:
       '@types/use-sync-external-store': 0.0.6
@@ -19058,6 +19161,14 @@ snapshots:
       use-sync-external-store: 1.7.0(react@19.3.1)
     optionalDependencies:
       redux: 5.0.1
+
+  react-responsive@10.0.1(react@18.3.1):
+    dependencies:
+      hyphenate-style-name: 1.1.0
+      matchmediaquery: 0.4.2
+      prop-types: 15.8.1
+      react: 18.3.1
+      shallow-equal: 3.1.0
 
   react-responsive@10.0.1(react@19.3.1):
     dependencies:
@@ -19073,21 +19184,29 @@ snapshots:
     dependencies:
       prop-types: 15.8.1
 
-  react-syntax-highlighter@16.1.2(react@19.3.1):
+  react-syntax-highlighter@16.1.2(react@18.3.1):
     dependencies:
       '@babel/runtime': 7.29.20
       highlight.js: 10.7.3
       highlightjs-vue: 1.0.0
       lowlight: 1.20.0
       prismjs: 1.30.0
-      react: 19.3.1
+      react: 18.3.1
       refractor: 5.0.0
 
-  react-tabs@6.1.3(react@19.3.1):
+  react-tabs@6.1.3(react@18.3.1):
     dependencies:
       clsx: 2.1.1
       prop-types: 15.8.1
-      react: 19.3.1
+      react: 18.3.1
+
+  react-test-renderer@16.14.0(react@18.3.1):
+    dependencies:
+      object-assign: 4.1.1
+      prop-types: 15.8.1
+      react: 18.3.1
+      react-is: 16.13.1
+      scheduler: 0.19.1
 
   react-test-renderer@16.14.0(react@19.3.1):
     dependencies:
@@ -19097,11 +19216,24 @@ snapshots:
       react-is: 16.13.1
       scheduler: 0.19.1
 
+  react-test-renderer@19.3.1(react@18.3.1):
+    dependencies:
+      react: 18.3.1
+      react-is: 19.3.1
+      scheduler: 0.28.0
+
   react-test-renderer@19.3.1(react@19.3.1):
     dependencies:
       react: 19.3.1
       react-is: 19.3.1
       scheduler: 0.28.0
+
+  react-tooltip@6.0.14(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
+    dependencies:
+      '@floating-ui/dom': 1.8.1
+      clsx: 2.1.1
+      react: 18.3.1
+      react-dom: 18.3.1(react@18.3.1)
 
   react-tooltip@6.0.14(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
@@ -19110,11 +19242,11 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  react-virtualized@10.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  react-virtualized@10.0.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
     dependencies:
       clsx: 1.2.1
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
+      react: 18.3.1
+      react-dom: 18.3.1(react@18.3.1)
 
   react@18.3.1:
     dependencies:
@@ -19237,6 +19369,12 @@ snapshots:
   regjsparser@1.0.2:
     dependencies:
       jsesc: 3.1.0
+
+  rehype-raw@7.0.0:
+    dependencies:
+      '@types/hast': 3.0.5
+      hast-util-raw: 9.2.2
+      vfile: 6.0.3
 
   relateurl@0.2.7: {}
 
@@ -20065,6 +20203,42 @@ snapshots:
       yaml: 2.9.0
       yaml-types: 0.4.0(yaml@2.9.0)
 
+  tap@21.8.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@6.0.3):
+    dependencies:
+      '@tapjs/after': 3.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/after-each': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/asserts': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@tapjs/before': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/before-each': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/chdir': 3.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@tapjs/filter': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/fixture': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/intercept': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/mock': 4.4.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/node-serialize': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/run': 4.5.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)
+      '@tapjs/snapshot': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@tapjs/spawn': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/stdin': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@tapjs/test': 4.4.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@tapjs/typescript': 3.5.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/node@26.1.1)(typescript@6.0.3)
+      '@tapjs/worker': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      resolve-import: 2.4.2
+    transitivePeerDependencies:
+      - '@swc/core'
+      - '@swc/wasm'
+      - '@types/node'
+      - '@types/react'
+      - bufferutil
+      - monocart-coverage-reports
+      - react
+      - react-devtools-core
+      - react-dom
+      - supports-color
+      - typescript
+      - utf-8-validate
+
   tap@21.8.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(typescript@6.0.3):
     dependencies:
       '@tapjs/after': 3.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
@@ -20101,42 +20275,6 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  tap@21.8.2(@types/node@26.1.1)(react@18.3.1)(supports-color@8.1.1)(typescript@6.0.3):
-    dependencies:
-      '@tapjs/after': 3.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/after-each': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/asserts': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))(react@18.3.1)
-      '@tapjs/before': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/before-each': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/chdir': 3.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/core': 4.6.2(@types/node@26.1.1)(react@18.3.1)
-      '@tapjs/filter': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/fixture': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/intercept': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/mock': 4.4.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/node-serialize': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/run': 4.5.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))(@types/node@26.1.1)(react@18.3.1)(supports-color@8.1.1)
-      '@tapjs/snapshot': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))(react@18.3.1)
-      '@tapjs/spawn': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/stdin': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      '@tapjs/test': 4.4.12(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))(@types/node@26.1.1)(react@18.3.1)
-      '@tapjs/typescript': 3.5.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))(@types/node@26.1.1)(typescript@6.0.3)
-      '@tapjs/worker': 4.3.14(@tapjs/core@4.6.2(@types/node@26.1.1)(react@18.3.1))
-      resolve-import: 2.4.2
-    transitivePeerDependencies:
-      - '@swc/core'
-      - '@swc/wasm'
-      - '@types/node'
-      - '@types/react'
-      - bufferutil
-      - monocart-coverage-reports
-      - react
-      - react-devtools-core
-      - react-dom
-      - supports-color
-      - typescript
-      - utf-8-validate
-
   tapable@2.3.3: {}
 
   tapable@2.3.6: {}
@@ -20158,6 +20296,14 @@ snapshots:
       minipass: 7.1.3
       minizlib: 3.1.0
       yallist: 5.0.0
+
+  tcompare@9.3.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
+    dependencies:
+      diff: 8.0.4
+      react-element-to-jsx-string: 15.0.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+    transitivePeerDependencies:
+      - react
+      - react-dom
 
   tcompare@9.3.2(react-dom@19.3.1(react@19.3.1))(react@18.3.1):
     dependencies:
@@ -20633,6 +20779,15 @@ snapshots:
 
   url-to-options@1.0.1: {}
 
+  url@0.11.4:
+    dependencies:
+      punycode: 1.4.1
+      qs: 6.17.2
+
+  use-sync-external-store@1.7.0(react@18.3.1):
+    dependencies:
+      react: 18.3.1
+
   use-sync-external-store@1.7.0(react@19.3.1):
     dependencies:
       react: 19.3.1
@@ -20668,6 +20823,11 @@ snapshots:
       assert-plus: 1.0.0
       core-util-is: 1.0.2
       extsprintf: 1.3.0
+
+  vfile-location@5.0.4:
+    dependencies:
+      '@types/unist': 3.0.3
+      vfile: 6.0.3
 
   vfile-message@4.0.4:
     dependencies:
@@ -20718,11 +20878,13 @@ snapshots:
 
   watchpack@2.8.1:
     dependencies:
-      graceful-fs: 4.2.11
+      graceful-fs: 4.2.12
 
   wav-encoder@1.3.0: {}
 
   web-audio-test-api@0.5.2: {}
+
+  web-namespaces@2.0.1: {}
 
   web-streams-polyfill@3.3.3: {}
 
@@ -20749,7 +20911,7 @@ snapshots:
       schema-utils: 4.8.7(webpack@5.114.0)
     optionalDependencies:
       webpack: 5.114.0(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(uglify-js@3.19.3)(webpack-cli@7.3.3)
-      ws: 8.21.0
+      ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate

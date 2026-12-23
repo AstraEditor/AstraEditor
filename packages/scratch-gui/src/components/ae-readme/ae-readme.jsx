@@ -4,7 +4,8 @@ import Modal from '../../containers/modal.jsx';
 import PropTypes from 'prop-types';
 import Box from '../box/box.jsx';
 import styles from './ae-readme.module.css';
-import ReactMarkdown from 'react-markdown/with-html';
+import ReactMarkdown from 'react-markdown';
+import rehypeRaw from 'rehype-raw';
 import { get } from '../../lib/settings.js';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { materialLight, materialDark } from 'react-syntax-highlighter/dist/esm/styles/prism';
@@ -116,18 +117,17 @@ const splitReadmeBlocks = (markdown) => {
 const renderMarkdownBlock = (text, escapeHtml, key) => (
   <ReactMarkdown
     key={key}
-    escapeHtml={escapeHtml}
-    renderers={{
-      code({ language, value }) {
+    rehypePlugins={escapeHtml ? [] : [rehypeRaw]}
+    components={{
+      pre({ children }) {
+        const codeProps = React.isValidElement(children) ? children.props : {};
+        const language = /language-(\w+)/.exec(codeProps.className || '')?.[1];
         if (!language) {
-          return (
-            <pre>
-              <code>{value}</code>
-            </pre>
-          );
+          return <pre>{children}</pre>;
         }
+        const value = String(codeProps.children ?? '').replace(/\n$/, '');
         // 必须得返回些啥，不然就爆炸了
-        if (!value)
+        if (!value) {
           return (
             <pre>
               <code
@@ -139,21 +139,17 @@ const renderMarkdownBlock = (text, escapeHtml, key) => (
               </code>
             </pre>
           );
+        }
 
         return (
           <SyntaxHighlighter style={editorTheme() == 'dark' ? materialDark : materialLight} language={language}>
-            {value.replace(/\n$/, '')}
+            {value}
           </SyntaxHighlighter>
         );
       },
-      link: (props) => (
-        <a href={props.href} target="_blank" rel="noreferrer noopener">
-          {props.children}
-        </a>
-      ),
-      linkReference: (props) => (
-        <a href={props.href} target="_blank" rel="noreferrer noopener">
-          {props.children}
+      a: ({ href, children }) => (
+        <a href={href} target="_blank" rel="noreferrer noopener">
+          {children}
         </a>
       )
     }}

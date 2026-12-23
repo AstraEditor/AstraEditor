@@ -1,8 +1,8 @@
 // Monaco used to get its workers from monaco-editor-webpack-plugin. Vite exposes
 // workers through ?worker imports, so register the same worker set explicitly.
-import EditorWorker from 'monaco-editor/esm/vs/editor/editor.worker?worker';
-import JsonWorker from 'monaco-editor/esm/vs/language/json/json.worker?worker';
-import TypescriptWorker from 'monaco-editor/esm/vs/language/typescript/ts.worker?worker';
+import EditorWorker from 'monaco-editor/editor/editor.worker?worker';
+import JsonWorker from 'monaco-editor/language/json/json.worker?worker';
+import TypescriptWorker from 'monaco-editor/language/typescript/ts.worker?worker';
 
 if (typeof self !== 'undefined') {
   self.MonacoEnvironment = {

@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { FormattedMessage, FormattedDate, FormattedTime, FormattedRelative } from 'react-intl';
+import { FormattedMessage, FormattedDate, FormattedTime, FormattedRelativeTime } from 'react-intl';
 import bindAll from 'lodash.bindall';
 import styles from './restore-point-modal.module.css';
 import { formatBytes } from '../../lib/tw-bytes-utils';
@@ -94,7 +94,10 @@ class RestorePoint extends React.Component {
           <div>
             {relativeTimeSupported() && (
               <span>
-                <FormattedRelative value={createdDate} />
+                <FormattedRelativeTime
+                  value={Math.round((createdDate.getTime() - Date.now()) / 1000)}
+                  updateIntervalInSeconds={60}
+                />
                 {' ('}
               </span>
             )}

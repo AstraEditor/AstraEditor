@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import React from 'react';
 import classNames from 'classnames';
 import bindAll from 'lodash.bindall';
-import ReactTooltip from 'react-tooltip';
+import { Tooltip } from 'react-tooltip';
 
 import styles from './action-menu.module.css';
 
@@ -17,14 +17,27 @@ class ActionMenu extends React.Component {
       'handleToggleOpenState',
       'handleTouchStart',
       'handleTouchOutside',
+      'hideTooltips',
       'setButtonRef',
-      'setContainerRef'
+      'setContainerRef',
+      'setTooltipRef'
     ]);
     this.state = {
       isOpen: false,
       forceHide: false
     };
     this.mainTooltipId = `tooltip-${Math.random()}`;
+    this.tooltips = {};
+  }
+  hideTooltips() {
+    Object.values(this.tooltips).forEach((tooltip) => tooltip.close());
+  }
+  setTooltipRef(id, tooltip) {
+    if (tooltip) {
+      this.tooltips[id] = tooltip;
+    } else {
+      delete this.tooltips[id];
+    }
   }
   componentDidMount() {
     // Touch start on the main button is caught to trigger open and not click
@@ -69,7 +82,7 @@ class ActionMenu extends React.Component {
   handleTouchOutside(e) {
     if (this.state.isOpen && !this.containerRef.contains(e.target)) {
       this.setState({ isOpen: false });
-      ReactTooltip.hide();
+      this.hideTooltips();
     }
   }
   clickDelayer(fn) {
@@ -78,7 +91,7 @@ class ActionMenu extends React.Component {
     // for now all this work is to ensure the menu closes BEFORE the
     // (possibly slow) action is started.
     return (event) => {
-      ReactTooltip.hide();
+      this.hideTooltips();
       if (fn) fn(event);
       // Blur the button so it does not keep focus after being clicked
       // This prevents keyboard events from triggering the button
@@ -117,18 +130,18 @@ class ActionMenu extends React.Component {
         <button
           aria-label={mainTitle}
           className={classNames(styles.button, styles.mainButton)}
-          data-for={this.mainTooltipId}
-          data-tip={mainTitle}
+          data-tooltip-content={mainTitle}
+          data-tooltip-id={this.mainTooltipId}
           ref={this.setButtonRef}
           onClick={this.clickDelayer(onClick)}
         >
           <img className={styles.mainIcon} draggable={false} src={mainImg} />
         </button>
-        <ReactTooltip
+        <Tooltip
           className={styles.tooltip}
-          effect="solid"
           id={this.mainTooltipId}
           place={tooltipPlace || 'left'}
+          ref={(tooltip) => this.setTooltipRef(this.mainTooltipId, tooltip)}
         />
         <div className={styles.moreButtonsOuter}>
           <div className={styles.moreButtons}>
@@ -144,8 +157,8 @@ class ActionMenu extends React.Component {
                       className={classNames(styles.button, styles.moreButton, {
                         [styles.comingSoon]: isComingSoon
                       })}
-                      data-for={tooltipId}
-                      data-tip={title}
+                      data-tooltip-content={title}
+                      data-tooltip-id={tooltipId}
                       onClick={hasFileInput ? handleClick : this.clickDelayer(handleClick)}
                     >
                       <img className={styles.moreIcon} draggable={false} src={img} />
@@ -160,13 +173,13 @@ class ActionMenu extends React.Component {
                         />
                       ) : null}
                     </button>
-                    <ReactTooltip
+                    <Tooltip
                       className={classNames(styles.tooltip, {
                         [styles.comingSoonTooltip]: isComingSoon
                       })}
-                      effect="solid"
                       id={tooltipId}
                       place={tooltipPlace || 'left'}
+                      ref={(tooltip) => this.setTooltipRef(tooltipId, tooltip)}
                     />
                   </div>
                 );

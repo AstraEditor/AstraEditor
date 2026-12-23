@@ -29,6 +29,19 @@ const meta = JSON.parse(process.env.EXTRA_META || '{}');
 
 const resolveFromGui = (id) => require.resolve(id, { paths: [rootDir] });
 
+const reactIntlCompatPath = path.resolve(rootDir, 'src/lib/react-intl-compat.jsx');
+
+// react-intl 12 移除了 injectIntl / intlShape，代码里还有大量旧用法，统一转到本地兼容层
+const reactIntlCompatPlugin = {
+  name: 'react-intl-compat',
+  enforce: 'pre',
+  resolveId(source, importer) {
+    if (source !== 'react-intl') return null;
+    if (importer && path.resolve(importer) === reactIntlCompatPath) return null;
+    return reactIntlCompatPath;
+  }
+};
+
 export default defineConfig(({ command }) => ({
   root: rootDir,
   // Relative paths preserve the old webpack `publicPath: root || ''` behavior
@@ -59,7 +72,8 @@ export default defineConfig(({ command }) => ({
       { find: /^react-dom$/, replacement: path.resolve(rootDir, 'node_modules/react-dom') },
       { find: /^path$/, replacement: resolveFromGui('path-browserify') },
       { find: /^process$/, replacement: resolveFromGui('process/browser') },
-      { find: /^buffer$/, replacement: resolveFromGui('buffer/') }
+      { find: /^buffer$/, replacement: resolveFromGui('buffer/') },
+      { find: /^url$/, replacement: resolveFromGui('url/') }
     ]
   },
   assetsInclude: ['**/*.hex'],
@@ -127,6 +141,7 @@ export default defineConfig(({ command }) => ({
   },
 
   plugins: [
+    reactIntlCompatPlugin,
     htmlPagesPlugin({ root, appName: APP_NAME, meta, rootDir }),
     assetQueriesPlugin(),
     umdToEsmPlugin(),
