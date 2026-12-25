@@ -127,6 +127,7 @@ const WorkspaceTabs = ({ sheets, activeSheetId, onSelect, onAdd, onRename, onDel
               tabIndex={0}
               aria-selected={isActive}
               data-workspace-tab={sheet.id}
+              style={{ zIndex: isActive || isRenaming ? sheets.length + 1 : sheets.length - index }}
               className={classNames(styles.tab, {
                 [styles.active]: isActive,
                 [styles.tabRenaming]: isRenaming
