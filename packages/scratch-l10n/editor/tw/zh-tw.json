@@ -81,5 +81,16 @@
   "tw.usernameModal.reset": "重設",
   "tw.usernameModal.title": "更改用戶名稱",
   "tw.viewFeaturedProjects": "瀏覽精選專案",
-  "tw.viewOnScratch": "在 Scratch 查看該作品"
+  "tw.viewOnScratch": "在 Scratch 查看該作品",
+  "tw.workspaceTabs.add": "新增工作區",
+  "tw.workspaceTabs.cancel": "取消",
+  "tw.workspaceTabs.defaultName": "工作區 {number}",
+  "tw.workspaceTabs.delete": "刪除",
+  "tw.workspaceTabs.deleteAll": "全部刪除",
+  "tw.workspaceTabs.deleteConfirmMessage": "工作區「{name}」裡還有腳本或註解。要合併到主頁面，還是全部刪除？",
+  "tw.workspaceTabs.deleteConfirmTitle": "刪除工作區",
+  "tw.workspaceTabs.mainSheetName": "主工作區",
+  "tw.workspaceTabs.mergeToMain": "合併到主頁面",
+  "tw.workspaceTabs.moveToSheetGroup": "移動到工作區",
+  "tw.workspaceTabs.rename": "重新命名"
 }

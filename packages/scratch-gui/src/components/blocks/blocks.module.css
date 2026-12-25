@@ -3,7 +3,9 @@
 @import '../../css/z-index.css';
 
 .blocks {
-  height: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
 }
 
 .drag-over:after {

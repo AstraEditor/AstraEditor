@@ -128,5 +128,16 @@
   "tw.usernameModal.title": "更改用户名",
   "tw.viewFeaturedProjects": "点击以查看特色作品。",
   "tw.viewOnScratch": "在 Scratch 网站上查看作品",
-  "tw.webglModal.description": "很抱歉，您的浏览器或电脑可能缺少 {webGlLink}。运行此网站需要此技术。请尝试更新浏览器和图形驱动程序或重启电脑。"
+  "tw.webglModal.description": "很抱歉，您的浏览器或电脑可能缺少 {webGlLink}。运行此网站需要此技术。请尝试更新浏览器和图形驱动程序或重启电脑。",
+  "tw.workspaceTabs.add": "新建工作区",
+  "tw.workspaceTabs.cancel": "取消",
+  "tw.workspaceTabs.defaultName": "工作区 {number}",
+  "tw.workspaceTabs.delete": "删除",
+  "tw.workspaceTabs.deleteAll": "全部删除",
+  "tw.workspaceTabs.deleteConfirmMessage": "工作区「{name}」里还有脚本或注释。要合并到主页面，还是全部删除？",
+  "tw.workspaceTabs.deleteConfirmTitle": "删除工作区",
+  "tw.workspaceTabs.mainSheetName": "主工作区",
+  "tw.workspaceTabs.mergeToMain": "合并到主页面",
+  "tw.workspaceTabs.moveToSheetGroup": "移动到工作区",
+  "tw.workspaceTabs.rename": "重命名"
 }

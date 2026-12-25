@@ -1,0 +1,198 @@
+@import '../../css/units.css';
+@import '../../css/colors.css';
+
+.tabs-bar {
+  position: relative;
+  /* 高于 blockly 画布/工具箱（40），低于扩展按钮（42） */
+  z-index: 41;
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+  height: 1.75rem;
+  background-color: $ui-primary;
+  border-top: 1px solid $ui-black-transparent;
+  color: $text-primary-transparent;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 0.75rem;
+  user-select: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex-shrink: 0;
+  max-width: 12rem;
+  padding: 0 0.75rem;
+  border: none;
+  border-right: 1px solid $ui-black-transparent;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tab-renaming {
+  max-width: none;
+}
+
+.tab:hover {
+  background-color: $ui-tertiary;
+}
+
+.tab.active {
+  background-color: $ui-secondary;
+  color: $looks-secondary;
+}
+
+.tab-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rename-wrap {
+  display: inline-grid;
+  align-items: center;
+}
+
+.rename-sizer,
+.rename-input {
+  grid-area: 1 / 1;
+  padding: 0 0.25rem;
+  font: inherit;
+}
+
+.rename-sizer {
+  min-width: 2.5rem;
+  visibility: hidden;
+  white-space: pre;
+}
+
+.rename-input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid $looks-secondary;
+  border-radius: 3px;
+  background-color: $ui-white;
+  color: $text-primary;
+  outline: none;
+}
+
+.add-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.75rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: $text-primary;
+  font: inherit;
+  font-size: 1.125rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.add-button:hover {
+  background-color: $ui-black-transparent;
+}
+
+.menu {
+  position: fixed;
+  z-index: 600;
+  min-width: 7rem;
+  padding: 0.25rem 0;
+  border: 1px solid $ui-black-transparent;
+  border-radius: 4px;
+  background-color: $ui-white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  color: $text-primary;
+  font-size: 0.75rem;
+}
+
+.menu-item {
+  display: block;
+  width: 100%;
+  padding: 0.375rem 0.75rem;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.menu-item:hover {
+  background-color: $ui-secondary;
+}
+
+.modal-content {
+  width: 26rem;
+  max-width: calc(100vw - 2rem);
+  margin-top: 50px;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem 2.25rem;
+  max-height: calc(100vh - 150px);
+  overflow: auto;
+  background-color: $ui-modal-background;
+  color: $ui-modal-foreground;
+}
+
+.confirm-text {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.confirm-button {
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid $ui-black-transparent;
+  border-radius: 0.25rem;
+  background-color: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.confirm-button:hover {
+  background-color: $ui-black-transparent;
+}
+
+.confirm-merge {
+  border-color: $looks-secondary;
+  background-color: $looks-secondary;
+  color: $ui-white;
+}
+
+.confirm-merge:hover {
+  background-color: $looks-secondary-dark;
+}
+
+.confirm-delete {
+  border-color: $red-primary;
+  background-color: $red-primary;
+  color: $ui-white;
+}
+
+.confirm-delete:hover {
+  background-color: $red-tertiary;
+}
