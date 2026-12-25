@@ -77,18 +77,18 @@ VM 侧不变：角色仍只有一份 `target.blocks`，所有脚本都在。
   - [x] `onWorkspaceUpdate` 拦截：按当前页过滤 + 未知归属回收 + 恢复该页视口
   - [x] 工作区变化监听：对齐当前页成员、挂右键「移动到工作区」二级菜单（`lib/context-submenu.js` 扩展 Blockly 菜单）
   - [x] 新增 / 切换 / 改名 / 删除（合并 / 全部删除）动作
-  - [x] 每页视口记忆、跨角色恢复上次页
+  - [x] 每页视口记忆、跨角色恢复上次页；`registerSheetBridge` 向插件暴露当前页与切页（`lib/workspace-sheets-bridge.js`）
 - [x] `src/components/workspace-tabs/workspace-tabs.jsx`
   - [x] 标签栏（切换、`+`、双击改名、右键菜单删除、横向滚动）
   - [x] 删除确认弹窗：取消 / 合并到主页面 / 全部删除（沿用已有 Modal 的 `modal-content`/`body` 结构与按钮样式）
-- [x] 样式与布局：`gui.module.css`、`blocks.module.css`、`workspace-tabs.module.css`
+- [x] 样式与布局：标签栏无底板、绝对定位浮在积木区底部（`left: 3.75rem` 紧贴扩展按钮右缘、`bottom: 0`、`z-index: 41` 盖在 Flyout 上方），仅标签与 `+` 自身有底色并接收点击，空白处可点穿到下方积木/Flyout；扩展按钮回到底部；`gui.module.css`、`blocks.module.css`、`workspace-tabs.module.css`
 - [x] 验证：无头浏览器交互 + 持久化 round-trip + 页面无报错（新增功能本身无报错；控制台仍有既有的 addon 报错）
 
 ## 已知问题与后续
 
 - 标签拖拽排序、拖脚本到标签上移动、Ctrl+PageUp/Down 快捷键、右键「复制工作区」未做
 - 协作 addon 的远端同步按整角色 workspace 处理，切页/归属变更未接入同步协议
-- bookmark addon 的书签坐标仍是按角色记，未按页区分
+- bookmark addon 的书签记录所属工作区（主工作区用固定 `main` 引用），跳转时先切页再恢复视口；工作区被删的旧书签不跳转
 - 读档后若 VM 重排了 block id，未知脚本会落到当前页（标准 sb3 读写会保留 id）
 - 加载项目时 VM 先发 workspaceUpdate 再发 PROJECT_LOADED：切页状态在 PROJECT_LOADED 里按新元数据重载
 - Blockly 事件异步派发：切页加载结束前要 `Events.fireNow_()`，否则旧页删除事件会同步给 VM 删掉积木

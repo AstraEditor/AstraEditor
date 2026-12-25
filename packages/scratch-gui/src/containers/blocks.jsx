@@ -7,6 +7,7 @@ import React from 'react';
 import { intlShape, injectIntl, defineMessages } from 'react-intl';
 import VMScratchBlocks from '../lib/blocks';
 import installContextSubmenuSupport from '../lib/context-submenu.js';
+import workspaceSheetsBridge from '../lib/workspace-sheets-bridge.js';
 import VM from 'scratch-vm';
 
 import log from '../lib/log.js';
@@ -96,6 +97,9 @@ const addFunctionListener = (object, property, callback) => {
 };
 
 const DroppableBlocks = DropAreaHOC([DragConstants.BACKPACK_CODE])(BlocksComponent);
+
+// 单工作区角色不持久化 sheet id，主工作区需用固定引用才能跨会话定位
+const MAIN_SHEET_REF = 'main';
 
 class Blocks extends React.Component {
   constructor(props) {
@@ -249,6 +253,7 @@ class Blocks extends React.Component {
 
     this.attachVM();
     this.persistedSheets = this.readPersistedSheets();
+    this.registerSheetBridge();
     this.props.vm.runtime.on('PROJECT_LOADED', this.handleProjectLoaded);
     this.workspace.addChangeListener(this.handleWorkspaceChanged);
     // Only update blocks/vm locale when visible to avoid sizing issues
@@ -329,6 +334,8 @@ class Blocks extends React.Component {
     }
     this.workspace.dispose();
     clearTimeout(this.toolboxUpdateTimeout);
+    workspaceSheetsBridge.getActiveSheetId = null;
+    workspaceSheetsBridge.selectSheet = null;
 
     // Clear the flyout blocks so that they can be recreated on mount.
     this.props.vm.clearFlyoutBlocks();
@@ -709,6 +716,23 @@ class Blocks extends React.Component {
     if (views) views.delete(sheetId);
   }
 
+  registerSheetBridge() {
+    workspaceSheetsBridge.getActiveSheetId = () => {
+      const target = this.props.vm.editingTarget;
+      if (!target) return null;
+      const state = this.ensureTargetSheets(target);
+      return state.activeSheetId === state.sheets[0].id ? MAIN_SHEET_REF : state.activeSheetId;
+    };
+    workspaceSheetsBridge.selectSheet = (sheetId) => {
+      const target = this.props.vm.editingTarget;
+      if (!target) return Promise.resolve(false);
+      const state = this.ensureTargetSheets(target);
+      const resolvedId = sheetId === MAIN_SHEET_REF ? state.sheets[0].id : sheetId;
+      if (!state.sheets.some((sheet) => sheet.id === resolvedId)) return Promise.resolve(false);
+      this.handleSelectSheet(resolvedId);
+      return new Promise((resolve) => requestAnimationFrame(() => resolve(true)));
+    };
+  }
   syncTabsState(state) {
     const sheets = state.sheets.map(({ id, name }) => ({ id, name }));
     const sameSheets =

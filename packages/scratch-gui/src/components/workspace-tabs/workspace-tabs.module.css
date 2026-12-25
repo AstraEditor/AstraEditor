@@ -2,24 +2,38 @@
 @import '../../css/colors.css';
 
 .tabs-bar {
-  position: relative;
+  position: absolute;
+  /* 左端贴扩展按钮右缘（工具箱分类栏 3.75rem 宽），盖在 Flyout 上方 */
+  left: 3.75rem;
+  right: 0;
+  bottom: 0;
   /* 高于 blockly 画布/工具箱（40），低于扩展按钮（42） */
   z-index: 41;
   display: flex;
   align-items: flex-end;
-  flex-shrink: 0;
   height: 1.5rem;
-  background-color: $ui-primary;
   color: $text-primary-transparent;
   font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size: 0.7rem;
   user-select: none;
+  /* 透明后空白处要能点到下方积木与 Flyout */
+  pointer-events: none;
   overflow-x: auto;
   overflow-y: hidden;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+}
+
+.tabs-bar::-webkit-scrollbar {
+  display: none;
+}
+
+[dir='rtl'] .tabs-bar {
+  left: 0;
+  right: 3.75rem;
 }
 
 .tab {
+  pointer-events: auto;
   position: relative;
   display: flex;
   align-items: center;
@@ -101,17 +115,19 @@
 }
 
 .add-button {
+  pointer-events: auto;
+  align-self: center;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  height: 80%;
+  height: 1.25rem;
   width: 1.25rem;
   margin-left: 0.25rem;
   padding: 0;
-  border: none;
-  border-radius: 0.75rem 0.75rem 0 0;
-  background: transparent;
+  border: 1px solid $ui-black-transparent;
+  border-radius: 50%;
+  background-color: $ui-tertiary;
   color: $text-primary;
   font: inherit;
   font-size: 0.95rem;
@@ -120,7 +136,12 @@
 }
 
 .add-button:hover {
-  background-color: $ui-tertiary;
+  background-color: $ui-primary;
+}
+
+[dir='rtl'] .add-button {
+  margin-left: 0;
+  margin-right: 0.25rem;
 }
 
 .menu {

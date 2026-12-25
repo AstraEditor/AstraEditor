@@ -1,5 +1,6 @@
 import icon from './bookmark.svg?recolor';
 import AddToBar from '../../tools/AddToBar/index.js';
+import workspaceSheetsBridge from '../../../lib/workspace-sheets-bridge.js';
 
 export default async ({ addon, msg, console }) => {
   const Blockly = await addon.tab.traps.getBlockly();
@@ -80,6 +81,7 @@ export default async ({ addon, msg, console }) => {
     const workspace = getWorkspace();
     const s = workspace.getMetrics();
     return {
+      sheetId: workspaceSheetsBridge.getActiveSheetId ? workspaceSheetsBridge.getActiveSheetId() : null,
       viewLeft: s.viewLeft,
       viewTop: s.viewTop,
       scale: workspace.scale,
@@ -108,6 +110,16 @@ export default async ({ addon, msg, console }) => {
       // Hide Blockly floating elements
       Blockly.hideChaff();
     });
+  };
+
+  const jumpToBookmark = async (state) => {
+    // 旧书签没有 sheetId，只在当前页恢复视口
+    if (state.sheetId) {
+      if (!workspaceSheetsBridge.selectSheet) return;
+      const sheetExists = await workspaceSheetsBridge.selectSheet(state.sheetId);
+      if (!sheetExists) return;
+    }
+    restoreWorkspaceState(state);
   };
 
   let sidebarContent = null;
@@ -191,7 +203,7 @@ export default async ({ addon, msg, console }) => {
           jumpButton.className = 'sa-bookmark-action-button';
           jumpButton.textContent = msg('jump');
           jumpButton.addEventListener('click', () => {
-            restoreWorkspaceState(bookmark.state);
+            jumpToBookmark(bookmark.state);
           });
 
           const deleteButton = document.createElement('button');
@@ -335,7 +347,7 @@ export default async ({ addon, msg, console }) => {
         jumpButton.className = 'sa-bookmark-action-button';
         jumpButton.textContent = msg('jump');
         jumpButton.addEventListener('click', () => {
-          restoreWorkspaceState(bookmark.state);
+          jumpToBookmark(bookmark.state);
           remove();
         });
 
