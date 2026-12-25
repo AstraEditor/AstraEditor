@@ -155,6 +155,7 @@ class Blocks extends React.Component {
     };
     this.sheetData = new Map();
     this.sheetViews = new Map();
+    this.targetKeys = new Map();
     this.persistedSheets = {};
     this.lastLoadedTargetId = null;
     this.lastLoadedSheetId = null;
@@ -433,12 +434,28 @@ class Blocks extends React.Component {
   }
 
   onTargetsUpdate() {
+    this.syncTargetKeys();
     if (this.props.vm.editingTarget && this.workspace.getFlyout()) {
       ['glide', 'move', 'set'].forEach((prefix) => {
         this.updateToolboxBlockValue(`${prefix}x`, Math.round(this.props.vm.editingTarget.x).toString());
         this.updateToolboxBlockValue(`${prefix}y`, Math.round(this.props.vm.editingTarget.y).toString());
       });
     }
+  }
+  // 改名不会触发工作区操作，需跟随 targetsUpdate 把已保存的旧名字 key 迁到新名字
+  syncTargetKeys() {
+    this.props.vm.runtime.targets.forEach((target) => {
+      if (!target.isOriginal) return;
+      const key = getTargetKey(target);
+      const previousKey = this.targetKeys.get(target.id);
+      if (previousKey && previousKey !== key) {
+        const saved = this.persistedSheets[previousKey];
+        if (saved && !this.persistedSheets[key]) this.persistedSheets[key] = saved;
+        delete this.persistedSheets[previousKey];
+        this.persistSheets();
+      }
+      this.targetKeys.set(target.id, key);
+    });
   }
   onWorkspaceMetricsChange() {
     const target = this.props.vm.editingTarget;
@@ -591,6 +608,7 @@ class Blocks extends React.Component {
   handleProjectLoaded() {
     this.sheetData.clear();
     this.sheetViews.clear();
+    this.targetKeys.clear();
     this.persistedSheets = this.readPersistedSheets();
     this.lastLoadedTargetId = null;
     this.lastLoadedSheetId = null;
