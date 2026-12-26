@@ -14,7 +14,9 @@ publicHoistPattern:
   - 'highlightjs*'
   - 'lowlight'
 allowBuilds:
+  '@parcel/watcher': true
   chromedriver: true
   core-js: true
   es5-ext: true
+  esbuild: true
   playwright-chromium: true
