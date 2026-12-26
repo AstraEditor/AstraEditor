@@ -2,131 +2,144 @@
   <img src="assets/logo.svg" alt="AstraEditor" width="50%"/>
 </p>
 
-[![](https://img.shields.io/badge/Modified%20from-TurboWarp-FF4C4C.svg)](https://github.com/TurboWarp)
-![Stars](https://img.shields.io/github/stars/AstraEditor/AstraEditor?style=social)
-![Forks](https://img.shields.io/github/forks/AstraEditor/AstraEditor?style=social)
-![Issues](https://img.shields.io/github/issues/AstraEditor/AstraEditor?color=0099ff)
+<p align="center">
+  <a href="https://github.com/AstraEditor/AstraEditor/stargazers"><img src="https://img.shields.io/github/stars/AstraEditor/AstraEditor?style=flat-square" alt="GitHub stars"></a>
+  <a href="https://github.com/AstraEditor/AstraEditor/forks"><img src="https://img.shields.io/github/forks/AstraEditor/AstraEditor?style=flat-square" alt="GitHub forks"></a>
+  <a href="https://github.com/AstraEditor/AstraEditor/issues"><img src="https://img.shields.io/github/issues/AstraEditor/AstraEditor?color=0099ff&style=flat-square" alt="GitHub issues"></a>
+  <a href="https://github.com/TurboWarp"><img src="https://img.shields.io/badge/Modified%20from-TurboWarp-FF4C4C.svg?style=flat-square" alt="Modified from TurboWarp"></a>
+</p>
 
-# Welcome to AstraEditor !
+<p align="center">
+  <a href="./README.md">English</a> · <a href="./README.zh-CN.md">简体中文</a>
+</p>
 
-### What is
+# AstraEditor
 
-**AstraEditor** is a mod of [TurboWarp](https://github.com/TurboWarp), it added more feature to make your coding speed _lightning fast_.
+**AstraEditor** is an open-source, [TurboWarp](https://github.com/TurboWarp)-based Scratch 3.0 editor, built to make block coding _lightning fast_. It adds Astra-exclusive features to the editor: an AI coding copilot, per-target workspace tabs, in-editor project READMEs, a dockable terminal, and dedicated productivity addons.
 
-### How to Use
+## Highlights
 
-You can access [Website](https://editors.astras.top) to use **AstraEditor**, you can also download Desktop in there
+### Astra-exclusive features
 
-## Features
+- **Astra Copilot** — A Scratch agent built into the editor. It can inspect, explain, debug, and edit scripts through approval cards. Plan mode is read-only; Build mode can apply changes. It talks to any OpenAI-compatible endpoint and edits blocks through **Scrathon**, a strict, Python-like block DSL with lossless bidirectional conversion (blocks ⇄ code) and block-level in-place patching.
+- **Workspace tabs** — Every sprite and the stage can have multiple workspace pages, switched through tabs under the block canvas. Scripts keep running when you switch pages, pages can be renamed or deleted, and top-level scripts can be moved or pasted across pages. Metadata is stored in `metadata.custom.workspaceSheets`, so vanilla Scratch still opens every script.
+- **Project README** — Add a Markdown README to your project right in the editor (comments starting with `#README`). It supports headings, code highlighting, alert blocks, and can be shown automatically when the project opens.
 
-### README
+### Astra Addons
 
-You can add a README to your project by right-clicking and selecting **Add README**.
+Addons built specifically for AstraEditor, managed on the Addons settings page:
 
-```markdown
-# Welcome to AstraEditor!
+- **Astra Copilot** — AI Scratch agent with Plan/Build modes, Scrathon editing, approval cards, and context management.
+- **Terminal** — dockable command terminal for project inspection and debugging.
+- **Simple Project Analyzer (SPA)** — Dr. Scratch scoring, block distribution, and sprite/script statistics.
+- **To-Do** — project task list.
+- **Bookmarks** — anchor points on the workspace for instant navigation.
+- **Collaborative editing** — real-time collaborative project editing.
 
-Thank you for using AstraEditor!
-Give my a Star if you like it! :)
-```
+### Editor experience
 
-### Addons
+- **VSCode-style layout** option (enabled by default), sidebar and bottom panels, and customizable interface themes.
+- **Modern stack**: React 18, Redux, Monaco, and Vite.
 
-- **Todo** - Keep track of tasks in your project
-- **Bookmarks** - Bookmark blocks for quick navigation
-- **Simple Project Analyzer** - Analyze your project's performance and complexity
-
-## Develop
+## Development
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org) >= 18
-- [pnpm](https://pnpm.io) >= 11.12.0
+- [Node.js](https://nodejs.org) >= 18 (Node 22 is used in CI)
+- [pnpm](https://pnpm.io) >= 11.12 (`packageManager` is pinned to `pnpm@11.17.0`)
+- Git
 
 ### Setup
 
 ```bash
 git clone --depth 1 https://github.com/AstraEditor/AstraEditor.git
 cd AstraEditor
+corepack enable pnpm   # optional, enables the pinned pnpm version
 pnpm install
+pnpm fetch             # once: fetch external assets and generate their modules
 ```
 
-### Build
+> Dependency build scripts are allowlisted explicitly in `pnpm-workspace.yaml` (`allowBuilds`). If pnpm reports `ERR_PNPM_IGNORED_BUILDS` after adding or upgrading a dependency, update that list accordingly.
 
-The GUI is bundled with Vite. It consumes the workspace packages' browser source entries directly, so the old webpack dependency build order is no longer required.
+### Common Commands
+
+| Command                               | What it does                                                                                  |
+| ------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `pnpm start`                          | Start the Vite dev server at [http://localhost:8601](http://localhost:8601)                   |
+| `pnpm build`                          | Production build to `packages/scratch-gui/build` (alias of `pnpm --filter scratch-gui build`) |
+| `pnpm --filter scratch-gui build:lib` | Optional library build to `packages/scratch-gui/dist`                                         |
+| `pnpm fetch`                          | Run `scratch-gui`'s `prepublish` script: download external assets and generate modules        |
+| `pnpm format::check`                  | Check formatting with Prettier                                                                |
+| `pnpm format::fix`                    | Auto-fix formatting with Prettier                                                             |
+| `pnpm clean`                          | Remove `dist`, `build`, and `node_modules` in every package (reinstall afterwards)            |
+
+Useful environment variables for the GUI build/dev server:
+
+- `PORT` — dev server port (default `8601`)
+- `ROOT` — deploy sub-path, must end with `/` (defaults to a relative base in production builds)
+
+### Lint and Tests
 
 ```bash
-pnpm install
-pnpm run fetch         # once: fetch the micro:bit firmware and generate its URL module
-pnpm build             # alias for pnpm --filter scratch-gui build
+# GUI lint and unit tests
+pnpm --filter scratch-gui test:lint
+pnpm --filter scratch-gui test:unit
+
+# Full GUI test suite: lint + unit tests + build + integration tests
+pnpm --filter scratch-gui test
+
+# Per-package lint / tests
+pnpm --filter scratch-vm lint
+pnpm --filter scratch-vm test
+pnpm --filter scratch-audio lint
 ```
 
-The deployable site is written to `packages/scratch-gui/build`. The optional library build (`pnpm --filter scratch-gui build:lib`) is written to `packages/scratch-gui/dist`.
+### Deployment
 
-### Development
-
-```bash
-# Start the GUI dev server (with hot reload)
-pnpm start
-```
-
-Visit `http://localhost:8601` in your browser.
-
-### Format
-
-```bash
-# Check formatting
-pnpm format::check
-
-# Auto-fix formatting
-pnpm format::fix
-```
-
-### Fetch external assets
-
-```bash
-pnpm fetch
-```
-
-### Clean
-
-```bash
-pnpm clean
-```
+- `.github/workflows/deploy.yml` is a manually triggered workflow. Choose `snapshot` or `release` as the target; it installs dependencies, builds the GUI, and pushes `packages/scratch-gui/build` to the `AstraEditor/astraeditor.github.io` repository.
+- `scripts/edgeone-build.sh` prepares an EdgeOne build environment (JDK 17 + `pnpm fetch && pnpm build`).
 
 ### Project Structure
 
 ```
 AstraEditor/
 ├── packages/
-│   ├── scratch-gui/       # The main editor application (React)
-│   ├── scratch-vm/        # Virtual Machine - runs Scratch projects
-│   ├── scratch-blocks/    # Block-based code editor (fork of Blockly)
-│   ├── scratch-render/    # WebGL rendering engine
-│   ├── scratch-paint/     # Paint/costume editor
-│   ├── scratch-audio/     # Audio engine
-│   └── scratch-l10n/      # Localization / translations
-├── pnpm-workspace.yaml    # Workspace config
-├── .eslintrc.js           # ESLint config (extends eslint-config-scratch)
-└── .prettierrc            # Prettier config
+│   ├── scratch-gui/         # Editor app (React 18 + Vite)
+│   │   ├── src/addons/      # Addon system, bundled addons and translations
+│   │   ├── src/components/  # UI components (workspace tabs, README, themes, ...)
+│   │   ├── docs/            # Design docs, e.g. workspace-tabs.md
+│   │   └── scripts/         # Vite plugins, asset prefetch, build helpers
+│   ├── scratch-vm/          # Virtual machine
+│   ├── scratch-blocks/      # Blockly-based block editor
+│   ├── scratch-render/      # WebGL renderer
+│   ├── scratch-paint/       # Costume editor
+│   ├── scratch-audio/       # Audio engine
+│   └── scratch-l10n/        # Localization
+├── scripts/                 # Deployment / CI helper scripts
+├── .github/workflows/       # Build and deploy workflows
+├── pnpm-workspace.yaml      # pnpm workspace and build-script allowlist
+└── package.json             # Root scripts and dev tooling
 ```
 
-All packages within `packages/` are linked via `workspace:*` — changes in one package are immediately available to dependents after rebuild.
+## Contributing
 
-### Lint
+Issues and pull requests are welcome. Before submitting a PR:
 
-```bash
-# Check all packages
-pnpm -r run lint
+- Follow the code style in [`AGENTS.md`](./AGENTS.md).
+- Keep changes focused and run the relevant lint, unit tests, and `pnpm format::check`.
 
-# Or check a specific package
-pnpm --filter scratch-vm run lint
-pnpm --filter scratch-gui run test:lint
+## Donate
 
-# Auto-fix
-pnpm -r run lint -- --fix
-```
+AstraEditor is free and open-source software. If you like it, you can support development via [Afdian](https://afdian.com/a/cyberneko).
+
+You can also donate to the [Scratch Foundation](https://www.scratchfoundation.org/donate) — they need these donations more than I do.
 
 ## License
 
-This project is a mod of [TurboWarp](https://github.com/TurboWarp). See individual package licenses for details.
+AstraEditor's modifications to TurboWarp are licensed under the GNU General Public License v3.0. See individual package licenses for details:
+
+- `scratch-gui`, `scratch-blocks`, `scratch-paint`: GPL-3.0
+- `scratch-vm`, `scratch-render`: MPL-2.0
+- `scratch-audio`, `scratch-l10n`: BSD-3-Clause
+
+AstraEditor is based on [TurboWarp](https://github.com/TurboWarp) and [Scratch](https://github.com/scratchfoundation/scratch-gui), and retains their original licenses and trademarks in each package.
