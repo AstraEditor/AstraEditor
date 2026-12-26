@@ -89,7 +89,7 @@ VM 侧不变：角色仍只有一份 `target.blocks`，所有脚本都在。
 - 标签拖拽排序、拖脚本到标签上移动、Ctrl+PageUp/Down 快捷键、右键「复制工作区」未做
 - 协作 addon 的远端同步按整角色 workspace 处理，切页/归属变更未接入同步协议
 - bookmark addon 的书签记录所属工作区（主工作区用固定 `main` 引用），跳转时先切页再恢复视口；工作区被删的旧书签不跳转
-- 读档后若 VM 重排了 block id，未知脚本会落到当前页（标准 sb3 读写会保留 id）
+- SB3 压缩会重排 block/comment id：`sb3.js` 序列化后用压缩映射同步改写 `custom.workspaceSheets` 成员 id（`tw-compress-sb3` 返回 old→new 映射）；修复前保存的旧项目成员 id 已错位，无法恢复分页归属（脚本都还在，会落到当前页）
 - 加载项目时 VM 先发 workspaceUpdate 再发 PROJECT_LOADED：切页状态在 PROJECT_LOADED 里按新元数据重载
 - Blockly 事件异步派发：切页加载结束前要 `Events.fireNow_()`，否则旧页删除事件会同步给 VM 删掉积木
 - 排障顺手修复：`scratch-vm` 适配器改用 htmlparser2 v12 的 `parseDocument`（旧 `parseDOM` 已移除）

@@ -682,6 +682,22 @@ const serializeMonitors = function (monitors, runtime, extensions) {
   );
 };
 
+// 压缩会重排 block/comment id，工作区归属表要按同一映射改写
+const remapWorkspaceSheets = (custom, idMap) => {
+  const remapIds = (ids) => (Array.isArray(ids) ? ids.map((id) => idMap.get(id) || id) : ids);
+  const remapTable = (table) =>
+    table ? Object.fromEntries(Object.entries(table).map(([sheetId, ids]) => [sheetId, remapIds(ids)])) : table;
+  const workspaceSheets = {};
+  for (const [targetKey, state] of Object.entries(custom.workspaceSheets)) {
+    workspaceSheets[targetKey] = {
+      ...state,
+      blocks: remapTable(state.blocks),
+      comments: remapTable(state.comments)
+    };
+  }
+  return { ...custom, workspaceSheets };
+};
+
 /**
  * Serializes the specified VM runtime.
  * @param {!Runtime} runtime VM runtime instance to be serialized.
@@ -786,7 +802,10 @@ const serialize = function (runtime, targetId, { allowOptimization = true } = {}
   obj.meta = meta;
 
   if (allowOptimization) {
-    compress(obj);
+    const compressedIds = compress(obj);
+    if (obj.custom && obj.custom.workspaceSheets) {
+      obj.custom = remapWorkspaceSheets(obj.custom, compressedIds);
+    }
   }
 
   return obj;

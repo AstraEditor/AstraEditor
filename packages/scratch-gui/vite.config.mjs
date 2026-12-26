@@ -81,6 +81,7 @@ export default defineConfig(({ command }) => ({
   optimizeDeps: {
     // Workspace packages are still CommonJS and are linked by pnpm. Pre-bundle
     // them explicitly so dev mode gets the same CJS interop as the build.
+    // Edits inside linked workspace sources do not invalidate Vite's dep cache by themselves.
     include: [
       'scratch-vm',
       'scratch-render',

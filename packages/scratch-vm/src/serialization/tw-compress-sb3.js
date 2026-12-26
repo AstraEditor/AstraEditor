@@ -155,6 +155,8 @@ const compress = (projectData) => {
     target.blocks = newBlocks;
     target.comments = newComments;
   }
+
+  return pool.generatedIds;
 };
 
 module.exports = compress;
