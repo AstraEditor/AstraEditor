@@ -49,6 +49,7 @@ VM 侧不变：角色仍只有一份 `target.blocks`，所有脚本都在。
 
 - 只有用到多工作区（多页、改过主页面名）才写入元数据；未使用时不污染项目
 - VM 每次 `emitWorkspaceUpdate` 发整角色 XML：加载 Blockly 前按当前页过滤顶层 `<block>` / `<comment>`，`<variables>` 全量保留
+- 切页/增删改名/移动脚本走 `loadActiveSheetWorkspace`：直接从 VM 按当前页顶层 id 用 `blockToXML` 拼当前页 XML，不触发整角色 `emitWorkspaceUpdate`；未知顶层块/注释按顶层 id 归入当前页
 - XML 中已被其他页认领的 block id 不会重复归属；未知顶层 id 自动归当前页（外部脚本/Copilot 直接写 VM 的情况）
 - 当前页成员跟随 workspace 顶层块与顶层注释实时对齐（切页/加载期间屏蔽对齐）
 

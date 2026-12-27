@@ -164,7 +164,6 @@ class Blocks extends React.Component {
     this.lastLoadedTargetId = null;
     this.lastLoadedSheetId = null;
     this.isLoadingSheet = false;
-    this.reloadingForSheet = false;
     this.onTargetsUpdate = debounce(this.onTargetsUpdate, 100);
     this.toolboxUpdateQueue = [];
   }
@@ -527,11 +526,9 @@ class Blocks extends React.Component {
   }
   onWorkspaceUpdate(data) {
     // When we change sprites, update the toolbox to have the new sprite's blocks
-    if (!this.reloadingForSheet) {
-      const toolboxXML = this.getToolboxXML();
-      if (toolboxXML) {
-        this.props.updateToolboxState(toolboxXML);
-      }
+    const toolboxXML = this.getToolboxXML();
+    if (toolboxXML) {
+      this.props.updateToolboxState(toolboxXML);
     }
 
     const vm = this.props.vm;
@@ -550,6 +547,70 @@ class Blocks extends React.Component {
     const dom = this.ScratchBlocks.Xml.textToDom(data.xml);
     this.assignUnknownContent(dom, state);
     filterWorkspaceDom(dom, state.blocks[state.activeSheetId], state.comments[state.activeSheetId]);
+
+    this.loadWorkspaceDom(dom, target, state);
+  }
+
+  // 切页只从 VM 按当前页顶层 id 序列化，绕过整角色 workspaceUpdate
+  loadActiveSheetWorkspace() {
+    const target = this.props.vm.editingTarget;
+    if (!target) return;
+    const state = this.ensureTargetSheets(target);
+    if (this.adoptUnknownTopLevel(target, state)) {
+      this.persistSheets();
+    }
+    const dom = this.buildSheetDom(target, state);
+    this.loadWorkspaceDom(dom, target, state);
+  }
+
+  buildSheetDom(target, state) {
+    const blockIds = state.blocks[state.activeSheetId];
+    const commentIds = state.comments[state.activeSheetId];
+    const stageVariables = this.props.vm.runtime.getTargetForStage().variables;
+    const localVariables = target.isStage ? {} : target.variables;
+    const variablesXml = Object.keys(stageVariables)
+      .map((id) => stageVariables[id].toXML())
+      .concat(Object.keys(localVariables).map((id) => localVariables[id].toXML(true)))
+      .join('');
+    const commentsXml = Object.keys(target.comments)
+      .filter((id) => target.comments[id].blockId === null && commentIds.has(id))
+      .map((id) => target.comments[id].toXML())
+      .join('');
+    const blocksXml = target.blocks._scripts
+      .filter((id) => target.blocks._blocks[id] && blockIds.has(id))
+      .map((id) => target.blocks.blockToXML(id, target.comments))
+      .join('');
+    return this.ScratchBlocks.Xml.textToDom(
+      `<xml xmlns="http://www.w3.org/1999/xhtml"><variables>${variablesXml}</variables>${commentsXml}${blocksXml}</xml>`
+    );
+  }
+
+  adoptUnknownTopLevel(target, state) {
+    const knownBlocks = new Set();
+    const knownComments = new Set();
+    state.sheets.forEach(({ id }) => {
+      state.blocks[id].forEach((blockId) => knownBlocks.add(blockId));
+      state.comments[id].forEach((commentId) => knownComments.add(commentId));
+    });
+    let changed = false;
+    target.blocks._scripts.forEach((blockId) => {
+      if (target.blocks._blocks[blockId] && !knownBlocks.has(blockId)) {
+        state.blocks[state.activeSheetId].add(blockId);
+        changed = true;
+      }
+    });
+    Object.keys(target.comments).forEach((commentId) => {
+      const comment = target.comments[commentId];
+      if (comment.blockId === null && !knownComments.has(commentId)) {
+        state.comments[state.activeSheetId].add(commentId);
+        changed = true;
+      }
+    });
+    return changed;
+  }
+
+  loadWorkspaceDom(dom, target, state) {
+    const vm = this.props.vm;
 
     // emit耗时过长，因此进行抑制 #8
     target.blocks.suppressProjectChanged();
@@ -627,7 +688,7 @@ class Blocks extends React.Component {
     // 加载项目时 VM 先发 workspaceUpdate 再发 PROJECT_LOADED，这次按新元数据重新加载
     const state = this.ensureTargetSheets(target);
     this.syncTabsState(state);
-    this.reloadWorkspaceForActiveSheet();
+    this.loadActiveSheetWorkspace();
   }
 
   getDefaultSheetName(number) {
@@ -839,16 +900,7 @@ class Blocks extends React.Component {
     state.sheets.forEach(({ id }) => state.blocks[id].delete(blockId));
     state.blocks[sheetId].add(blockId);
     this.persistSheets();
-    this.reloadWorkspaceForActiveSheet();
-  }
-
-  reloadWorkspaceForActiveSheet() {
-    this.reloadingForSheet = true;
-    try {
-      this.props.vm.emitWorkspaceUpdate();
-    } finally {
-      this.reloadingForSheet = false;
-    }
+    this.loadActiveSheetWorkspace();
   }
 
   nextSheetName(state) {
@@ -869,7 +921,7 @@ class Blocks extends React.Component {
     this.setSheetView(target.id, sheetId, { scrollX: 0, scrollY: 0, scale: this.workspace.scale });
     state.activeSheetId = sheetId;
     this.persistSheets();
-    this.reloadWorkspaceForActiveSheet();
+    this.loadActiveSheetWorkspace();
   }
 
   handleSelectSheet(sheetId) {
@@ -880,7 +932,7 @@ class Blocks extends React.Component {
     this.saveCurrentSheetView();
     state.activeSheetId = sheetId;
     this.persistSheets();
-    this.reloadWorkspaceForActiveSheet();
+    this.loadActiveSheetWorkspace();
   }
 
   handleRenameSheet(sheetId, name) {
@@ -946,7 +998,7 @@ class Blocks extends React.Component {
     }
     this.persistSheets();
     if (wasActive || (mode === 'merge' && state.activeSheetId === mainSheetId)) {
-      this.reloadWorkspaceForActiveSheet();
+      this.loadActiveSheetWorkspace();
     } else {
       this.syncTabsState(state);
     }
