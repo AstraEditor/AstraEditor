@@ -89,6 +89,7 @@
   "tw.workspaceTabs.deleteAll": "全部刪除",
   "tw.workspaceTabs.deleteConfirmMessage": "工作區「{name}」裡還有腳本或註解。要合併到主頁面，還是全部刪除？",
   "tw.workspaceTabs.deleteConfirmTitle": "刪除工作區",
+  "tw.workspaceTabs.loading": "載入中……",
   "tw.workspaceTabs.mainSheetName": "主工作區",
   "tw.workspaceTabs.mergeToMain": "合併到主頁面",
   "tw.workspaceTabs.moveToSheetGroup": "移動到工作區",

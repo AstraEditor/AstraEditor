@@ -52,6 +52,8 @@ VM 侧不变：角色仍只有一份 `target.blocks`，所有脚本都在。
 - 切页/增删改名/移动脚本走 `loadActiveSheetWorkspace`：直接从 VM 按当前页顶层 id 用 `blockToXML` 拼当前页 XML，不触发整角色 `emitWorkspaceUpdate`；未知顶层块/注释按顶层 id 归入当前页
 - XML 中已被其他页认领的 block id 不会重复归属；未知顶层 id 自动归当前页（外部脚本/Copilot 直接写 VM 的情况）
 - 当前页成员跟随 workspace 顶层块与顶层注释实时对齐（切页/加载期间屏蔽对齐）
+- 切标签的重载延后两帧执行（先让标签高亮画出来），等待期间锁住对齐、连续切换只加载最后页面、画布上盖一层「加载中」遮罩；同帧内切回仍显示的页直接取消重载
+- 切页只换视图，不触发 `PROJECT_CHANGED`；只有真正改 VM（删页内容、合并等）时才标记项目已修改
 
 ## 验收清单
 
@@ -92,5 +94,6 @@ VM 侧不变：角色仍只有一份 `target.blocks`，所有脚本都在。
 - bookmark addon 的书签记录所属工作区（主工作区用固定 `main` 引用），跳转时先切页再恢复视口；工作区被删的旧书签不跳转
 - SB3 压缩会重排 block/comment id：`sb3.js` 序列化后用压缩映射同步改写 `custom.workspaceSheets` 成员 id（`tw-compress-sb3` 返回 old→new 映射）；修复前保存的旧项目成员 id 已错位，无法恢复分页归属（脚本都还在，会落到当前页）
 - 加载项目时 VM 先发 workspaceUpdate 再发 PROJECT_LOADED：切页状态在 PROJECT_LOADED 里按新元数据重载
+- 切页耗时仍由旧页销毁 + 新页重建决定（同步主线程），大页切换仍会顿；后续候选：页 XML 缓存、分帧重建、变量表复用或每页独立 workspace
 - Blockly 事件异步派发：切页加载结束前要 `Events.fireNow_()`，否则旧页删除事件会同步给 VM 删掉积木
 - 排障顺手修复：`scratch-vm` 适配器改用 htmlparser2 v12 的 `parseDocument`（旧 `parseDOM` 已移除）

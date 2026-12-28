@@ -155,7 +155,8 @@ class Blocks extends React.Component {
     this.state = {
       prompt: null,
       sheets: [],
-      activeSheetId: null
+      activeSheetId: null,
+      sheetLoading: false
     };
     this.sheetData = new Map();
     this.sheetViews = new Map();
@@ -164,6 +165,8 @@ class Blocks extends React.Component {
     this.lastLoadedTargetId = null;
     this.lastLoadedSheetId = null;
     this.isLoadingSheet = false;
+    this.sheetLoadPromise = null;
+    this.sheetLoadToken = 0;
     this.onTargetsUpdate = debounce(this.onTargetsUpdate, 100);
     this.toolboxUpdateQueue = [];
   }
@@ -280,7 +283,8 @@ class Blocks extends React.Component {
       this.props.stageSize !== nextProps.stageSize ||
       this.props.customStageSize !== nextProps.customStageSize ||
       this.state.sheets !== nextState.sheets ||
-      this.state.activeSheetId !== nextState.activeSheetId
+      this.state.activeSheetId !== nextState.activeSheetId ||
+      this.state.sheetLoading !== nextState.sheetLoading
     );
   }
   componentDidUpdate(prevProps) {
@@ -325,6 +329,8 @@ class Blocks extends React.Component {
   componentWillUnmount() {
     this.detachVM();
     this.unmounted = true;
+    this.sheetLoadToken += 1;
+    this.sheetLoadPromise = null;
     if (this.props.vm.runtime) {
       this.props.vm.runtime.off('PROJECT_LOADED', this.handleProjectLoaded);
     }
@@ -560,7 +566,35 @@ class Blocks extends React.Component {
       this.persistSheets();
     }
     const dom = this.buildSheetDom(target, state);
-    this.loadWorkspaceDom(dom, target, state);
+    this.loadWorkspaceDom(dom, target, state, false);
+  }
+
+  cancelScheduledSheetLoad() {
+    this.sheetLoadToken += 1;
+    this.sheetLoadPromise = null;
+  }
+
+  scheduleSheetLoad() {
+    if (this.sheetLoadPromise) return this.sheetLoadPromise;
+    this.isLoadingSheet = true;
+    this.setState({ sheetLoading: true });
+    const token = this.sheetLoadToken;
+    this.sheetLoadPromise = new Promise((resolve) => {
+      // 先画出标签高亮，再重载画布，避免点击后整段同步重建把首帧也拖住
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (this.unmounted || token !== this.sheetLoadToken) {
+            resolve(false);
+            return;
+          }
+          this.sheetLoadPromise = null;
+          this.isLoadingSheet = false;
+          this.loadActiveSheetWorkspace();
+          resolve(true);
+        });
+      });
+    });
+    return this.sheetLoadPromise;
   }
 
   buildSheetDom(target, state) {
@@ -572,12 +606,18 @@ class Blocks extends React.Component {
       .map((id) => stageVariables[id].toXML())
       .concat(Object.keys(localVariables).map((id) => localVariables[id].toXML(true)))
       .join('');
-    const commentsXml = Object.keys(target.comments)
-      .filter((id) => target.comments[id].blockId === null && commentIds.has(id))
+    const commentsXml = Array.from(commentIds)
+      .filter((id) => {
+        const comment = target.comments[id];
+        return comment && comment.blockId === null;
+      })
       .map((id) => target.comments[id].toXML())
       .join('');
-    const blocksXml = target.blocks._scripts
-      .filter((id) => target.blocks._blocks[id] && blockIds.has(id))
+    const blocksXml = Array.from(blockIds)
+      .filter((id) => {
+        const block = target.blocks._blocks[id];
+        return block && block.topLevel;
+      })
       .map((id) => target.blocks.blockToXML(id, target.comments))
       .join('');
     return this.ScratchBlocks.Xml.textToDom(
@@ -586,18 +626,43 @@ class Blocks extends React.Component {
   }
 
   adoptUnknownTopLevel(target, state) {
-    const knownBlocks = new Set();
-    const knownComments = new Set();
+    let knownBlockCount = 0;
     state.sheets.forEach(({ id }) => {
-      state.blocks[id].forEach((blockId) => knownBlocks.add(blockId));
-      state.comments[id].forEach((commentId) => knownComments.add(commentId));
+      knownBlockCount += state.blocks[id].size;
     });
     let changed = false;
-    target.blocks._scripts.forEach((blockId) => {
-      if (target.blocks._blocks[blockId] && !knownBlocks.has(blockId)) {
-        state.blocks[state.activeSheetId].add(blockId);
-        changed = true;
-      }
+    // 常见情况下所有顶层块都已归属，按成员总数 O(1) 跳过全量扫描
+    if (knownBlockCount !== target.blocks._scripts.length) {
+      const knownBlocks = new Set();
+      state.sheets.forEach(({ id }) => {
+        state.blocks[id].forEach((blockId) => {
+          const block = target.blocks._blocks[blockId];
+          if (block && block.topLevel) {
+            knownBlocks.add(blockId);
+          } else {
+            state.blocks[id].delete(blockId);
+            changed = true;
+          }
+        });
+      });
+      target.blocks._scripts.forEach((blockId) => {
+        if (!knownBlocks.has(blockId)) {
+          state.blocks[state.activeSheetId].add(blockId);
+          changed = true;
+        }
+      });
+    }
+    const knownComments = new Set();
+    state.sheets.forEach(({ id }) => {
+      state.comments[id].forEach((commentId) => {
+        const comment = target.comments[commentId];
+        if (comment && comment.blockId === null) {
+          knownComments.add(commentId);
+        } else {
+          state.comments[id].delete(commentId);
+          changed = true;
+        }
+      });
     });
     Object.keys(target.comments).forEach((commentId) => {
       const comment = target.comments[commentId];
@@ -609,11 +674,13 @@ class Blocks extends React.Component {
     return changed;
   }
 
-  loadWorkspaceDom(dom, target, state) {
+  loadWorkspaceDom(dom, target, state, emitProjectChanged = true) {
     const vm = this.props.vm;
+    this.sheetLoadToken += 1;
+    this.sheetLoadPromise = null;
 
     // emit耗时过长，因此进行抑制 #8
-    target.blocks.suppressProjectChanged();
+    if (emitProjectChanged) target.blocks.suppressProjectChanged();
 
     // Remove and reattach the workspace listener (but allow flyout events)
     this.workspace.removeChangeListener(vm.blockListener);
@@ -653,7 +720,7 @@ class Blocks extends React.Component {
     }
 
     this.workspace.addChangeListener(vm.blockListener);
-    target.blocks.resumeProjectChanged();
+    if (emitProjectChanged) target.blocks.resumeProjectChanged();
 
     this.lastLoadedTargetId = target.id;
     this.lastLoadedSheetId = state.activeSheetId;
@@ -665,6 +732,7 @@ class Blocks extends React.Component {
     this.workspace.clearUndo();
     this.applyMoveMenuToBlocks();
     this.syncTabsState(state);
+    this.setState({ sheetLoading: false });
   }
 
   readPersistedSheets() {
@@ -790,16 +858,15 @@ class Blocks extends React.Component {
       const state = this.ensureTargetSheets(target);
       const resolvedId = sheetId === MAIN_SHEET_REF ? state.sheets[0].id : sheetId;
       if (!state.sheets.some((sheet) => sheet.id === resolvedId)) return Promise.resolve(false);
-      this.handleSelectSheet(resolvedId);
-      return new Promise((resolve) => requestAnimationFrame(() => resolve(true)));
+      return this.handleSelectSheet(resolvedId);
     };
   }
-  syncTabsState(state) {
+  syncTabsState(state, force = false) {
     const sheets = state.sheets.map(({ id, name }) => ({ id, name }));
     const sameSheets =
       this.state.sheets.length === sheets.length &&
       this.state.sheets.every((sheet, index) => sheet.id === sheets[index].id && sheet.name === sheets[index].name);
-    if (sameSheets && this.state.activeSheetId === state.activeSheetId) return;
+    if (!force && sameSheets && this.state.activeSheetId === state.activeSheetId) return;
     this.setState({ sheets, activeSheetId: state.activeSheetId });
   }
 
@@ -823,8 +890,9 @@ class Blocks extends React.Component {
     });
   }
 
-  handleWorkspaceChanged() {
+  handleWorkspaceChanged(event) {
     if (this.isLoadingSheet || !this.workspace) return;
+    if (event && event.type === this.ScratchBlocks.Events.UI) return;
     const vm = this.props.vm;
     const target = vm && vm.editingTarget;
     if (!target) return;
@@ -850,8 +918,10 @@ class Blocks extends React.Component {
         if (state.comments[id].delete(commentId)) changed = true;
       });
     });
-    if (changed) this.persistSheets();
-    this.applyMoveMenuToBlocks();
+    if (changed) {
+      this.persistSheets();
+      this.applyMoveMenuToBlocks();
+    }
   }
 
   applyMoveMenuToBlocks() {
@@ -921,18 +991,30 @@ class Blocks extends React.Component {
     this.setSheetView(target.id, sheetId, { scrollX: 0, scrollY: 0, scale: this.workspace.scale });
     state.activeSheetId = sheetId;
     this.persistSheets();
-    this.loadActiveSheetWorkspace();
+    this.syncTabsState(state);
+    this.scheduleSheetLoad();
   }
 
   handleSelectSheet(sheetId) {
     const target = this.props.vm.editingTarget;
-    if (!target) return;
+    if (!target) return Promise.resolve(false);
     const state = this.ensureTargetSheets(target);
-    if (state.activeSheetId === sheetId) return;
+    if (state.activeSheetId === sheetId) return Promise.resolve(true);
+    // 还在等重载时切回仍在显示的页，直接取消重载
+    if (this.sheetLoadPromise && this.lastLoadedTargetId === target.id && this.lastLoadedSheetId === sheetId) {
+      this.cancelScheduledSheetLoad();
+      state.activeSheetId = sheetId;
+      this.persistSheets();
+      this.isLoadingSheet = false;
+      this.syncTabsState(state, true);
+      this.setState({ sheetLoading: false });
+      return Promise.resolve(true);
+    }
     this.saveCurrentSheetView();
     state.activeSheetId = sheetId;
     this.persistSheets();
-    this.loadActiveSheetWorkspace();
+    this.syncTabsState(state);
+    return this.scheduleSheetLoad();
   }
 
   handleRenameSheet(sheetId, name) {
@@ -1199,6 +1281,7 @@ class Blocks extends React.Component {
         <WorkspaceTabs
           sheets={this.state.sheets}
           activeSheetId={this.state.activeSheetId}
+          loading={this.state.sheetLoading}
           hasSheetContent={this.sheetHasContent}
           onAdd={this.handleAddSheet}
           onDelete={this.handleDeleteSheet}

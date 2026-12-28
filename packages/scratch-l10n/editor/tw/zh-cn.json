@@ -136,6 +136,7 @@
   "tw.workspaceTabs.deleteAll": "全部删除",
   "tw.workspaceTabs.deleteConfirmMessage": "工作区「{name}」里还有脚本或注释。要合并到主页面，还是全部删除？",
   "tw.workspaceTabs.deleteConfirmTitle": "删除工作区",
+  "tw.workspaceTabs.loading": "加载中……",
   "tw.workspaceTabs.mainSheetName": "主工作区",
   "tw.workspaceTabs.mergeToMain": "合并到主页面",
   "tw.workspaceTabs.moveToSheetGroup": "移动到工作区",

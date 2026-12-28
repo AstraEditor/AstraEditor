@@ -7,7 +7,7 @@ import DeleteSheetModal from './delete-sheet-modal.jsx';
 import messages from './messages.js';
 import styles from './workspace-tabs.module.css';
 
-const WorkspaceTabs = ({ sheets, activeSheetId, onSelect, onAdd, onRename, onDelete, hasSheetContent }) => {
+const WorkspaceTabs = ({ sheets, activeSheetId, loading, onSelect, onAdd, onRename, onDelete, hasSheetContent }) => {
   const intl = useIntl();
   const [renamingId, setRenamingId] = useState(null);
   const [renameValue, setRenameValue] = useState('');
@@ -179,6 +179,14 @@ const WorkspaceTabs = ({ sheets, activeSheetId, onSelect, onAdd, onRename, onDel
           +
         </button>
       </div>
+      {loading ? (
+        <div className={styles.loadingOverlay} role="status" aria-live="polite">
+          <div className={styles.loadingCard}>
+            <span className={styles.loadingSpinner} aria-hidden="true" />
+            <span>{intl.formatMessage(messages.loadingSheet)}</span>
+          </div>
+        </div>
+      ) : null}
       {menuSheet ? (
         <div ref={menuRef} className={styles.menu} style={{ left: menu.x, top: menu.y }} role="menu">
           <button
@@ -229,6 +237,7 @@ WorkspaceTabs.propTypes = {
     })
   ).isRequired,
   activeSheetId: PropTypes.string,
+  loading: PropTypes.bool,
   onSelect: PropTypes.func.isRequired,
   onAdd: PropTypes.func.isRequired,
   onRename: PropTypes.func.isRequired,
@@ -237,7 +246,8 @@ WorkspaceTabs.propTypes = {
 };
 
 WorkspaceTabs.defaultProps = {
-  activeSheetId: null
+  activeSheetId: null,
+  loading: false
 };
 
 export default WorkspaceTabs;

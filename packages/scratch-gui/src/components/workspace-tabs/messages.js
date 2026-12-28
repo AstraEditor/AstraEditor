@@ -56,5 +56,10 @@ export default defineMessages({
     id: 'tw.workspaceTabs.moveToSheetGroup',
     defaultMessage: 'Move to workspace',
     description: 'Context menu item that opens a submenu of workspace pages to move a script to'
+  },
+  loadingSheet: {
+    id: 'tw.workspaceTabs.loading',
+    defaultMessage: 'Loading…',
+    description: 'Overlay shown over the blocks canvas while a workspace page is loading'
   }
 });

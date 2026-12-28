@@ -801,6 +801,7 @@
   "tw.workspaceTabs.deleteAll",
   "tw.workspaceTabs.deleteConfirmMessage",
   "tw.workspaceTabs.deleteConfirmTitle",
+  "tw.workspaceTabs.loading",
   "tw.workspaceTabs.mainSheetName",
   "tw.workspaceTabs.mergeToMain",
   "tw.workspaceTabs.moveToSheetGroup",
