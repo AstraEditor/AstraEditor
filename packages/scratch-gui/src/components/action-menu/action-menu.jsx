@@ -6,8 +6,6 @@ import { Tooltip } from 'react-tooltip';
 
 import styles from './action-menu.module.css';
 
-const CLOSE_DELAY = 300; // ms
-
 class ActionMenu extends React.Component {
   constructor(props) {
     super(props);
@@ -62,17 +60,10 @@ class ActionMenu extends React.Component {
     document.removeEventListener('touchstart', this.handleTouchOutside);
   }
   handleClosePopover() {
-    this.closeTimeoutId = setTimeout(() => {
-      this.setState({ isOpen: false });
-      this.closeTimeoutId = null;
-    }, CLOSE_DELAY);
+    this.setState({ isOpen: false });
   }
   handleToggleOpenState() {
-    // Mouse enter back in after timeout was started prevents it from closing.
-    if (this.closeTimeoutId) {
-      clearTimeout(this.closeTimeoutId);
-      this.closeTimeoutId = null;
-    } else if (!this.state.isOpen) {
+    if (!this.state.isOpen) {
       this.setState({
         isOpen: true,
         forceHide: false
@@ -141,6 +132,7 @@ class ActionMenu extends React.Component {
           className={styles.tooltip}
           id={this.mainTooltipId}
           place={tooltipPlace || 'left'}
+          positionStrategy="fixed"
           ref={(tooltip) => this.setTooltipRef(this.mainTooltipId, tooltip)}
         />
         <div className={styles.moreButtonsOuter}>
@@ -179,6 +171,7 @@ class ActionMenu extends React.Component {
                       })}
                       id={tooltipId}
                       place={tooltipPlace || 'left'}
+                      positionStrategy="fixed"
                       ref={(tooltip) => this.setTooltipRef(tooltipId, tooltip)}
                     />
                   </div>
