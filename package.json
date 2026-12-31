@@ -19,7 +19,8 @@
     "clean": "pnpm -r exec rimraf dist build node_modules",
     "fetch": "node packages/scratch-gui/scripts/prepublish.mjs",
     "format::check": "pnpm prettier --check .",
-    "format::fix": "pnpm prettier --write ."
+    "format::fix": "pnpm prettier --write .",
+    "preview": "pnpm --filter scratch-gui run preview"
   },
   "devDependencies": {
     "eslint-config-prettier": "^10.2.0",
