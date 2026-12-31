@@ -63,6 +63,8 @@ jobs:
           find "$DEPLOY_DIR" -mindepth 1 -delete
           # 复制构建产物
           cp -r $GITHUB_WORKSPACE/packages/scratch-gui/build/* "$DEPLOY_DIR"/
+          # GitHub Pages 默认走 Jekyll，会忽略下划线开头的文件（addon 的 _runtime_entry.*.js 会 404）
+          touch .nojekyll "$DEPLOY_DIR"/.nojekyll
           # 提交
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
