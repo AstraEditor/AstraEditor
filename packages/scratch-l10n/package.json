@@ -73,7 +73,7 @@
     "eslint-plugin-react": "^7.37.5",
     "format-message-cli": "6.2.4",
     "format-message-parse": "6.2.4",
-    "glob": "15.0.8",
+    "glob": "15.0.14",
     "jshint": "2.13.6",
     "json": "^11.0.0",
     "jsonlint": "1.6.3",

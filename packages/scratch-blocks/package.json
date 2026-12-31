@@ -37,7 +37,7 @@
     "eslint": "10.17.0",
     "event-stream": "4.0.1",
     "gh-pages": "6.3.0",
-    "glob": "15.0.8",
+    "glob": "15.0.14",
     "google-closure-compiler": "20261216.0.0",
     "google-closure-library": "20230802.0.0",
     "graceful-fs": "4.2.12",
