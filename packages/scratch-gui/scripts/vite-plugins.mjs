@@ -103,9 +103,9 @@ const assetQueriesPlugin = () => {
 
 const htmlPagesPlugin = ({ root, appName, meta, rootDir }) => {
   const titles = {
-    'index.html': `${appName} - Run Scratch projects faster`,
-    'editor.html': `${appName} - Run Scratch projects faster`,
-    'fullscreen.html': `${appName} - Run Scratch projects faster`,
+    'index.html': `${appName} - Hammer, Not a Bouquet.`,
+    'editor.html': `${appName} - Hammer, Not a Bouquet.`,
+    'fullscreen.html': `${appName} - Hammer, Not a Bouquet.`,
     'embed.html': `Embedded Project - ${appName}`,
     'addons.html': `Addon Settings - ${appName}`,
     'credits.html': `${appName} Credits`
