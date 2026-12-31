@@ -2985,24 +2985,25 @@ export default async function ({ addon, console, msg }) {
 
   // 生成格式化的指令帮助信息卡片
   const formatCommandHelp = (name, cmd) => {
-    let out = `【指令】${name.toUpperCase()}\n`;
-    out += `  说明：${cmd.description || '暂无说明'}\n`;
+    const descLabel = msg('help-desc-label');
+    const usageLabel = msg('help-usage-label');
+    const exampleLabel = msg('help-example-label');
+    const aliasesLabel = msg('help-aliases-label');
+    const detail = (label, value) => `  ${label}: ${value}\n`;
+    let out = `[${msg('help-title')}] ${name.toUpperCase()}\n`;
+    out += detail(descLabel, cmd.description || msg('help-no-desc'));
     if (cmd.usage) {
-      out += `  用法：${cmd.usage}\n`;
+      out += detail(usageLabel, cmd.usage);
     }
     if (cmd.example) {
       const exLines = cmd.example.split('\n');
-      if (exLines.length === 1) {
-        out += `  示例：${cmd.example}\n`;
-      } else {
-        out += `  示例：${exLines[0]}\n`;
-        for (let i = 1; i < exLines.length; i++) {
-          out += `        ${exLines[i]}\n`;
-        }
+      out += detail(exampleLabel, exLines[0]);
+      for (let i = 1; i < exLines.length; i++) {
+        out += `        ${exLines[i]}\n`;
       }
     }
     if (cmd.aliases && cmd.aliases.length > 0) {
-      out += `  别名：${cmd.aliases.join(', ')}\n`;
+      out += detail(aliasesLabel, cmd.aliases.join(', '));
     }
     return out.trimEnd();
   };
@@ -3011,8 +3012,8 @@ export default async function ({ addon, console, msg }) {
   const commands = {
     help: {
       description: msg('command-help-desc') || '显示可用命令列表，或查询指定指令的详细用法',
-      usage: 'help [指令名]',
-      example: 'help\nhelp step\nhelp heatmap',
+      usage: msg('command-help-usage'),
+      example: msg('command-help-example'),
       aliases: ['?'],
       execute: (args) => {
         if (args && args.length > 0) {
@@ -3022,9 +3023,9 @@ export default async function ({ addon, console, msg }) {
             return formatCommandHelp(target, targetCmd);
           }
           if (userCommands[target]) {
-            return `【自定义指令】${target}\n  说明：${userCommands[target]}\n  用法：${target} [参数...]`;
+            return `[${msg('help-custom-title')}] ${target}\n  ${msg('help-desc-label')}: ${userCommands[target]}\n  ${msg('help-usage-label')}: ${msg('help-custom-usage', { target })}`;
           }
-          return `未找到指令 "${target}"。输入 "help" 查看所有可用指令。`;
+          return msg('help-not-found', { name: target });
         }
 
         let output = `${msg('command-help-available') || '可用指令列表：'}\n\n`;
@@ -3043,12 +3044,12 @@ export default async function ({ addon, console, msg }) {
           }
         }
 
-        output += '\n提示: 输入 "<指令名> help" 或 "help <指令名>" 可查询指定指令的详细用法。';
+        output += `\n${msg('help-footer')}`;
         return output;
       }
     },
     clear: {
-      description: '清空终端屏幕历史日志',
+      description: msg('command-clear-desc'),
       usage: 'clear',
       example: 'clear',
       aliases: [],
@@ -3184,8 +3185,8 @@ export default async function ({ addon, console, msg }) {
     },
     echo: {
       description: msg('command-echo-desc') || '在终端回显输出指定的文本内容（支持 BBCode 颜色与样式）',
-      usage: 'echo <文本内容>',
-      example: 'echo [color=#4ec9b0]Hello AstraEditor[/color]\necho [b]加粗文本[/b]',
+      usage: msg('command-echo-usage'),
+      example: msg('command-echo-example'),
       aliases: [],
       execute: (args) => {
         const text = args.join(' ');
@@ -3291,7 +3292,7 @@ export default async function ({ addon, console, msg }) {
     top: {
       description: msg('command-top-desc') || '切换输入框上方的实时 CUI 性能监控条 (FPS/克隆/线程)',
       usage: 'top [-s | once]',
-      example: 'top  (开启或关闭 CUI 性能条)\ntop -s  (仅输出一次性能快照)',
+      example: msg('command-top-example'),
       aliases: ['perf'],
       execute: (args) => {
         if (args && (args[0] === '-s' || args[0] === 'once')) {
@@ -3382,8 +3383,8 @@ export default async function ({ addon, console, msg }) {
     },
     step: {
       description: msg('command-step-desc') || '单步执行积木（项目运行中会自动挂起并单步推进）',
-      usage: 'step [步数]',
-      example: 'step  (单步执行 1 个积木)\nstep 5  (连续单步推进 5 步)',
+      usage: msg('command-step-usage'),
+      example: msg('command-step-example'),
       aliases: ['s'],
       execute: (args) => {
         if (!vm.runtime.threads || vm.runtime.threads.length === 0) {
@@ -3434,8 +3435,8 @@ export default async function ({ addon, console, msg }) {
       }
     },
     s: {
-      description: 'step 指令的快捷别名',
-      usage: 's [步数]',
+      description: msg('alias-step-desc'),
+      usage: msg('command-step-alias-usage'),
       example: 's\ns 5',
       aliases: [],
       execute: (args) => commands.step.execute(args)
@@ -3454,7 +3455,7 @@ export default async function ({ addon, console, msg }) {
       }
     },
     c: {
-      description: 'continue 指令的快捷别名',
+      description: msg('alias-continue-desc'),
       usage: 'c',
       example: 'c',
       aliases: [],
@@ -3476,7 +3477,7 @@ export default async function ({ addon, console, msg }) {
     },
     kill: {
       description: msg('command-kill-desc') || '强制终止指定编号的执行线程（排查卡顿与死循环利器）',
-      usage: 'kill <线程序号>',
+      usage: msg('command-kill-usage'),
       example: 'kill 1',
       aliases: [],
       execute: (args) => {
@@ -3495,8 +3496,8 @@ export default async function ({ addon, console, msg }) {
     },
     get: {
       description: msg('command-get-desc') || '获取指定变量或列表的当前数值',
-      usage: 'get <变量名称>',
-      example: 'get 得分\nget 玩家列表',
+      usage: msg('command-get-usage'),
+      example: msg('command-get-example'),
       aliases: [],
       execute: (args) => {
         const name = args.join(' ').trim();
@@ -3513,8 +3514,8 @@ export default async function ({ addon, console, msg }) {
     },
     set: {
       description: msg('command-set-desc') || '直接动态修改运行中项目的变量或列表值',
-      usage: 'set <变量名称> <新数值>',
-      example: 'set 生命值 100\nset 游戏结束 true\nset 道具 [苹果, 香蕉]',
+      usage: msg('command-set-usage'),
+      example: msg('command-set-example'),
       aliases: [],
       execute: (args) => {
         if (args.length < 2) return '用法: set <变量名称> <新数值>';
@@ -3544,8 +3545,8 @@ export default async function ({ addon, console, msg }) {
     },
     watch: {
       description: msg('command-watch-desc') || '监视指定变量数值变动（变动时在终端实时打日志）',
-      usage: 'watch [变量名称 | clear]',
-      example: 'watch 得分\nwatch  (查看监视列表)\nwatch clear  (清空所有监视)',
+      usage: msg('command-watch-usage'),
+      example: msg('command-watch-example'),
       aliases: [],
       execute: (args) => {
         const name = args.join(' ').trim();
@@ -3577,8 +3578,8 @@ export default async function ({ addon, console, msg }) {
     },
     unwatch: {
       description: msg('command-unwatch-desc') || '取消对指定变量的数值变动监视',
-      usage: 'unwatch <变量名称>',
-      example: 'unwatch 得分',
+      usage: msg('command-unwatch-usage'),
+      example: msg('command-unwatch-example'),
       aliases: [],
       execute: (args) => {
         const name = args.join(' ').trim();
@@ -3594,9 +3595,8 @@ export default async function ({ addon, console, msg }) {
     },
     heatmap: {
       description: msg('command-heatmap-desc') || '积木执行热力图（在 Blockly 编辑区直观染色展示执行热度）',
-      usage: 'heatmap [on | off | reset | max <数值> | status]',
-      example:
-        'heatmap on  (开启热力图实时染色)\nheatmap off  (关闭热力图并恢复原本色彩)\nheatmap reset  (重置频次计数)\nheatmap max 1000  (手动指定热度峰值)\nheatmap status  (查看统计状态)',
+      usage: msg('command-heatmap-usage'),
+      example: msg('command-heatmap-example'),
       aliases: [],
       execute: (args) => {
         if (!args || args.length === 0 || args[0] === 'on' || args[0] === 'start') {
@@ -3630,7 +3630,7 @@ export default async function ({ addon, console, msg }) {
     compiler: {
       description: msg('command-compiler-desc') || 'TurboWarp 编译器开关控制（解释器模式下支持精准积木单步高亮）',
       usage: 'compiler [on | off]',
-      example: 'compiler off  (关闭编译器，进入解释器模式)\ncompiler on  (开启编译器，进入全速运行模式)',
+      example: msg('command-compiler-example'),
       aliases: [],
       execute: (args) => {
         const currentEnabled = !!(vm.runtime.compilerOptions && vm.runtime.compilerOptions.enabled);
@@ -3725,7 +3725,7 @@ export default async function ({ addon, console, msg }) {
     } else {
       const errorLine = document.createElement('div');
       errorLine.className = 'sa-terminal-error-line';
-      errorLine.textContent = `未知指令: "${cmdName}"。输入 "help" 查看所有可用指令。`;
+      errorLine.textContent = msg('unknown-command', { name: cmdName });
       errorLine.title = errorLine.textContent;
       virtualList.appendLog({ element: errorLine, contentHash: errorLine.textContent });
     }
