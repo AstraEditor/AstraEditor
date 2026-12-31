@@ -452,18 +452,16 @@
 /* 结果行样式 */
 .sa-terminal-result-line {
   padding: 2px 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   color: #eeeeee;
 }
 
 /* 错误行样式 */
 .sa-terminal-error-line {
   padding: 2px 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   color: #ff6b6b;
 }
 
@@ -471,7 +469,7 @@
 .sa-terminal-log-line {
   padding: 2px 0;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 4px;
   position: relative;
 }
@@ -479,9 +477,8 @@
 .sa-terminal-log-text {
   flex: 1;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: pre;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .sa-terminal-text-plain {
