@@ -3,17 +3,17 @@ import { defineMessages } from 'react-intl';
 export default defineMessages({
   mainSheetName: {
     id: 'tw.workspaceTabs.mainSheetName',
-    defaultMessage: 'Main workspace',
+    defaultMessage: 'Main Script Area',
     description: 'Name of the fixed main workspace page tab'
   },
   defaultName: {
     id: 'tw.workspaceTabs.defaultName',
-    defaultMessage: 'Workspace {number}',
+    defaultMessage: 'Script Area {number}',
     description: 'Default name for a new workspace page'
   },
   addSheet: {
     id: 'tw.workspaceTabs.add',
-    defaultMessage: 'New workspace',
+    defaultMessage: 'New Script Area',
     description: 'Button to add a new workspace page'
   },
   renameSheet: {
@@ -28,13 +28,13 @@ export default defineMessages({
   },
   deleteConfirmTitle: {
     id: 'tw.workspaceTabs.deleteConfirmTitle',
-    defaultMessage: 'Delete workspace',
+    defaultMessage: 'Delete Script Area',
     description: 'Title of the delete workspace confirmation modal'
   },
   deleteConfirmMessage: {
     id: 'tw.workspaceTabs.deleteConfirmMessage',
     defaultMessage:
-      'Workspace "{name}" still contains scripts or comments. Merge it into the main workspace or delete everything?',
+      'Script Area "{name}" still contains scripts or comments. Merge it into the main Script Area or delete everything?',
     description: 'Ask what to do with the contents of a non-empty workspace page being deleted'
   },
   cancel: {
@@ -44,7 +44,7 @@ export default defineMessages({
   },
   mergeToMain: {
     id: 'tw.workspaceTabs.mergeToMain',
-    defaultMessage: 'Merge into main workspace',
+    defaultMessage: 'Merge into main Script Area',
     description: 'Merge a deleted workspace page into the main workspace'
   },
   deleteAll: {
@@ -54,7 +54,7 @@ export default defineMessages({
   },
   moveToSheetGroup: {
     id: 'tw.workspaceTabs.moveToSheetGroup',
-    defaultMessage: 'Move to workspace',
+    defaultMessage: 'Move to Script Area',
     description: 'Context menu item that opens a submenu of workspace pages to move a script to'
   },
   loadingSheet: {
