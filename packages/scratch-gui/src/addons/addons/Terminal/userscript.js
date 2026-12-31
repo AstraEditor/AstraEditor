@@ -135,16 +135,15 @@ class TerminalVirtualList {
     }
     this.height = viewHeight;
 
-    const layout = this._getLayout();
-    this.innerElement.style.height = `${layout.total}px`;
+    const totalHeight = this.rows.length * this.rowHeight;
+    this.innerElement.style.height = `${totalHeight}px`;
 
-    const EXTRA_ROWS = 5;
-    const startIndex = clamp(this._findRowIndex(layout.offsets, this.scrollTop) - EXTRA_ROWS, 0, this.rows.length);
-    const endIndex = clamp(
-      this._findRowIndex(layout.offsets, this.scrollTop + viewHeight) + EXTRA_ROWS,
-      0,
-      this.rows.length
-    );
+    const scrollStartIndex = Math.floor(this.scrollTop / this.rowHeight);
+    const rowsVisible = Math.ceil(viewHeight / this.rowHeight);
+    const EXTRA_ROWS_ABOVE = 5;
+    const EXTRA_ROWS_BELOW = 5;
+    const startIndex = clamp(scrollStartIndex - EXTRA_ROWS_ABOVE, 0, this.rows.length);
+    const endIndex = clamp(scrollStartIndex + rowsVisible + EXTRA_ROWS_BELOW, 0, this.rows.length);
 
     if (this.renderedStartIndex === startIndex && this.renderedEndIndex === endIndex) {
       return;
@@ -169,7 +168,7 @@ class TerminalVirtualList {
       }
     }
 
-    const renderRow = (i, offsets) => {
+    for (let i = startIndex; i < endIndex; i++) {
       const row = this.rows[i];
       let element = existingElements.get(i);
 
@@ -179,60 +178,19 @@ class TerminalVirtualList {
         element.style.left = '10px';
         element.style.right = '10px';
         element.style.boxSizing = 'border-box';
-        element.style.overflow = 'visible';
-        element.style.height = 'auto';
+        element.style.height = `${this.rowHeight}px`;
+        element.style.overflow = 'hidden';
         this.innerElement.appendChild(element);
       }
 
       if (element) {
-        element.style.top = `${offsets[i]}px`;
+        element.style.top = `${i * this.rowHeight}px`;
         element.dataset.index = i;
-        const measured = element.offsetHeight;
-        if (measured > 0) {
-          row.height = measured;
-        }
       }
-    };
-
-    for (let i = startIndex; i < endIndex; i++) {
-      renderRow(i, layout.offsets);
-    }
-
-    const updatedLayout = this._getLayout();
-    this.innerElement.style.height = `${updatedLayout.total}px`;
-    for (let i = startIndex; i < endIndex; i++) {
-      renderRow(i, updatedLayout.offsets);
     }
 
     this.renderedStartIndex = startIndex;
     this.renderedEndIndex = endIndex;
-  }
-
-  _getLayout() {
-    const offsets = new Array(this.rows.length);
-    let total = 0;
-    for (let i = 0; i < this.rows.length; i++) {
-      offsets[i] = total;
-      total += this.rows[i].height || this.rowHeight;
-    }
-    return { offsets, total };
-  }
-
-  _findRowIndex(offsets, y) {
-    let low = 0;
-    let high = this.rows.length - 1;
-    let result = this.rows.length;
-    while (low <= high) {
-      const mid = (low + high) >> 1;
-      const height = this.rows[mid].height || this.rowHeight;
-      if (offsets[mid] + height >= y) {
-        result = mid;
-        high = mid - 1;
-      } else {
-        low = mid + 1;
-      }
-    }
-    return result;
   }
 
   appendLog(log) {
