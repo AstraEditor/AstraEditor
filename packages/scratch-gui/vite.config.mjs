@@ -135,7 +135,8 @@ export default defineConfig(({ command }) => ({
       },
       output: {
         entryFileNames: 'js/[name].[hash].js',
-        chunkFileNames: 'js/[name].[hash].js',
+        // Jekyll 会忽略下划线开头的文件，addon 的 _runtime_entry 分块需要去掉前导下划线
+        chunkFileNames: (chunkInfo) => `js/${chunkInfo.name.replace(/^_+/, '')}.[hash].js`,
         assetFileNames: 'static/assets/[name].[hash][extname]'
       }
     }
