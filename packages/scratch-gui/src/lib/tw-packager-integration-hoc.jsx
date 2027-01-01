@@ -4,8 +4,8 @@ import PropTypes from 'prop-types';
 import log from './log';
 import { getIsShowingProject } from '../reducers/project-state';
 
-const PACKAGER_URL = 'https://editors.astras.top/packager/';
-const PACKAGER_ORIGIN = 'https://editors.astras.top';
+const PACKAGER_URL = 'https://ae.yearnstudio.cn/packager/';
+const PACKAGER_ORIGIN = 'https://ae.yearnstudio.cn';
 
 const PackagerIntegrationHOC = function (WrappedComponent) {
   class PackagerIntegrationComponent extends React.Component {

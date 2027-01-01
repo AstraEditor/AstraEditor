@@ -30,7 +30,7 @@ pnpm start
 
 使用`pnpm run build`创建静态网页，可以部署到 **GitHub Pages** 上。
 
-从 https://editors.astras.top/document/development/getting-started 了解更多信息，以设置完整的AstraEditor环境。
+从 https://ae.yearnstudio.cn/document/development/getting-started 了解更多信息，以设置完整的AstraEditor环境。
 
 ## 许可证
 

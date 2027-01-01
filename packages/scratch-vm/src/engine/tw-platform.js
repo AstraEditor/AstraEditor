@@ -3,5 +3,5 @@
 
 module.exports = {
   name: 'AstraEditor',
-  url: 'https://editors.astras.top/'
+  url: 'https://ae.yearnstudio.cn/'
 };

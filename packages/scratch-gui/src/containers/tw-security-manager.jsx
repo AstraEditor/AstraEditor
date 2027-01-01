@@ -28,7 +28,7 @@ const isTrustedExtension = (url) =>
   // Always trust our official extension repostiory.
   url.startsWith('https://extensions.turbowarp.org/') ||
   // AstraEditor
-  url.startsWith('https://editors.astras.top/extensions/') ||
+  url.startsWith('https://ae.yearnstudio.cn/extensions/') ||
   // For development.
   url.startsWith('http://localhost:8000/') ||
   extensionsTrustedByUser.has(url);

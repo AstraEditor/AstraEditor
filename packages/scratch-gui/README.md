@@ -30,7 +30,7 @@ This will start a local debugging server.
 
 Use `pnpm run build` to create a static web page that can be deployed on **GitHub Pages**.
 
-Learn more from https://editors.astras.top/document/development/getting-started to setup the complete AstraEditor environment.
+Learn more from https://ae.yearnstudio.cn/document/development/getting-started to setup the complete AstraEditor environment.
 
 ## License
 

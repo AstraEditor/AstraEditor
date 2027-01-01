@@ -10,7 +10,7 @@ import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import log from './log';
 
-const DEFAULT_EXTENSION_EDITOR_URL = 'https://editors.astras.top/scratch-extension-editor/';
+const DEFAULT_EXTENSION_EDITOR_URL = 'https://ae.yearnstudio.cn/scratch-extension-editor/';
 
 const HOT_RELOAD_MESSAGE_TYPE = 'astra-extension-hot-reload';
 

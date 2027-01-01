@@ -524,17 +524,17 @@ export const aeGalleryMore = {
   name: (
     <FormattedMessage
       defaultMessage="AstraEditor Extension Gallery"
-      description="Name of editors.astras.top/extensions in extension library"
+      description="Name of ae.yearnstudio.cn/extensions in extension library"
       id="tw.extensionGallery.aename"
     />
   ),
-  href: 'https://editors.astras.top/extensions',
+  href: 'https://ae.yearnstudio.cn/extensions',
   extensionId: 'gallery',
   iconURL: aeGalleryIcon,
   description: (
     <FormattedMessage
       // eslint-disable-next-line max-len
-      defaultMessage="Learn more about extensions at editors.astras.top/extensions."
+      defaultMessage="Learn more about extensions at ae.yearnstudio.cn/extensions."
       description="Appears after the extension list from the gallery was loaded successfully"
       id="tw.extensionGallery.aemore"
     />
@@ -547,20 +547,20 @@ export const aeGalleryError = {
   name: (
     <FormattedMessage
       defaultMessage="AstraEditor Extension Gallery"
-      description="Name of editors.astras.top/extensions in extension library"
+      description="Name of ae.yearnstudio.cn/extensions in extension library"
       id="tw.extensionGallery.aename"
       values={{
         APP_NAME
       }}
     />
   ),
-  href: 'https://editors.astras.top/extensions',
+  href: 'https://ae.yearnstudio.cn/extensions',
   extensionId: 'gallery',
   iconURL: aeGalleryIcon,
   description: (
     <FormattedMessage
       // eslint-disable-next-line max-len
-      defaultMessage="Error loading extension gallery. Visit editors.astras.top/extensions to find more extensions."
+      defaultMessage="Error loading extension gallery. Visit ae.yearnstudio.cn/extensions to find more extensions."
       description="Appears when an error occurred loading extension list from the custom extension gallery"
       id="tw.extensionGallery.aeerror"
     />
