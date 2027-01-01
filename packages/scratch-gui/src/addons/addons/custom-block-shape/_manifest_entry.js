@@ -40,7 +40,7 @@ const manifest = {
       id: 'paddingSize',
       type: 'integer',
       min: 50,
-      default: 70,
+      default: 100,
       max: 200
     },
     {
@@ -49,7 +49,7 @@ const manifest = {
       id: 'cornerSize',
       type: 'integer',
       min: 0,
-      default: 200,
+      default: 100,
       max: 300
     },
     {
@@ -58,7 +58,7 @@ const manifest = {
       id: 'notchSize',
       type: 'integer',
       min: 0,
-      default: 75,
+      default: 100,
       max: 150
     }
   ],
@@ -101,8 +101,18 @@ const manifest = {
         paddingSize: 70,
         cornerSize: 0,
         notchSize: 0
-      }
-    }
+      },
+    },
+    {
+      name: 'Cyberexplorer\'s setup',
+      id: 'cyberneko',
+      description: 'Scratch 2.0 blocks with notches and corners removed',
+      values: {
+        paddingSize: 100,
+        cornerSize: 45,
+        notchSize: 0
+      },
+    },
   ]
 };
 export default manifest;
