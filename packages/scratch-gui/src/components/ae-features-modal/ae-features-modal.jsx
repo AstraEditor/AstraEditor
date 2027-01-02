@@ -325,7 +325,7 @@ const AeFeaturesComponent = (props) => {
                 />
               </p>
               <br />
-              <a href="https://editors.astras.top/document/features/readme/" target="_blank" rel="noreferrer">
+              <a href="https://doc.ae.yearnstudio.cn/features/readme/" target="_blank" rel="noreferrer">
                 <FormattedMessage {...mainMessages.More} />
               </a>
             </div>
