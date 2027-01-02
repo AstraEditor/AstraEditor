@@ -565,7 +565,7 @@ class MenuBar extends React.Component {
   handleClickSeeInside() {
     this.props.onClickSeeInside();
   }
-  buildAboutMenu(onClickAbout) {
+  buildAboutMenu(onClickAbout, buildLabel) {
     if (!onClickAbout) {
       // hide the button
       return null;
@@ -590,7 +590,9 @@ class MenuBar extends React.Component {
             margin: '5px',
             filter: 'var(--icon-style)'
           }}
-          src={aboutIcon}
+          src={buildLabel ? aeLogo : aboutIcon}
+          alt={buildLabel || 'About'}
+          title={buildLabel}
           draggable={false}
         />
         <MenuBarMenu
@@ -648,8 +650,20 @@ class MenuBar extends React.Component {
         {remixMessage}
       </Button>
     );
-    // Show the About button only if we have a handler for it (like in the desktop app)
-    const aboutButton = this.buildAboutMenu(this.props.onClickAbout);
+    const commit = process.env.BUILD_COMMIT;
+    const aboutTitle = this.props.locale.startsWith('zh') ? '关于' : 'About';
+    const buildLabel = commit && !this.props.onClickAbout
+      ? `${aboutTitle} ${APP_NAME} · ${commit.slice(0, 8)}`
+      : undefined;
+    const aboutButton = this.buildAboutMenu(
+      buildLabel
+        ? [{
+            title: buildLabel,
+            onClick: () => window.open(`https://github.com/AstraEditor/AstraEditor/commit/${commit}`, '_blank', 'noopener')
+          }]
+        : this.props.onClickAbout,
+      buildLabel
+    );
     const menuBar = (
       <Box className={classNames(this.props.className, styles.menuBar)}>
         <div className={styles.mainMenu}>

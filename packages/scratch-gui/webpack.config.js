@@ -313,6 +313,7 @@ module.exports = [
     },
     plugins: base.plugins.concat([
       new webpack.DefinePlugin({
+        'process.env.BUILD_COMMIT': JSON.stringify(process.env.GITHUB_SHA || ''),
         'process.env.DEBUG': Boolean(process.env.DEBUG),
         'process.env.ENABLE_SERVICE_WORKER': JSON.stringify(process.env.ENABLE_SERVICE_WORKER || ''),
         'process.env.ROOT': JSON.stringify(root),
