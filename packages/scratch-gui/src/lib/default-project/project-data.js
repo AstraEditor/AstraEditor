@@ -8,7 +8,7 @@ const defaultMsg_README = `
 
 AE is a Scratch editor developed based on TurboWarp. We have added more features and addons~~as well as many BUGs and features~~!
 
-Here we are demonstrating the README feature. To learn more, please visit [AstraEditor Documentation](https://editors.astras.top/document/)!
+Here we are demonstrating the README feature. To learn more, please visit [AstraEditor Documentation](https://doc.ae.yearnstudio.cn/)!
 
 For secondary development based on AstraEditor, please visit our [code repository](https://github.com/AstraEditor).
 

@@ -79,7 +79,7 @@ console.log(`\x1b[34m
 Welcome! GitHub organization at\x1b[34m https://github.com/AstraEditor\x1b[0m
 Give we a star⭐ in\x1b[34m https://github.com/AstraEditor/scratch-gui\x1b[0m , Thank you!
 
-If you want to develop yourself project from AstraEditor, you should learn this:\x1b[34m https://editors.astras.top/document/development/getting-started/\x1b[0m
+If you want to develop yourself project from AstraEditor, you should learn this:\x1b[34m https://doc.ae.yearnstudio.cn/development/getting-started/\x1b[0m
 \x1b[0m`);
 
 const base = {
